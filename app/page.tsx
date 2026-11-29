@@ -94,6 +94,8 @@ const workCards: readonly WorkCard[] = [
     tagline: "Clinical timeline",
     description:
       "A clinical timeline that brings symptoms, encounters, and measurements into one view, helping clinicians follow a patient’s history and see how changes connect.",
+    caseStudyHref: "/case-studies/visual-ehr",
+    heroCaseStudyLink: true,
     media: (
       <div className="relative aspect-[16/10] w-full select-none overflow-hidden rounded-[12px] border border-black/15">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -104,7 +106,7 @@ const workCards: readonly WorkCard[] = [
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         />
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="w-[78%] rounded-[12px] shadow-[0_24px_60px_-20px_rgba(15,40,80,0.35)]">
+          <div className="w-[78%] rounded-[12px] shadow-[0_24px_60px_-20px_rgba(15,40,80,0.35)] transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/vehr/hero.png"
@@ -124,6 +126,8 @@ const workCards: readonly WorkCard[] = [
     tagline: "AI-assisted patient overview",
     description:
       "An AI-assisted overview that helps clinicians review changes in a patient’s condition and trace generated summaries back to the underlying clinical records.",
+    caseStudyHref: "/case-studies/vinyl",
+    heroCaseStudyLink: true,
     media: (
       <div className="relative aspect-[16/10] w-full select-none overflow-hidden rounded-[12px] border border-black/15">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -134,7 +138,7 @@ const workCards: readonly WorkCard[] = [
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         />
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="w-[78%] rounded-[12px] shadow-[0_24px_60px_-20px_rgba(15,40,80,0.35)]">
+          <div className="w-[78%] rounded-[12px] shadow-[0_24px_60px_-20px_rgba(15,40,80,0.35)] transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/vinyl/hero.png"
@@ -154,6 +158,8 @@ const workCards: readonly WorkCard[] = [
     tagline: "In-clinic refill workflow",
     description:
       "Designed a medication refill workflow within clinic staff’s Salesforce application, replacing paper, fax, and phone follow-ups and making refills 70% faster across 2,800+ dialysis clinics.",
+    caseStudyHref: "/case-studies/frx",
+    heroCaseStudyLink: true,
     media: (
       <div className="relative aspect-[16/10] w-full select-none overflow-hidden rounded-[12px] border border-black/15">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -164,7 +170,7 @@ const workCards: readonly WorkCard[] = [
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         />
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="w-[78%] rounded-[12px] shadow-[0_24px_60px_-20px_rgba(15,40,80,0.35)]">
+          <div className="w-[78%] rounded-[12px] shadow-[0_24px_60px_-20px_rgba(15,40,80,0.35)] transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/frx/hero.png"
@@ -184,6 +190,8 @@ const workCards: readonly WorkCard[] = [
     tagline: "Member self-service portal",
     description:
       "Led design of a children’s Medicaid member portal, launching care team, ID card, and prior authorization tools for 40,000+ members in four months.",
+    caseStudyHref: "/case-studies/dell-childrens",
+    heroCaseStudyLink: true,
     media: <DchpHeroMedia />,
   },
 ];
@@ -299,8 +307,8 @@ export default function Home() {
               clinical work.
             </h1>
             <p className={`mt-6 max-w-[36rem] md:mt-8 ${bodyClass}`}>
-              From patient record review to medication refills, I lead research, workflow design, and
-              prototyping to help clinicians and care teams get things done.
+              From patient portals to medication refill workflows, I lead research and design to
+              reduce complexity, improve clinical efficiency, and enable better patient outcomes.
             </p>
             <div className="mt-8 flex flex-col items-start gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <a href="#work" className={`group ${buttonPrimaryClass}`}>
@@ -331,9 +339,6 @@ export default function Home() {
             <h2 id="work-title" className={sideLeadClass}>
               Selected work
             </h2>
-            <p className="mt-3 font-sans text-[15px] leading-[1.4] text-black/70 md:text-[16px]">
-              Case studies coming soon
-            </p>
             <div className="mt-6 grid grid-cols-1 gap-6 min-[1025px]:grid-cols-2">
               <CaseStudyArticle project={frxCaseStudy} />
               <CaseStudyArticle project={dellCaseStudy} />

@@ -5,7 +5,11 @@ import { useCallback, useEffect, useId, useState } from "react";
 
 import CaseStudyMobileStickyChrome from "../../components/CaseStudyMobileStickyChrome";
 import DchpHeroMedia from "../../components/DchpHeroMedia";
-import { companyNameClass } from "../../lib/pageStyles";
+import {
+  FloatingColumnsToggle,
+  FloatingPlaybackProvider,
+} from "../../components/FloatingColumns";
+import { companyNameClass, heroToggleClass } from "../../lib/pageStyles";
 import DellCaseStudyBody from "./DellCaseStudyBody";
 import {
   DELL_CASE_STUDY_MODAL_SUBTITLE,
@@ -159,14 +163,21 @@ export default function DellCaseStudyView() {
               <h1 id={titleId} className="sr-only">
                 {DELL_CASE_STUDY_MODAL_TITLE}
               </h1>
-              <div
-                className="relative flex w-full flex-col overflow-hidden bg-cover bg-center"
-                style={{ backgroundImage: `url(${DELL_HERO_BG})` }}
-              >
-                <div className="relative mx-auto w-full max-w-[1200px] px-4 py-4">
-                  <DchpHeroMedia framed={false} />
+              <FloatingPlaybackProvider>
+                <div className="group/hero relative w-full overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={DELL_HERO_BG}
+                    alt=""
+                    draggable={false}
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                  />
+                  <div className="relative mx-auto w-full max-w-[1200px] px-4">
+                    <DchpHeroMedia layout="float" framed={false} />
+                  </div>
+                  <FloatingColumnsToggle className={heroToggleClass} />
                 </div>
-              </div>
+              </FloatingPlaybackProvider>
             </header>
           </CaseStudyMobileStickyChrome>
 
