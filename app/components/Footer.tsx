@@ -43,7 +43,7 @@ export default function Footer() {
             <a href={`${linkBase}#services`} className={linkClass}>
               Services
             </a>
-            <a href={`${linkBase}#process`} className={linkClass}>
+            <a href={`${linkBase}#about`} className={linkClass}>
               About
             </a>
           </nav>

@@ -28,7 +28,6 @@ const combinedGroups: { id: string; folders: string[]; copy: GroupCopy }[] = [
       title: "Slowing down, looking closer",
       description:
         "Photography helps me slow down and notice the quiet moments I might otherwise pass by. It’s a meditative practice for me, a way to be present and understand a place a little better.",
-      wide: true,
     },
   },
 ];
@@ -46,14 +45,9 @@ const groupCopy: Record<string, GroupCopy> = {
     description: "Quick gesture studies and longer charcoal pieces from figure drawing sessions.",
     noun: "drawings",
   },
-  me: {
-    label: "Along the way",
-    title: "Good people, good conversations",
-    description: "Hackathons, conferences, and family, a few of the people who shape how I work.",
-  },
 };
 
-const groupOrder = ["me", "drawings"];
+const groupOrder = ["drawings"];
 
 const folderOrder: Record<string, string[]> = {
   drawings: ["1.jpeg", "2.jpeg", "3.jpeg", "face.jpg", "boxer.jpg", "swing.jpg", "sad.jpg", "beauty.jpg"],

@@ -11,8 +11,8 @@ import { heroBandClass } from "./lib/heroBand";
 import DchpHeroMedia from "./components/DchpHeroMedia";
 import { FloatingColumnsToggle, FloatingPlaybackProvider } from "./components/FloatingColumns";
 import { HeroVideoProvider, HeroVideoToggle } from "./components/HeroVideo";
-import PhotoGroups from "./components/PhotoGroups";
-import { getPhotoGroups } from "./lib/photos";
+// import PhotoGroups from "./components/PhotoGroups";
+// import { getPhotoGroups } from "./lib/photos";
 import {
   bodyClass,
   cardBodyClass,
@@ -379,9 +379,76 @@ export default function Home() {
         </section>
 
         <section
+          id="about"
+          aria-labelledby="about-title"
+          className={`${shellClass} scroll-mt-32 md:scroll-mt-8 ${sectionGapClass}`}
+        >
+          <div className={columnClass}>
+            <h2 id="about-title" className={sideLeadClass}>
+              About
+            </h2>
+            <div className="mt-8 flex flex-col gap-6 md:gap-8">
+              <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3 lg:gap-8">
+                <div className="overflow-hidden rounded-[20px]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/photos/profile.jpg"
+                    alt="David Pindrys"
+                    width={512}
+                    height={512}
+                    className="block h-auto w-full object-cover"
+                  />
+                </div>
+                <div
+                  className={`min-w-0 space-y-4 lg:col-span-2 ${bodyClass}`}
+                >
+                  <p>
+                    I&apos;m a healthcare product designer and human factors
+                    engineer based in Boston.
+                  </p>
+                  <p>
+                    My interest in healthcare is personal. After a serious car
+                    accident, I experienced firsthand the life-changing impact of
+                    exceptional medical care. That experience continues to drive
+                    my work today. I want to help healthcare professionals
+                    deliver the same quality of care I was fortunate enough to
+                    receive.
+                  </p>
+                  <p>
+                    I hold a master&apos;s in Human Factors Engineering from Tufts
+                    University and a certificate in Human Factors in Medical
+                    Devices and Systems. My background in architecture also
+                    shapes how I approach design: understanding how people,
+                    systems, and their environments interact before designing a
+                    solution.
+                  </p>
+                  <p>
+                    I believe design is what makes complex technology useful to
+                    people. As technology evolves, particularly with AI, I see an
+                    opportunity to spend less time on repetitive tasks and more
+                    time understanding problems, challenging assumptions, and
+                    making meaningful design decisions.
+                  </p>
+                  <p>
+                    I work with startups and enterprise organizations,
+                    collaborating with clinicians, engineers, and product teams
+                    to turn complex challenges into intuitive experiences. My
+                    work goes beyond aesthetics. It&apos;s about understanding how
+                    people think, make decisions, and interact with
+                    technology—and designing products that help them do those
+                    things better.
+                  </p>
+                </div>
+              </div>
+              {/* <PhotoGroups groups={getPhotoGroups()} /> */}
+            </div>
+          </div>
+        </section>
+
+        <section
           id="process"
           aria-labelledby="process-title"
-          className={`${shellClass} scroll-mt-32 md:scroll-mt-8 ${sectionGapClass}`}
+          className={`${shellClass} scroll-mt-32 pb-20 md:scroll-mt-8 md:pb-28 ${sectionGapClass}`}
         >
           <div className={columnClass}>
             <h2 id="process-title" className={sideLeadClass}>
@@ -411,21 +478,6 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        <section
-          id="about"
-          aria-labelledby="about-title"
-          className={`${shellClass} scroll-mt-32 pb-20 md:scroll-mt-8 md:pb-28 ${sectionGapClass}`}
-        >
-          <div className={columnClass}>
-            <h2 id="about-title" className={sideLeadClass}>
-              Behind the screen
-            </h2>
-            <div className="mt-8">
-              <PhotoGroups groups={getPhotoGroups()} />
-            </div>
           </div>
         </section>
       </main>

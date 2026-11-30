@@ -17,7 +17,7 @@ export const CONTACT_HREF = "mailto:dpindrys@gmail.com";
 const menuLinks = [
   { href: "#work", label: "Work" },
   { href: "#services", label: "Services" },
-  { href: "#process", label: "About" },
+  { href: "#about", label: "About" },
 ] as const;
 
 export default function Header() {
