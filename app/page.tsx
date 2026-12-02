@@ -154,6 +154,8 @@ const workCards: readonly WorkCard[] = [
     tagline: "In-clinic refill workflow",
     description:
       "Designed a medication refill workflow within clinic staff’s Salesforce application, replacing paper, fax, and phone follow-ups and making refills 70% faster across 2,800+ dialysis clinics.",
+    caseStudyHref: "/case-studies/frx",
+    heroCaseStudyLink: true,
     media: (
       <div className="relative aspect-[16/10] w-full select-none overflow-hidden rounded-[12px] border border-black/15">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -331,9 +333,6 @@ export default function Home() {
             <h2 id="work-title" className={sideLeadClass}>
               Selected work
             </h2>
-            <p className="mt-3 font-sans text-[15px] leading-[1.4] text-black/70 md:text-[16px]">
-              Case studies coming soon
-            </p>
             <div className="mt-6 grid grid-cols-1 gap-6 min-[1025px]:grid-cols-2">
               <CaseStudyArticle project={frxCaseStudy} />
               <CaseStudyArticle project={dellCaseStudy} />

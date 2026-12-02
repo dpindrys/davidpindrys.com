@@ -2,7 +2,13 @@ import type { ReactNode } from "react";
 
 import ZoomableProblemImage from "../../components/ZoomableProblemImage";
 import ZoomableProblemMediaPair from "../../components/ZoomableProblemMediaPair";
-import FrxPrototypeScanGallery from "./FrxPrototypeScanGallery";
+// import FrxPrototypeScanGallery from "./FrxPrototypeScanGallery";
+import OouxTermLink from "./OouxTermLink";
+import {
+  frxDesignSection,
+  frxInformationSection,
+  frxValidationSection,
+} from "./frxDesignValidationData";
 import { frxNavScrollMtClass } from "./frxCaseStudyNav";
 import {
   frxMetaEyebrowClass,
@@ -16,6 +22,7 @@ import {
 } from "./frxCaseStudyTypography";
 
 const mediaCardClass = `${frxOutlineCardClass} overflow-hidden bg-white`;
+const zoomMediaShellClass = "min-w-0 w-full";
 
 /** Legacy exports for DCHP, OVCP, VEHR — unchanged large type. */
 export const rowHeadingClass =
@@ -82,8 +89,6 @@ export function FrxProcessRow({
 
 export { mediaCardClass, frxStrategyHeadlineClass };
 
-const zoomMediaShellClass = "min-w-0 w-full";
-
 const strategyMedia = [
   {
     kind: "image" as const,
@@ -97,45 +102,59 @@ const strategyMedia = [
   },
 ];
 
-/** Mapping + testing — after the main problem card, before the solution walkthrough. */
+function TriedLearnedChanged({
+  tried,
+  learned,
+  changed,
+}: {
+  tried: string;
+  learned: string;
+  changed: string;
+}) {
+  const rows = [
+    { label: "What we tried", body: tried },
+    { label: "What we learned", body: learned },
+    { label: "What changed", body: changed },
+  ] as const;
+
+  return (
+    <dl className="mt-4 flex flex-col gap-3">
+      {rows.map((row) => (
+        <div key={row.label}>
+          <dt className={`${frxSectionBodyClass} font-semibold text-black`}>
+            {row.label}
+          </dt>
+          <dd className={`${frxSectionBodyClass} mt-1`}>{row.body}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** Information → Validation → Final Design (after research/blueprint). */
 export function FrxSectionsBeforeSolution() {
   return (
     <>
       <section
-        id="frx-nav-strategy"
+        id="frx-nav-information"
         data-frx-case-study-section=""
         className={`${frxSectionGapClass} ${frxNavScrollMtClass}`}
-        aria-labelledby="frx-strategy-structure-heading"
+        aria-labelledby="frx-information-heading"
       >
-        <p className={frxMetaEyebrowClass}>Strategy</p>
+        <p className={frxMetaEyebrowClass}>{frxInformationSection.eyebrow}</p>
         <div className="mt-6 flex w-full flex-col gap-6 md:gap-8">
-          <div className={frxSplitRowGridClass}>
-            <div className={frxSectionIntroStackClass}>
-              <h2
-                id="frx-strategy-structure-heading"
-                className={frxStrategyHeadlineClass}
-              >
-                Identifying the elements of a refill
-              </h2>
-              <p className={frxSectionBodyClass}>
-                Structuring the digital workflow around how nurses handle
-                refills in the clinic.
-              </p>
-              <p className={frxSectionBodyClass}>
-                I observed nurses processing refills using paper and fax, then
-                used object-oriented UX (OOUX) to map the key elements, their
-                relationships, and the actions nurses needed to take. That map
-                grounded the digital workflow in familiar clinical practices
-                before I began wireframing.
-              </p>
-            </div>
-            <ZoomableProblemImage
-              src="/images/frx/disconnected.png"
-              alt="Clinic desk with paper refill forms, laptop, and phone alongside clinical workflow materials"
-              shellClassName={`${mediaCardClass} w-full`}
-              imgClassName="block h-auto w-full rounded-md border-0"
-              elevateOnHover={false}
-            />
+          <div className={`${frxSectionIntroStackClass} max-w-3xl`}>
+            <h2
+              id="frx-information-heading"
+              className={frxStrategyHeadlineClass}
+            >
+              {frxInformationSection.title}
+            </h2>
+            <p className={frxSectionBodyClass}>
+              {frxInformationSection.leadBefore}
+              <OouxTermLink />
+              {frxInformationSection.leadAfter}
+            </p>
           </div>
 
           <div
@@ -150,58 +169,164 @@ export function FrxSectionsBeforeSolution() {
       </section>
 
       <section
-        id="frx-nav-prototyping"
+        id="frx-nav-validation"
         data-frx-case-study-section=""
         className={`${frxSectionGapClass} ${frxNavScrollMtClass}`}
-        aria-labelledby="frx-testing-iterating-heading"
+        aria-labelledby="frx-validation-heading"
       >
-        <p className={frxMetaEyebrowClass}>Prototyping and iterating</p>
-        <div className="mt-6 flex w-full flex-col gap-6 md:gap-8">
-          <div
-            className={`${mediaCardClass} grid w-full min-w-0 grid-cols-1 gap-4 md:grid-cols-2 md:gap-5`}
-          >
-              <ZoomableProblemImage
-                src="/images/frx/test1.png"
-                alt="Refill interface emphasizing essential information with secondary details deferred"
-                shellClassName={zoomMediaShellClass}
-                imgClassName="block h-auto w-full rounded-md border-0"
-                elevateOnHover={false}
-              />
-              <ZoomableProblemImage
-                src="/images/frx/test2.png"
-                alt="Refill form with today’s date pre-selected to reduce decision friction"
-                shellClassName={zoomMediaShellClass}
-                imgClassName="block h-auto w-full rounded-md border-0"
-                elevateOnHover={false}
-              />
-          </div>
+        <p className={frxMetaEyebrowClass}>{frxValidationSection.eyebrow}</p>
+        <div className={`${frxSectionIntroStackClass} mt-6 max-w-3xl`}>
+          <h2 id="frx-validation-heading" className={frxStrategyHeadlineClass}>
+            {frxValidationSection.title}
+          </h2>
+          <p className={frxSectionBodyClass}>{frxValidationSection.lead}</p>
+        </div>
 
-          <div className={frxSplitRowGridClass}>
-            <div className={frxSectionIntroStackClass}>
-              <h2
-                id="frx-testing-iterating-heading"
-                className={frxStrategyHeadlineClass}
-              >
-                Refining with clinic staff
-              </h2>
-              <p className={frxSectionBodyClass}>
-                Testing narrowed the interface to what staff needed most: enough
-                context to act safely, without making each refill another chart
-                review.
-              </p>
-              <p className={frxSectionBodyClass}>
-                I started with low-fi screens guided by one rule: show only
-                what&apos;s needed for the next critical action. Each iteration
-                cut more until we hit the minimum viable information to refill
-                safely. Piloting then surfaced the edge cases studio testing
-                couldn&apos;t, including expired scripts, zero-refill states, and
-                clinic-vs-home shipping that needed clearer in-flow messaging.
-              </p>
-            </div>
-            <div className="min-w-0 w-full">
-              <FrxPrototypeScanGallery />
+        <div className="mt-8 flex w-full flex-col md:mt-10">
+          {frxValidationSection.lessons.map((lesson, index) => (
+            <article
+              key={lesson.id}
+              className={`${frxSplitRowGridClass} ${
+                index === 0
+                  ? "pt-0"
+                  : "border-t border-black/10 pt-10 md:pt-12"
+              } pb-10 md:pb-12`}
+            >
+              <div className={frxSectionIntroStackClass}>
+                <h3 className={frxSectionTitleClass}>{lesson.title}</h3>
+                <TriedLearnedChanged
+                  tried={lesson.tried}
+                  learned={lesson.learned}
+                  changed={lesson.changed}
+                />
+              </div>
+              <figure className={`${mediaCardClass} min-w-0 w-full`}>
+                <ZoomableProblemImage
+                  src={lesson.imageSrc}
+                  alt={lesson.imageAlt}
+                  shellClassName="w-full min-w-0"
+                  imgClassName={
+                    lesson.id === "timing"
+                      ? "block h-auto w-full rounded-md border-b border-black/10"
+                      : "block h-auto w-full rounded-md border-0"
+                  }
+                  elevateOnHover={false}
+                />
+                <figcaption className="mt-3 font-sans text-[14px] leading-[1.45] text-black/65">
+                  {lesson.imageNote}
+                </figcaption>
+              </figure>
+            </article>
+          ))}
+        </div>
+
+        {/* Pilot findings — restore when ready
+        <div className={`${frxSplitRowGridClass} border-t border-black/10 pt-10 md:pt-12`}>
+          <div className={frxSectionIntroStackClass}>
+            <h3 className={frxSectionTitleClass}>
+              {frxValidationSection.pilot.title}
+            </h3>
+            <p className={frxSectionBodyClass}>
+              {frxValidationSection.pilot.intro}
+            </p>
+            <div className="mt-2 flex flex-col gap-5">
+              <div>
+                <p className="font-sans text-[12px] font-medium uppercase tracking-[0.12em] text-black/55">
+                  Implemented refinements
+                </p>
+                <ul className="mt-3 flex list-disc flex-col gap-3 pl-5">
+                  {frxValidationSection.pilot.implemented.map((item) => (
+                    <li key={item.finding} className={frxSectionBodyClass}>
+                      <span className="text-black/80">{item.finding}</span>{" "}
+                      <span className="text-black/65">{item.response}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="font-sans text-[12px] font-medium uppercase tracking-[0.12em] text-black/55">
+                  Future opportunities
+                </p>
+                <ul className="mt-3 flex list-disc flex-col gap-3 pl-5">
+                  {frxValidationSection.pilot.future.map((item) => (
+                    <li key={item.finding} className={frxSectionBodyClass}>
+                      <span className="text-black/80">{item.finding}</span>{" "}
+                      <span className="text-black/65">{item.response}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
+          <div className="min-w-0 w-full">
+            <FrxPrototypeScanGallery />
+          </div>
+        </div>
+        */}
+      </section>
+
+      <section
+        id="frx-nav-design"
+        data-frx-case-study-section=""
+        className={`${frxSectionGapClass} ${frxNavScrollMtClass}`}
+        aria-labelledby="frx-design-heading"
+      >
+        <p className={frxMetaEyebrowClass}>{frxDesignSection.eyebrow}</p>
+        <div className={`${frxSectionIntroStackClass} mt-6 max-w-3xl`}>
+          <h2 id="frx-design-heading" className={frxStrategyHeadlineClass}>
+            {frxDesignSection.title}
+          </h2>
+          <p className={frxSectionBodyClass}>{frxDesignSection.lead}</p>
+        </div>
+
+        <div className="mt-8 flex w-full flex-col md:mt-10">
+          {frxDesignSection.decisions.map((decision, index) => (
+            <article
+              key={decision.id}
+              className={`${frxSplitRowGridClass} ${
+                index === 0
+                  ? "pt-0"
+                  : "border-t border-black/10 pt-10 md:pt-12"
+              } pb-10 md:pb-12`}
+            >
+              <div className={frxSectionIntroStackClass}>
+                <p className="font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-black/55">
+                  {decision.label}
+                </p>
+                <h3 className={frxSectionTitleClass}>{decision.title}</h3>
+                <div>
+                  <p className={`${frxSectionBodyClass} font-semibold text-black`}>
+                    Evidence
+                  </p>
+                  <p className={`${frxSectionBodyClass} mt-1`}>
+                    {decision.evidence}
+                  </p>
+                </div>
+                <div>
+                  <p className={`${frxSectionBodyClass} font-semibold text-black`}>
+                    Design response
+                  </p>
+                  <p className={`${frxSectionBodyClass} mt-1`}>
+                    {decision.response}
+                  </p>
+                </div>
+              </div>
+              <figure className={`${mediaCardClass} min-w-0 w-full`}>
+                <ZoomableProblemImage
+                  src={decision.imageSrc}
+                  alt={decision.imageAlt}
+                  shellClassName="w-full min-w-0"
+                  imgClassName="block h-auto w-full rounded-md border-0"
+                  elevateOnHover={false}
+                />
+                {"caption" in decision && decision.caption ? (
+                  <figcaption className="mt-3 font-sans text-[14px] leading-[1.45] text-black/65">
+                    {decision.caption}
+                  </figcaption>
+                ) : null}
+              </figure>
+            </article>
+          ))}
         </div>
       </section>
     </>

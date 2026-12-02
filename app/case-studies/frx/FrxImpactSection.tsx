@@ -235,7 +235,7 @@ export default function FrxImpactSection() {
       aria-labelledby="frx-impact-heading"
     >
       <div
-        id="frx-nav-impact"
+        id="frx-nav-outcomes"
         data-frx-case-study-section=""
         className={frxNavScrollMtClass}
       >
@@ -246,16 +246,7 @@ export default function FrxImpactSection() {
               {frxImpactSectionIntro.title}
             </h2>
             <p className={frxSectionBodyClass}>
-              The final workflow let staff move from refill need to submission in
-              one place: scan the essentials, verify prescription details, and
-              submit with the required patient, shipping, and confirmation context
-              close at hand.
-            </p>
-            <p className={frxSectionBodyClass}>
-              I partnered closely with front-end engineers through build,
-              reviewing each implementation against the prototype to keep
-              interaction details, edge case handling, and information density
-              intact from design through release.
+              {frxImpactSectionIntro.body}
             </p>
           </div>
         </header>

@@ -4,6 +4,8 @@ import FrxBelowHero from "./FrxBelowHero";
 import FrxChallengeCard from "./FrxChallengeCard";
 import { FrxSectionsBeforeSolution } from "./FrxExtendedSections";
 import FrxImpactSection from "./FrxImpactSection";
+import FrxResearchSection from "./FrxResearchSection";
+import FrxServiceBlueprint from "./FrxServiceBlueprint";
 import { frxNavScrollMtClass } from "./frxCaseStudyNav";
 
 function NavAnchor({ id, children }: { id: string; children: ReactNode }) {
@@ -14,7 +16,10 @@ function NavAnchor({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
-/** Overview → Challenge → Strategy/Prototyping → Impact (hero lives in FrxCaseStudyView). */
+/**
+ * Overview → Challenge → Research → Blueprint → Information → Validation →
+ * Final Design → Outcomes (hero lives in FrxCaseStudyView).
+ */
 export default function FrxCaseStudyBody() {
   return (
     <>
@@ -23,6 +28,10 @@ export default function FrxCaseStudyBody() {
       </NavAnchor>
 
       <FrxChallengeCard />
+
+      <FrxResearchSection />
+
+      <FrxServiceBlueprint />
 
       <FrxSectionsBeforeSolution />
 

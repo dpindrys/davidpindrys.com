@@ -1,6 +1,8 @@
 export const frxImpactSectionIntro = {
-  eyebrow: "Impact in practice",
+  eyebrow: "Outcomes",
   title: "What changed for staff and patients",
+  body:
+    "After launch, clinic staff reported less time chasing refill status and faster answers for patients—while the workflow scaled across Fresenius clinics.",
 } as const;
 
 export type FrxImpactThemeKey = "green" | "blue" | "slate";
@@ -17,7 +19,8 @@ export const frxImpactEvidenceRows: readonly FrxImpactEvidenceRow[] = [
   {
     theme: "green",
     headline: "Time saved for clinic staff",
-    description: "Fewer calls, less paperwork, and no more status chases.",
+    description:
+      "Fewer calls, less paperwork, and easier access to shipment information.",
     quote:
       "Realistically on a big program you're saving 2–3 hours per week.",
     attribution: "Program manager overseeing 4 clinics",
@@ -25,16 +28,16 @@ export const frxImpactEvidenceRows: readonly FrxImpactEvidenceRow[] = [
   {
     theme: "blue",
     headline: "Faster answers for patients",
-    description: "Refill and shipment status is visible in real time.",
+    description: "Shipment information is accessible from the patient’s chart.",
     quote:
       "With a couple clicks I could see it shipped two days ago and immediately call the patient back.",
     attribution: "HT program manager",
   },
   {
     theme: "slate",
-    headline: "Better medication adherence",
+    headline: "Better visibility into refill gaps",
     description:
-      "Clinicians can see refill history and catch gaps before patients run out.",
+      "Refill history helps clinicians identify gaps and follow up with patients.",
     quote:
       "I know to ask if they need their Velforo because I can see they haven't refilled in a few months.",
     attribution: "HT RN",
