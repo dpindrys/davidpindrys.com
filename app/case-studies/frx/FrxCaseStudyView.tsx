@@ -83,11 +83,36 @@ export default function FrxCaseStudyView() {
     pauseWhenOffscreenRef: heroCaptionRef,
   });
 
+  /** While smooth-scrolling from a nav click, ignore spy updates so the highlight does not thrash. */
+  const navScrollLockRef = useRef<FrxCaseStudyNavId | null>(null);
+  const navScrollUnlockTimerRef = useRef<number | null>(null);
+
   const scrollToSection = useCallback((sectionId: FrxCaseStudyNavId) => {
     const target = document.getElementById(sectionId);
     if (!target) return;
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    navScrollLockRef.current = sectionId;
     setActiveNavId(sectionId);
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    if (navScrollUnlockTimerRef.current != null) {
+      window.clearTimeout(navScrollUnlockTimerRef.current);
+    }
+
+    const unlock = () => {
+      navScrollLockRef.current = null;
+      navScrollUnlockTimerRef.current = null;
+    };
+
+    const onScrollEnd = () => {
+      window.removeEventListener("scrollend", onScrollEnd);
+      unlock();
+    };
+    window.addEventListener("scrollend", onScrollEnd, { once: true });
+    navScrollUnlockTimerRef.current = window.setTimeout(() => {
+      window.removeEventListener("scrollend", onScrollEnd);
+      unlock();
+    }, 900);
   }, []);
 
   useEffect(() => {
@@ -97,35 +122,79 @@ export default function FrxCaseStudyView() {
 
     if (sectionEls.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting);
-        if (visible.length === 0) return;
-
-        const anchorY = window.innerHeight * 0.18;
-
-        const best = [...visible].sort((a, b) => {
-          const aTop = a.boundingClientRect.top;
-          const bTop = b.boundingClientRect.top;
-          const aDist = Math.abs(aTop - anchorY);
-          const bDist = Math.abs(bTop - anchorY);
-          if (aDist !== bDist) return aDist - bDist;
-          return bTop - aTop;
-        })[0];
-
-        if (best?.target.id) {
-          setActiveNavId(best.target.id as FrxCaseStudyNavId);
-        }
-      },
-      {
-        // Band near the top of the viewport — matches scroll-mt eyebrow landings.
-        rootMargin: "-8% 0px -65% 0px",
-        threshold: [0, 0.01, 0.1, 0.25, 0.5, 0.75, 1],
-      },
+    const indexById = new Map(
+      sectionEls.map((el, index) => [el.id as FrxCaseStudyNavId, index]),
     );
 
-    sectionEls.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    let frame = 0;
+    let desktop = window.matchMedia("(min-width: 768px)").matches;
+
+    const updateActive = () => {
+      frame = 0;
+      if (navScrollLockRef.current) return;
+
+      // Forward/back anchors differ so Blueprint ↔ Architecture does not flicker
+      // when a section top sits near the threshold (tall blueprint, shorter architecture).
+      const forwardAnchor = desktop ? 48 : 120;
+      const backwardAnchor = desktop ? 120 : 180;
+
+      let candidate = sectionEls[0].id as FrxCaseStudyNavId;
+      for (const el of sectionEls) {
+        if (el.getBoundingClientRect().top <= forwardAnchor) {
+          candidate = el.id as FrxCaseStudyNavId;
+        } else {
+          break;
+        }
+      }
+
+      const doc = document.documentElement;
+      const atBottom =
+        window.scrollY + window.innerHeight >= doc.scrollHeight - 4;
+      if (atBottom) {
+        candidate = sectionEls[sectionEls.length - 1].id as FrxCaseStudyNavId;
+      }
+
+      setActiveNavId((prev) => {
+        if (candidate === prev) return prev;
+
+        const prevIndex = indexById.get(prev);
+        const nextIndex = indexById.get(candidate);
+        if (prevIndex == null || nextIndex == null) return candidate;
+
+        // Moving forward: accept immediately once the next section crosses the top.
+        if (nextIndex > prevIndex) return candidate;
+
+        // Moving backward: keep the later section active until its top is clearly
+        // below the reading line (hysteresis against Blueprint/Architecture thrash).
+        const leaving = sectionEls[prevIndex];
+        if (leaving.getBoundingClientRect().top > backwardAnchor) {
+          return candidate;
+        }
+        return prev;
+      });
+    };
+
+    const onScrollOrResize = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateActive);
+    };
+
+    const onResize = () => {
+      desktop = window.matchMedia("(min-width: 768px)").matches;
+      onScrollOrResize();
+    };
+
+    updateActive();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onResize);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      if (navScrollUnlockTimerRef.current != null) {
+        window.clearTimeout(navScrollUnlockTimerRef.current);
+      }
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
   return (

@@ -2,8 +2,6 @@
 
 import { useCallback, useEffect, useId, useState } from "react";
 
-import { ZOOM_MODAL_MEDIA_CLASSNAME } from "../../components/zoomModalMediaClassName";
-
 const OOUX_IMAGE_SRC = "/images/frx/ooux-explainer.webp";
 const OOUX_IMAGE_ALT =
   "Diagram explaining object-oriented UX: objects, relationships, and actions";
@@ -11,7 +9,7 @@ const OOUX_LEARN_MORE_HREF = "https://ooux.com/what-is-ooux";
 
 /**
  * Inline “object-oriented UX” control that opens an explainer image modal.
- * The modal image links out to ooux.com.
+ * A caption below the image links out to ooux.com.
  */
 export default function OouxTermLink() {
   const titleId = useId();
@@ -76,28 +74,23 @@ export default function OouxTermLink() {
             <p id={titleId} className="sr-only">
               Object-oriented UX explainer
             </p>
-            <a
-              href={OOUX_LEARN_MORE_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block min-w-0 max-w-full outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-              aria-label="Learn more about object-oriented UX on ooux.com (opens in a new tab)"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={OOUX_IMAGE_SRC}
-                alt={OOUX_IMAGE_ALT}
-                className={`${ZOOM_MODAL_MEDIA_CLASSNAME} cursor-pointer`}
-              />
-            </a>
-            <a
-              href={OOUX_LEARN_MORE_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-sans text-[14px] font-medium text-white underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
-            >
-              Learn more on ooux.com
-            </a>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={OOUX_IMAGE_SRC}
+              alt={OOUX_IMAGE_ALT}
+              className="pointer-events-none box-border h-auto max-h-[80vh] w-auto max-w-full border-0 object-contain shadow-none"
+            />
+            <p className="font-sans text-[14px] font-medium text-white">
+              Source:{" "}
+              <a
+                href={OOUX_LEARN_MORE_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 hover:text-white/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              >
+                What is OOUX?
+              </a>
+            </p>
           </div>
         </div>
       ) : null}

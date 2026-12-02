@@ -1,8 +1,11 @@
 export const vehrBelowHeroMeta = [
-  { label: "Role", value: "Founding Product Design Lead" },
-  { label: "Client", value: "VEHR Technologies" },
-  { label: "Timeline", value: "4 months" },
-  { label: "Status", value: "In development" },
+  { label: "Role", value: "Founding Product Designer" },
+  { label: "Team", value: "Physician founder and engineering students" },
+  { label: "Timeline", value: "Four months" },
+  {
+    label: "Deliverable",
+    value: "Interactive prototype and component library",
+  },
 ] as const;
 
 export const vehrHeroFocusPills = [
@@ -11,21 +14,17 @@ export const vehrHeroFocusPills = [
   "Clinical Workflows",
 ] as const;
 
-export const vehrHeroLead = {
-  body:
-    "As founding product design lead, I partnered with VEHR’s physician founder to design a new way to review patient charts. I led workflow design, information architecture, and the UI system that VEHR’s engineering team is now implementing.",
-} as const;
-
-/** Page Overview band above the ROLE / CLIENT meta row. */
 export const vehrOverviewSection = {
   eyebrow: "Overview",
-  body: vehrHeroLead.body,
+  title: "Making the patient story easier to see",
+  body: "I partnered with a practicing physician to design a visual approach to chart review—connecting encounters, diagnoses, medications, and results across time. As founding product designer, I led workflow mapping, information architecture, prototyping, and the visual design system.",
+  statusNote: "Current status: in development.",
 } as const;
 
 export const vehrBelowHeroTestimonial = {
   quote:
-    "As a first-time founder, David's guidance was crucial. His work greatly advanced our team's quality and timeline.",
-  name: "Cole Marolf MD",
+    "David demonstrated strong insight into reframing healthcare data interaction… especially the heat map, which improved data density while maintaining clarity.",
+  name: "Dr. Cole Marolf",
   title: "Practicing clinician & Founder, VEHR Technologies",
   avatarSrc: "/images/cole.png",
 } as const;

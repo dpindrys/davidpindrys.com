@@ -10,7 +10,6 @@ export const frxBlueprintSection = {
   title: "Existing refill workflow",
   lead:
     "Mapping the existing refill process revealed where clinic staff relied on paper, fax, and phone calls to coordinate with the pharmacy. These handoffs highlighted opportunities to reduce manual work and improve access to refill information.",
-  caption: "Retrospective reconstruction based on project materials.",
   opportunities: [
     "Make refill needs and essential prescription details easy to review, in one place.",
     "Enable routine refills and manage exceptions within CareTeamHub.",

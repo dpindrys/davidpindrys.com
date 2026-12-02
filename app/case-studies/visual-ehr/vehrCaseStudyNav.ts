@@ -1,12 +1,13 @@
 /** Scroll targets in the Visual EHR case study (sidebar nav + scrollspy). */
 export const vehrCaseStudyNavSections = [
   { id: "vehr-nav-overview", label: "Overview" },
-  { id: "vehr-nav-challenge", label: "Challenge #1" },
-  { id: "vehr-nav-strategy", label: "Strategy" },
-  { id: "vehr-nav-groundwork", label: "Foundation" },
-  { id: "vehr-nav-trends", label: "Challenge #2" },
-  { id: "vehr-nav-examples", label: "Examples" },
-  { id: "vehr-nav-prototype", label: "Prototype" },
+  { id: "vehr-nav-challenge", label: "Challenge" },
+  { id: "vehr-nav-research", label: "Research" },
+  { id: "vehr-nav-architecture", label: "Architecture" },
+  { id: "vehr-nav-principles", label: "Principles" },
+  { id: "vehr-nav-validation", label: "Validation" },
+  { id: "vehr-nav-experience", label: "Experience" },
+  { id: "vehr-nav-outcomes", label: "Outcomes" },
 ] as const;
 
 /** Gap above section eyebrows; clears mobile sticky chrome, modest on desktop sidebar. */

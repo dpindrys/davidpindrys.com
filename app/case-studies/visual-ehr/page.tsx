@@ -3,13 +3,13 @@ import VehrCaseStudyView from "./VehrCaseStudyView";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Rebuilding chart review around the patient story",
+  title: "Making the patient story easier to see",
   description:
-    "A timeline-based EHR that reorganizes fragmented records into a coherent longitudinal clinical narrative.",
+    "A visual approach to chart review that connects encounters, diagnoses, medications, and results across time.",
   openGraph: {
-    title: "Rebuilding chart review around the patient story | David Pindrys",
+    title: "Making the patient story easier to see | David Pindrys",
     description:
-      "A timeline-based EHR that reorganizes fragmented records into a coherent longitudinal clinical narrative.",
+      "A visual approach to chart review that connects encounters, diagnoses, medications, and results across time.",
   },
 };
 

@@ -4,6 +4,7 @@ import {
   frxMetaLabelClass,
   frxMetaValueClass,
   frxSectionBodyClass,
+  frxStrategyHeadlineClass,
 } from "../frx/frxCaseStudyTypography";
 
 export default function VehrBelowHero() {
@@ -13,11 +14,18 @@ export default function VehrBelowHero() {
       aria-labelledby="vehr-overview-heading"
     >
       <div className="flex min-w-0 flex-col">
-        <p id="vehr-overview-heading" className={frxMetaEyebrowClass}>
-          {vehrOverviewSection.eyebrow}
-        </p>
+        <p className={frxMetaEyebrowClass}>{vehrOverviewSection.eyebrow}</p>
+        <h2
+          id="vehr-overview-heading"
+          className={`${frxStrategyHeadlineClass} mt-4 md:mt-5`}
+        >
+          {vehrOverviewSection.title}
+        </h2>
         <p className={`${frxSectionBodyClass} mt-4 md:mt-5`}>
           {vehrOverviewSection.body}
+        </p>
+        <p className={`${frxSectionBodyClass} mt-3 text-black/65`}>
+          {vehrOverviewSection.statusNote}
         </p>
       </div>
 

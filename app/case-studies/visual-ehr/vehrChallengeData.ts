@@ -1,3 +1,25 @@
+export const vehrChallengeIntro = {
+  eyebrow: "The challenge",
+  title: "Patient information was available. The connections took work.",
+  body: "Reviewing a patient’s history meant moving between notes, medication lists, lab results, and encounters. Clinicians had to reconstruct the relationships themselves: what changed, what happened around that change, and what might warrant closer investigation.\n\nDense tables made changes difficult to scan, while overlapping graphs placed measurements with different scales into the same visual space.\n\nThe design challenge was to make those relationships easier to investigate while keeping the underlying clinical detail accessible.",
+} as const;
+
+export const vehrChallengeMedia = [
+  {
+    src: "/images/vehr/source-oriented.png",
+    alt: "Illustration of a clinician facing a fragmented, source-oriented electronic chart",
+    caption:
+      "Source-oriented records keep clinical detail available, but separate the relationships clinicians need to reconstruct.",
+  },
+  {
+    src: "/images/vehr/overload.png",
+    alt: "Overlapping multi-scale trend lines where clinically important changes are hard to scan",
+    caption:
+      "Overlapping graphs with competing scales make meaningful change harder to notice at a glance.",
+  },
+] as const;
+
+/** Legacy cluster shape retained for unused historical VEHR sections. */
 export type VehrChallengeCluster = {
   id: string;
   title: string;
@@ -9,44 +31,13 @@ export type VehrChallengeCluster = {
   attribution: string;
 };
 
-export const vehrChallengeIntro = {
-  title: "Source-based records fragment longitudinal reasoning",
-  body:
-    "Most EHRs organize information by storage type rather than by how clinicians reconstruct patient history. Labs, medications, vitals, diagnoses, and notes are separated across tabs, tables, and isolated trend views — forcing clinicians to manually piece together what changed, when it changed, and why it mattered.",
-  imageSrc: "/images/vehr/source-oriented.png",
-  imageAlt:
-    "Clinician overwhelmed at a cluttered source-oriented EHR, with a thought bubble of scattered paper records",
-} as const;
-
-/** Removed from the Challenge card; kept for reuse elsewhere. */
-export const vehrChallengeQuotesUnused = [
-  {
-    quote:
-      "The trends are technically there, but interpreting them takes work.",
-    attribution: "Internal Medicine Physician",
-  },
-  {
-    quote:
-      "Labs, meds, vitals, notes: everything lives in separate places, so clinical context gets fragmented.",
-    attribution: "Hospital Clinician",
-  },
-] as const;
-
-export const vehrChallengeQuotes = [
-  {
-    quote:
-      "Labs, meds, vitals, notes: everything lives in separate places, so clinical context gets fragmented.",
-    attribution: "Hospital Clinician",
-  },
-] as const;
-
 export const vehrChallengeClusters: readonly VehrChallengeCluster[] = [
   {
     id: "trends-noise",
     title: "Trends become noise quickly",
     panelLabel: "Overloaded",
     description:
-      "Labs and vitals are clinically valuable longitudinally, but multi-scale trend views often bury meaningful change in visual noise. Interpreting whether a value matters — and what surrounded it — becomes its own reconstruction task.",
+      "Labs and vitals are clinically valuable longitudinally, but multi-scale trend views often bury meaningful change in visual noise.",
     imageSrc: "/images/vehr/overload.png",
     imageAlt:
       "Overlapping multi-scale trend lines where clinically important changes are buried in visual noise",
@@ -59,7 +50,7 @@ export const vehrChallengeClusters: readonly VehrChallengeCluster[] = [
     title: "Clinical context becomes fragmented",
     panelLabel: "Fragmented",
     description:
-      "Labs, medications, vitals, notes, and diagnoses often live in separate tabs and workflows. Reviewing a patient story requires repeated context switching and cross-referencing across disconnected views.",
+      "Labs, medications, vitals, notes, and diagnoses often live in separate tabs and workflows.",
     imageSrc: "/images/vehr/epic-encounters.png",
     imageAlt:
       "Epic EHR encounter list organized as disconnected modules across the chart",
@@ -72,7 +63,7 @@ export const vehrChallengeClusters: readonly VehrChallengeCluster[] = [
     title: "Mental model mismatch",
     panelLabel: "Mismatched",
     description:
-      "Most EHRs reflect how information is stored rather than how clinicians naturally reconstruct patient history. Clinical reasoning is longitudinal and relational, but source-based records force providers into chart scavenger hunts.",
+      "Most EHRs reflect how information is stored rather than how clinicians naturally reconstruct patient history.",
     imageSrc: "/images/vehr/map.png",
     imageAlt:
       "Clinical workflow map connecting problems, events, and outcomes across patient history",

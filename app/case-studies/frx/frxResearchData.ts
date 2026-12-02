@@ -11,11 +11,20 @@ export const frxResearchSection = {
   lead:
     "Working on a compressed timeline, I partnered with the product manager to understand how clinic staff coordinated refills with the pharmacy. We combined conversations with nurses and dietitians, existing refill forms, and early interface reviews to identify the information and decisions staff needed at each step.",
   focus:
-    "This put focus on how staff recognized a refill need, confirmed the details, submitted the request, and answered patients’ questions afterward.",
-  questions: [
-    "How do staff identify and prepare for refill needs?",
-    "What information do they need before submitting?",
-    "Where do handoffs create extra work or uncertainty?",
+    "We focused on how staff identified due and overdue refills, handled exceptions, and accessed information for patient communication.",
+  findings: [
+    {
+      title: "Refills involved more than placing an order.",
+      body: "Staff needed to check prescription eligibility, timing, shipping details, and patient authorization before submitting.",
+    },
+    {
+      title: "Follow-up created additional work.",
+      body: "Answering a patient’s delivery question often meant contacting the pharmacy, even when the refill had already shipped.",
+    },
+    {
+      title: "Routine refills and exceptions required different support.",
+      body: "Expired prescriptions, exhausted refills, and urgent requests complicated an otherwise straightforward transaction.",
+    },
   ],
   observation: {
     src: "/images/frx/disconnected.png",

@@ -1,12 +1,15 @@
 import type { ReactNode } from "react";
 
-import VehrAppliedExamplesShell from "./VehrAppliedExamplesShell";
 import VehrBelowHero from "./VehrBelowHero";
 import VehrChallengeCard from "./VehrChallengeCard";
 import VehrClosingSections from "./VehrClosingSections";
-import VehrGroundworkSection from "./VehrGroundworkSection";
-import VehrSymptomsOnTimelineSection from "./VehrPatientReportedOutcomesSection";
-import VehrStrategySection from "./VehrStrategySection";
+import {
+  VehrArchitectureSection,
+  VehrExperienceSection,
+  VehrPrinciplesSection,
+  VehrResearchSection,
+  VehrValidationSection,
+} from "./VehrNarrativeSections";
 import { vehrNavScrollMtClass } from "./vehrCaseStudyNav";
 
 function NavAnchor({ id, children }: { id: string; children: ReactNode }) {
@@ -17,7 +20,10 @@ function NavAnchor({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
-/** Overview → Challenge → Strategy → Groundwork → Examples → Prototype. */
+/**
+ * Overview → Challenge → Research → Architecture → Principles →
+ * Validation → Final experience → Outcomes (hero lives in VehrCaseStudyView).
+ */
 export default function VehrCaseStudyBody() {
   return (
     <>
@@ -27,19 +33,17 @@ export default function VehrCaseStudyBody() {
 
       <VehrChallengeCard />
 
-      <VehrStrategySection />
+      <VehrResearchSection />
 
-      <VehrGroundworkSection />
+      <VehrArchitectureSection />
 
-      <NavAnchor id="vehr-nav-examples">
-        <VehrAppliedExamplesShell>
-          <VehrSymptomsOnTimelineSection />
-        </VehrAppliedExamplesShell>
-      </NavAnchor>
+      <VehrPrinciplesSection />
 
-      <NavAnchor id="vehr-nav-prototype">
-        <VehrClosingSections />
-      </NavAnchor>
+      <VehrValidationSection />
+
+      <VehrExperienceSection />
+
+      <VehrClosingSections />
     </>
   );
 }

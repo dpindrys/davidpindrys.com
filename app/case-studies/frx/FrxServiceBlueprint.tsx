@@ -59,10 +59,7 @@ export default function FrxServiceBlueprint() {
         <p className={frxSectionBodyClass}>{frxBlueprintSection.lead}</p>
       </div>
 
-      <p className="mt-8 max-w-3xl font-sans text-[14px] leading-[1.45] text-black/65 md:mt-10">
-        {frxBlueprintSection.caption}
-      </p>
-      <div className="mt-3">
+      <div className="mt-8 md:mt-10">
         {/* Desktop / tablet: horizontal scroll region keeps lane rows aligned. */}
         <div
           className="hidden overflow-x-auto rounded-[16px] border border-black/30 bg-white md:block"
@@ -72,9 +69,9 @@ export default function FrxServiceBlueprint() {
         >
           <table className="min-w-[68rem] border-collapse text-left">
             <caption className="sr-only">
-              {frxBlueprintSection.caption} Current-state refill workflow across
-              five stages and five work lanes. Design opportunities appear in a
-              separate row and describe potential improvements only.
+              Current-state refill workflow across five stages and five work
+              lanes. Design opportunities appear in a separate row and describe
+              potential improvements only.
             </caption>
             <thead>
               <tr className="border-b border-black/10 bg-white">

@@ -17,7 +17,7 @@ const captionClass =
   "mt-3 font-sans text-[14px] leading-[1.45] text-black/65";
 
 export default function FrxResearchSection() {
-  const { observation, refillForms, questions } = frxResearchSection;
+  const { observation, refillForms, findings } = frxResearchSection;
 
   return (
     <section
@@ -52,11 +52,12 @@ export default function FrxResearchSection() {
 
         <div className={frxSplitRowGridClass}>
           <div className={frxSectionIntroStackClass}>
-            <h3 className={frxStrategyHeadlineClass}>Research questions</h3>
-            <ol className="mt-1 flex list-decimal flex-col gap-3 pl-5">
-              {questions.map((question) => (
-                <li key={question} className={frxSectionBodyClass}>
-                  {question}
+            <h3 className={frxStrategyHeadlineClass}>Research findings</h3>
+            <ol className="mt-1 flex list-decimal flex-col gap-4 pl-5">
+              {findings.map((finding) => (
+                <li key={finding.title} className={frxSectionBodyClass}>
+                  <span className="font-semibold text-black">{finding.title}</span>{" "}
+                  {finding.body}
                 </li>
               ))}
             </ol>
