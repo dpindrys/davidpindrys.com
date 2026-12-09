@@ -2,9 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { TalkButton } from "./ContactModal";
-import { CONTACT_HREF } from "./Header";
 import LinkedInButton from "./LinkedInButton";
-import { buttonTextClass } from "./buttonTokens";
 import { heroBandClass } from "../lib/heroBand";
 import { bodyClass, columnClass, sideLeadClass } from "../lib/pageStyles";
 
@@ -17,19 +15,16 @@ export default function Footer() {
     <footer className={`w-full px-6 md:px-10 ${heroBandClass}`}>
       <div className={`${columnClass} pt-10 md:pt-14`}>
         <section id="contact" aria-labelledby="contact-title" className="scroll-mt-8">
-          <h2 id="contact-title" className={`max-w-[16ch] ${sideLeadClass}`}>
-            Got a workflow that&apos;s hard to explain?
+          <h2 id="contact-title" className={sideLeadClass}>
+            Let’s work together.
           </h2>
           <p className={`mt-6 max-w-[36rem] ${bodyClass}`}>
-            Tell me what you&apos;re working on. A workflow, a prototype, an accessibility question, or
-            something you&apos;re not sure about yet.
+            I’m open to opportunities in healthcare product design, UX research, and human
+            factors engineering.
           </p>
           <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 md:mt-10">
-            <TalkButton>Let&apos;s talk</TalkButton>
+            <TalkButton>Let’s connect</TalkButton>
             <LinkedInButton />
-            <a href={CONTACT_HREF} className={buttonTextClass}>
-              Email me
-            </a>
           </div>
         </section>
         <div className="mt-14 flex flex-col gap-4 border-t border-black/10 py-8 md:mt-16 md:flex-row md:items-center md:justify-between">

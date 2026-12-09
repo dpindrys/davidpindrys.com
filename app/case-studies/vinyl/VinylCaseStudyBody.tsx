@@ -1,3 +1,5 @@
+import VinylBelowHero from "./VinylBelowHero";
+
 export default function VinylCaseStudyBody() {
-  return null;
+  return <VinylBelowHero />;
 }

@@ -96,23 +96,22 @@ export default function Home() {
           aria-labelledby="hero-title"
           className={`${heroBandClass} border-b border-black/10`}
         >
-          <div className="mx-auto flex w-full min-w-0 max-w-[1480px] flex-col justify-center px-4 py-20 md:py-28 md:pl-3 md:pr-4">
+          <div className="mx-auto flex w-full min-w-0 max-w-[1480px] flex-col items-center justify-center px-4 py-20 text-center md:py-28">
             <h1
               id="hero-title"
-              className="max-w-[18ch] font-sans text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.04em] text-black"
+              className="max-w-[20em] font-sans text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.04em] text-black"
             >
-              I design healthcare
+              I design intuitive experiences
               <br />
-              software that simplifies
-              <br />
-              clinical work.
+              for complex healthcare systems.
             </h1>
-            <p className={`mt-6 max-w-[36rem] md:mt-8 ${bodyClass}`}>
-              From patient portals to medication refill workflows, I lead research and design to
-              reduce complexity, improve clinical efficiency, and enable better patient outcomes.
+            <p className={`mt-6 max-w-[68rem] text-balance md:mt-8 ${bodyClass}`}>
+              Through research, systems thinking, and human factors engineering, I design digital
+              experiences that simplify workflows, support clinical reasoning, and help healthcare
+              professionals work more effectively.
             </p>
-            <div className="mt-8 flex flex-col items-start gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <TalkButton variant="outline">Let&apos;s talk</TalkButton>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4">
+              <TalkButton variant="primary">Let’s connect</TalkButton>
               <LinkedInButton />
             </div>
           </div>

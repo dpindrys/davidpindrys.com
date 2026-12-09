@@ -236,7 +236,7 @@ export default function Header() {
               {link.label}
             </a>
           ))}
-          <TalkButton variant="outline">Let&apos;s talk</TalkButton>
+          <TalkButton variant="outline">Let’s connect</TalkButton>
         </nav>
       </div>
     </header>
@@ -260,7 +260,7 @@ export default function Header() {
               openContact(menuButtonRef.current);
             }}
           >
-            Let&apos;s talk
+            Let’s connect
             <MessageIcon />
           </button>
         </nav>

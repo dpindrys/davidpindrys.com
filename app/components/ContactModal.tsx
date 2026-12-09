@@ -214,7 +214,7 @@ function ContactDialog({
           <h2 id={titleId} className={sideLeadClass}>
             {succeeded
               ? "You told me what you’re working on!"
-              : <>Tell me what you&apos;re working on</>}
+              : "Let’s connect"}
           </h2>
           <button
             type="button"

@@ -2,6 +2,7 @@ import {
   frxOutlineCardClass,
   frxSectionBodyClass,
 } from "../frx/frxCaseStudyTypography";
+import DellBelowHero from "./DellBelowHero";
 
 const stevenLongTestimonial = {
   quote:
@@ -14,7 +15,8 @@ const stevenLongTestimonial = {
 export default function DellCaseStudyBody() {
   return (
     <>
-      <figure className={`${frxOutlineCardClass} bg-white/70`}>
+      <DellBelowHero />
+      <figure className={`${frxOutlineCardClass} mt-10 bg-white/70 md:mt-14`}>
         <blockquote className={frxSectionBodyClass}>
           &ldquo;{stevenLongTestimonial.quote}&rdquo;
         </blockquote>

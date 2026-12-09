@@ -1,4 +1,5 @@
 export const dellBelowHeroMeta = [
+  { label: "Role", value: "Design lead" },
   { label: "Client", value: "Dell Children’s Health Plan" },
   { label: "Engagement", value: "4 months in 2024" },
   { label: "Status", value: "Launched" },

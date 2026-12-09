@@ -1,6 +1,8 @@
 export const vinylBelowHeroMeta = [
+  { label: "Role", value: "Product designer" },
   { label: "Client", value: "Vinyl Health" },
-  { label: "Status", value: "Prototype" },
+  { label: "Engagement", value: "2 months in 2025" },
+  { label: "Status", value: "Launched" },
 ] as const;
 
 export const vinylOverviewSection = {

@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
-import { TalkButton } from "./ContactModal";
 import { companyNameClass } from "../lib/pageStyles";
 
 const sections = [
@@ -117,9 +116,6 @@ export default function HomeChrome({ children }: { children: ReactNode }) {
               <ul className="flex flex-col gap-0.5">{navItems(false)}</ul>
             </nav>
           </aside>
-        </div>
-        <div className="shrink-0 border-t border-black/10 bg-[#F4F2EE] p-3">
-          <TalkButton variant="outline">Let&apos;s talk</TalkButton>
         </div>
       </div>
       <div className="min-w-0 flex-1">
