@@ -7,11 +7,8 @@
 export const frxInformationSection = {
   eyebrow: "Information architecture",
   title: "Organizing the information staff needed",
-  // DRAFT bridge from blueprint → OOUX.
-  leadBefore:
-    "Working with clinic staff, product, engineers, and other stakeholders, I used ",
-  leadAfter:
-    " to organize the patient, medication, prescription, refill, address, and other mission-critical information into a coherent interface that met the needs of everyone involved.",
+  lead:
+    "Working with clinical staff, product, and engineering, I used Object-Oriented UX (OOUX) to model complex information relationships before translating them into a coherent clinical interface.",
 } as const;
 
 export const frxDesignSection = {
@@ -42,21 +39,21 @@ export const frxDesignSection = {
         "Checking prescription details and previous shipments often required additional coordination with the pharmacy.",
       response:
         "I brought prescription details and fill history into the expanded medication view, including shipped dates, tracking links, and past copays.",
-      imageSrc: "/images/frx/2.png",
+      imageSrc: "/images/frx/scriptdetails.png",
       imageAlt:
         "Expanded medication view with prescription details and medication fills including shipped dates and tracking",
     },
     {
       id: "follow-up",
       label: "Refill workflow",
-      title: "Review and submit in context",
+      title: "Review and submit with clear next steps",
       evidence:
-        "Before submitting, staff needed to confirm refill timing, shipping details, prescription information, and patient authorization.",
+        "Staff needed to verify refill details, recognize when a new prescription was required, and understand what would happen after submission.",
       response:
-        "I brought the order date, shipping address, refills remaining, days’ supply, and last copay into the request form, with patient authorization stated beside submission.",
-      imageSrc: "/images/frx/3.png",
+        "I kept review and submission within the medication record. An acknowledgment modal flags expired prescriptions and explains the next steps. After submission, a confirmation shows the processing date, delivery address, and refill number, with an explanation of when the request will appear in fill history.",
+      imageSrc: "/images/frx/refillpanel.png",
       imageAlt:
-        "Refill request form with order date, shipping address, prescription details, and patient authorization",
+        "Refill request form. A highlight taps Submit, acknowledges the expired-prescription dialog, and the refill is scheduled.",
       caption:
         "An explicit, prefilled order date replaces the earlier Today/Later interaction.",
     },
@@ -85,13 +82,13 @@ export const frxValidationSection = {
     },
     {
       id: "timing",
-      title: "Timing staff could evaluate immediately",
+      title: "Making timing and expiration clear",
       tried:
-        "The refill form used a Today / Later control to set order timing with fewer decisions.",
+        "A Today / Later control for refill timing and an inline warning for expired prescriptions.",
       learned:
-        "Staff scanned for an actual date before proceeding. Hiding the date and showing just Today / Later left users searching for confirmation.",
+        "Staff looked for an actual date and overlooked the expiration warning.",
       changed:
-        "I replaced the hidden timing pattern with an explicit, prefilled refill order date staff could verify at a glance.",
+        "I made the refill date explicit and prefilled, and moved the expiration warning into a modal requiring acknowledgment, with instructions for obtaining a new prescription.",
       imageSrc: "/images/frx/test2.png",
       imageAlt:
         "Annotated refill details with Today/Later timing and expired prescription messaging",

@@ -6,16 +6,16 @@ export const vehrChallengeIntro = {
 
 export const vehrChallengeMedia = [
   {
-    src: "/images/vehr/source-oriented.png",
-    alt: "Illustration of a clinician facing a fragmented, source-oriented electronic chart",
+    src: "/images/vehr/epic-encounters.png",
+    alt: "Epic chart review screen listing encounters by date, type, and department",
     caption:
-      "Source-oriented records keep clinical detail available, but separate the relationships clinicians need to reconstruct.",
+      "Visit history was organized by encounter, leaving clinicians to reconstruct the story across visits.",
   },
   {
-    src: "/images/vehr/overload.png",
-    alt: "Overlapping multi-scale trend lines where clinically important changes are hard to scan",
+    src: "/images/vehr/vitals-table.png",
+    alt: "Lab results table with values across dates and a tooltip for a selected result",
     caption:
-      "Overlapping graphs with competing scales make meaningful change harder to notice at a glance.",
+      "Measurements are available in dense tables, making changes over time hard to spot.",
   },
 ] as const;
 

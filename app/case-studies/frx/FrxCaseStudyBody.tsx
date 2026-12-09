@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import FrxBelowHero from "./FrxBelowHero";
 import FrxChallengeCard from "./FrxChallengeCard";
 import { FrxSectionsBeforeSolution } from "./FrxExtendedSections";
-import FrxImpactSection from "./FrxImpactSection";
+import FrxImpactSection, { FrxOutcomeTestimonials } from "./FrxImpactSection";
 import FrxResearchSection from "./FrxResearchSection";
 import FrxServiceBlueprint from "./FrxServiceBlueprint";
 import { frxNavScrollMtClass } from "./frxCaseStudyNav";
@@ -36,6 +36,8 @@ export default function FrxCaseStudyBody() {
       <FrxSectionsBeforeSolution />
 
       <FrxImpactSection />
+
+      <FrxOutcomeTestimonials />
     </>
   );
 }

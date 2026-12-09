@@ -501,6 +501,8 @@ export function DemoWalkthroughMobileCaptions({
   showFromMd = false,
   showNavArrows = true,
   flush = false,
+  spanShell = false,
+  primaryControl = "playback",
   playing,
   onTogglePlayback,
   onSeekToCaption,
@@ -522,6 +524,13 @@ export function DemoWalkthroughMobileCaptions({
    * in shared body gutters (`px-4`). Other demos keep the chip carousel.
    */
   flush?: boolean;
+  /** Case-study shell: bar spans the sidebar and page content, not the 1200 column. */
+  spanShell?: boolean;
+  /**
+   * `mute` makes mute/unmute the large control and puts play/pause above
+   * previous/next. Default keeps play/pause large.
+   */
+  primaryControl?: "playback" | "mute";
   /** Required with `flush` for the left play/pause control. */
   playing?: boolean;
   onTogglePlayback?: () => void;
@@ -560,42 +569,76 @@ export function DemoWalkthroughMobileCaptions({
           ? "Pause demo"
           : "Play demo";
 
+    const muteButton = showMute ? (
+      <button
+        type="button"
+        className={
+          primaryControl === "mute" ? frxCaptionBarPlayButtonClass : frxCaptionBarIconButtonClass
+        }
+        aria-label={narrationMuted ? "Unmute narration" : "Mute narration"}
+        aria-pressed={narrationMuted}
+        onClick={onToggleNarrationMute}
+      >
+        {narrationMuted ? (
+          <NarrationMutedIcon
+            className={primaryControl === "mute" ? "h-10 w-10 text-[#E8E5DE]" : frxCaptionBarIconClass}
+            strokeWidth={2}
+          />
+        ) : (
+          <NarrationSoundOnIcon
+            className={primaryControl === "mute" ? "h-10 w-10 text-[#E8E5DE]" : frxCaptionBarIconClass}
+            strokeWidth={2}
+          />
+        )}
+      </button>
+    ) : null;
+
+    const playbackButton = onTogglePlayback ? (
+      <button
+        type="button"
+        className={
+          primaryControl === "mute" ? frxCaptionBarIconButtonClass : frxCaptionBarPlayButtonClass
+        }
+        aria-label={playLabel}
+        onClick={onTogglePlayback}
+      >
+        {playing ? (
+          <FooterPauseIcon
+            className={
+              primaryControl === "mute" ? frxCaptionBarIconClass : "h-[38%] w-[38%] text-[#E8E5DE]"
+            }
+          />
+        ) : (
+          <FooterPlayIcon
+            className={
+              primaryControl === "mute"
+                ? frxCaptionBarIconClass
+                : "ml-[6%] h-[38%] w-[38%] text-[#E8E5DE]"
+            }
+          />
+        )}
+      </button>
+    ) : null;
+
     return (
       <div
         className={`shrink-0 bg-black/[0.05] ${showFromMd ? "" : "md:hidden"}`}
       >
-        <div className="mx-auto flex w-full max-w-[1200px] items-start gap-3 px-4 py-3 sm:gap-3.5">
-          {onTogglePlayback ? (
-            <button
-              type="button"
-              className={frxCaptionBarPlayButtonClass}
-              aria-label={playLabel}
-              onClick={onTogglePlayback}
-            >
-              {playing ? (
-                <FooterPauseIcon className="h-[38%] w-[38%] text-[#E8E5DE]" />
-              ) : (
-                <FooterPlayIcon className="ml-[6%] h-[38%] w-[38%] text-[#E8E5DE]" />
-              )}
-            </button>
-          ) : null}
+        <div
+          className={`mx-auto flex w-full items-start gap-3 py-3 sm:gap-3.5 ${
+            spanShell ? "max-w-[1480px] px-4 md:px-0" : "max-w-[1200px] px-4"
+          }`}
+        >
+          {primaryControl === "mute" ? muteButton : playbackButton}
           <div className={frxCaptionBarSideControlsClass}>
-            {showMute ? (
-              <button
-                type="button"
-                className={frxCaptionBarIconButtonClass}
-                aria-label={narrationMuted ? "Unmute narration" : "Mute narration"}
-                aria-pressed={narrationMuted}
-                onClick={onToggleNarrationMute}
-              >
-                {narrationMuted ? (
-                  <NarrationMutedIcon className={frxCaptionBarIconClass} strokeWidth={2} />
-                ) : (
-                  <NarrationSoundOnIcon className={frxCaptionBarIconClass} strokeWidth={2} />
-                )}
-              </button>
+            {primaryControl === "mute" ? (
+              playbackButton ?? (
+                <span className="min-h-[38.36px] min-w-[38.36px] shrink-0" aria-hidden="true" />
+              )
             ) : (
-              <span className="min-h-[38.36px] min-w-[38.36px] shrink-0" aria-hidden="true" />
+              muteButton ?? (
+                <span className="min-h-[38.36px] min-w-[38.36px] shrink-0" aria-hidden="true" />
+              )
             )}
             <div className="flex shrink-0 items-center gap-0.5">
               <button

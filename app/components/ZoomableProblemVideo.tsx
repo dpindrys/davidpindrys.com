@@ -1,18 +1,13 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
+import { useZoomLightboxItem } from "./ZoomLightbox";
 import { ZOOM_MODAL_MEDIA_CLASSNAME } from "./zoomModalMediaClassName";
 
 /**
- * Inline video with zoom cursor; click opens the same clip full-viewport like
- * {@link ZoomableProblemImagePair} problem figures.
+ * Inline video with zoom cursor; click opens the same clip full-viewport.
+ * Inside a {@link ZoomLightboxProvider}, arrows move through all registered figures.
  */
 export default function ZoomableProblemVideo({
   src,
@@ -35,6 +30,12 @@ export default function ZoomableProblemVideo({
   focusRingOffsetClass?: string;
   videoClassName?: string;
 }) {
+  const gallery = useZoomLightboxItem({
+    kind: "video",
+    src,
+    alt: ariaLabel,
+    videoType: type,
+  });
   const [open, setOpen] = useState(false);
   const inlineRef = useRef<HTMLVideoElement>(null);
   const modalRef = useRef<HTMLVideoElement>(null);
@@ -52,30 +53,39 @@ export default function ZoomableProblemVideo({
     });
   }, []);
 
-  const openModal = useCallback(() => {
+  const openLocalModal = useCallback(() => {
     timeForModalRef.current = inlineRef.current?.currentTime ?? 0;
     inlineRef.current?.pause();
     setOpen(true);
   }, []);
 
+  useEffect(() => {
+    if (!gallery.enabled) return;
+    const video = inlineRef.current;
+    if (!video) return;
+    if (gallery.isGalleryOpen) video.pause();
+    else void video.play().catch(() => {});
+  }, [gallery.enabled, gallery.isGalleryOpen]);
+
   useLayoutEffect(() => {
-    if (!open) return;
+    if (!open || gallery.enabled) return;
     const el = modalRef.current;
     if (!el) return;
     el.currentTime = timeForModalRef.current;
     void el.play().catch(() => {});
-  }, [open]);
+  }, [open, gallery.enabled]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || gallery.enabled) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, close]);
+  }, [open, close, gallery.enabled]);
 
   useEffect(() => {
+    if (gallery.enabled) return;
     if (open) {
       document.body.style.overflow = "hidden";
     } else {
@@ -84,7 +94,7 @@ export default function ZoomableProblemVideo({
     return () => {
       document.body.style.overflow = "";
     };
-  }, [open]);
+  }, [open, gallery.enabled]);
 
   const sharedVideoProps = {
     muted: true,
@@ -96,10 +106,13 @@ export default function ZoomableProblemVideo({
 
   return (
     <>
-      <div className={cardClassName}>
+      <div ref={gallery.setNode} className={cardClassName}>
         <button
           type="button"
-          onClick={openModal}
+          onClick={() => {
+            if (gallery.enabled) gallery.open();
+            else openLocalModal();
+          }}
           className={`relative w-full cursor-zoom-in border-0 bg-transparent p-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-offset-2 ${focusRingOffsetClass}`}
           {...(labelledBy && describedBy
             ? { "aria-labelledby": labelledBy, "aria-describedby": describedBy }
@@ -116,7 +129,7 @@ export default function ZoomableProblemVideo({
         </button>
       </div>
 
-      {open ? (
+      {!gallery.enabled && open ? (
         <div
           className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-black/80 p-3 sm:p-6"
           role="dialog"

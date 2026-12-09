@@ -63,12 +63,12 @@ export default function CaseStudyHeroVideo({
   const showPlayMark = atFirstFrame && !playing;
 
   return (
-    <div className="group relative w-full">
+    <div className="group relative w-auto max-w-full">
       <video
         ref={videoRef}
         src={src}
         poster={poster}
-        className="block h-auto w-full bg-cover bg-center"
+        className="block h-auto w-auto max-h-[calc(100dvh-169px)] max-w-full bg-cover bg-center object-contain md:max-h-[calc(100dvh-125px)]"
         style={{ backgroundImage: `url(${poster})` }}
         playsInline
         preload="metadata"

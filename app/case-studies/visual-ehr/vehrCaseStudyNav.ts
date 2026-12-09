@@ -2,11 +2,13 @@
 export const vehrCaseStudyNavSections = [
   { id: "vehr-nav-overview", label: "Overview" },
   { id: "vehr-nav-challenge", label: "Challenge" },
+  { id: "vehr-nav-vision", label: "Product vision" },
   { id: "vehr-nav-research", label: "Research" },
+  { id: "vehr-nav-mapping", label: "Mapping" },
   { id: "vehr-nav-architecture", label: "Architecture" },
-  { id: "vehr-nav-principles", label: "Principles" },
-  { id: "vehr-nav-validation", label: "Validation" },
-  { id: "vehr-nav-experience", label: "Experience" },
+  { id: "vehr-nav-design-challenge", label: "Design challenge" },
+  { id: "vehr-nav-iteration", label: "Iteration" },
+  { id: "vehr-nav-experience", label: "Visual system" },
   { id: "vehr-nav-outcomes", label: "Outcomes" },
 ] as const;
 

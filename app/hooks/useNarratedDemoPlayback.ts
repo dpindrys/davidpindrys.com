@@ -55,6 +55,8 @@ export type UseNarratedDemoPlaybackOptions = {
    * Scrolling back does not auto-resume.
    */
   pauseWhenOffscreenRef?: RefObject<Element | null>;
+  /** Start the hero video on load. Narration stays muted so playback is allowed. */
+  autoplay?: boolean;
 };
 
 /**
@@ -68,6 +70,7 @@ export function useNarratedDemoPlayback({
   resetKey = null,
   onPlayIntent,
   pauseWhenOffscreenRef,
+  autoplay = false,
 }: UseNarratedDemoPlaybackOptions) {
   const captionsId = useId();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -242,6 +245,8 @@ export function useNarratedDemoPlayback({
       writeNarrationMutedPreference(next);
       const audio = narrationAudioRef.current;
       if (audio) audio.muted = next;
+      const video = videoRef.current;
+      if (video) video.muted = next;
       return next;
     });
   }, []);
@@ -738,6 +743,36 @@ export function useNarratedDemoPlayback({
     },
     [hasNarrationAudio],
   );
+
+  useEffect(() => {
+    if (!autoplay) return;
+    const video = videoRef.current;
+    if (!video) return;
+
+    let cancelled = false;
+    narrationMutedRef.current = true;
+    setNarrationMuted(true);
+
+    const start = () => {
+      if (cancelled || heroBlockIsPast()) return;
+      applyNarratedPlaybackRate(video);
+      const play = () => video.play();
+      void play().catch(() => {
+        video.muted = true;
+        void play().catch(() => {
+          setPlaying(false);
+        });
+      });
+    };
+
+    if (video.readyState >= 2) start();
+    else video.addEventListener("canplay", start, { once: true });
+
+    return () => {
+      cancelled = true;
+      video.removeEventListener("canplay", start);
+    };
+  }, [autoplay, applyNarratedPlaybackRate, heroBlockIsPast, resetKey]);
 
   const shouldResumeAfterSeek = useCallback(() => {
     return (

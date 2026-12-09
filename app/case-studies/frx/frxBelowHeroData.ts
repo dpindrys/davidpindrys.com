@@ -1,7 +1,7 @@
 export const frxBelowHeroMeta = [
   { label: "Role", value: "UX Design Lead" },
   { label: "Client", value: "Fresenius Medical Care" },
-  { label: "Timeline", value: "6 months" },
+  { label: "Engagement", value: "6 months in 2023" },
   { label: "Status", value: "Launched enterprise-wide" },
 ] as const;
 

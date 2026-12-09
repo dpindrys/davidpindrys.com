@@ -1,8 +1,9 @@
 import ZoomableProblemImage from "../../components/ZoomableProblemImage";
+import { ZoomLightboxGroup } from "../../components/ZoomLightbox";
+import OouxExploreCard from "../frx/OouxTermLink";
 import { mediaCardClass } from "../frx/FrxExtendedSections";
 import {
   frxMetaEyebrowClass,
-  frxOutlineCardClass,
   frxSectionBodyClass,
   frxSectionGapClass,
   frxSectionIntroStackClass,
@@ -13,18 +14,14 @@ import {
 import { vehrNavScrollMtClass } from "./vehrCaseStudyNav";
 import {
   vehrArchitectureSection,
+  vehrDesignChallengeSection,
   vehrExperienceSection,
-  vehrPrinciplesSection,
+  vehrExplorationSection,
   vehrResearchSection,
-  vehrValidationSection,
 } from "./vehrNarrativeData";
 
 const captionClass =
   "mt-3 font-sans text-[14px] leading-[1.45] text-black/65";
-const draftCardClass = [
-  frxOutlineCardClass,
-  "border-dashed bg-[#F4F2EE]",
-].join(" ");
 
 function TriedLearnedChanged({
   tried,
@@ -36,8 +33,8 @@ function TriedLearnedChanged({
   changed: string;
 }) {
   const rows = [
-    { label: "What I explored", body: tried },
-    { label: "What the review revealed", body: learned },
+    { label: "What we tried", body: tried },
+    { label: "What we learned", body: learned },
     { label: "What changed", body: changed },
   ] as const;
 
@@ -56,7 +53,7 @@ function TriedLearnedChanged({
 }
 
 export function VehrResearchSection() {
-  const { artifact, questions } = vehrResearchSection;
+  const { artifact, findings, findingsLead } = vehrResearchSection;
 
   return (
     <section
@@ -66,44 +63,45 @@ export function VehrResearchSection() {
       aria-labelledby="vehr-research-heading"
     >
       <p className={frxMetaEyebrowClass}>{vehrResearchSection.eyebrow}</p>
-      <div className={`${frxSplitRowGridClass} mt-6`}>
+      <div className={`${frxSplitRowGridClass} mt-6 md:items-stretch`}>
         <div className={frxSectionIntroStackClass}>
           <h2 id="vehr-research-heading" className={frxStrategyHeadlineClass}>
             {vehrResearchSection.title}
           </h2>
           <p className={frxSectionBodyClass}>{vehrResearchSection.lead}</p>
           <p className={frxSectionBodyClass}>{vehrResearchSection.follow}</p>
+          <h3 className={`${frxStrategyHeadlineClass} mt-4`}>Research findings</h3>
+          <p className={frxSectionBodyClass}>{findingsLead}</p>
+          <ol className="mt-1 flex list-decimal flex-col gap-4 pl-5">
+            {findings.map((finding) => (
+              <li key={finding.title} className={frxSectionBodyClass}>
+                <span className="font-semibold text-black">
+                  {finding.title}
+                </span>
+                <br />
+                {finding.body}
+              </li>
+            ))}
+          </ol>
         </div>
-        <figure className={`${mediaCardClass} min-w-0 w-full`}>
+        <figure className={`${mediaCardClass} flex min-h-0 w-full min-w-0 flex-col md:h-full`}>
           <ZoomableProblemImage
             src={artifact.src}
             alt={artifact.alt}
-            shellClassName="w-full min-w-0"
-            imgClassName="block h-auto w-full rounded-md border-0"
+            shellClassName="flex min-h-0 w-full min-w-0 flex-1 flex-col"
+            buttonClassName="md:h-full md:min-h-0 md:flex-1"
+            imgClassName="block h-auto w-full rounded-md border-0 md:h-full md:object-cover md:object-top"
             elevateOnHover={false}
           />
           <figcaption className={captionClass}>{artifact.caption}</figcaption>
         </figure>
-      </div>
-
-      <div className={`${frxOutlineCardClass} mt-8 bg-white md:mt-10`}>
-        <p className="font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-black/60">
-          Research questions
-        </p>
-        <ol className="mt-4 flex list-decimal flex-col gap-3 pl-5">
-          {questions.map((question) => (
-            <li key={question} className={frxSectionBodyClass}>
-              {question}
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );
 }
 
 export function VehrArchitectureSection() {
-  const { objectMap, mappings } = vehrArchitectureSection;
+  const { objectMap, objectMapCaption } = vehrArchitectureSection;
 
   return (
     <section
@@ -120,123 +118,123 @@ export function VehrArchitectureSection() {
         >
           {vehrArchitectureSection.title}
         </h2>
-        <p className={frxSectionBodyClass}>{vehrArchitectureSection.lead}</p>
-        <p className={frxSectionBodyClass}>{vehrArchitectureSection.follow}</p>
-      </div>
-
-      <div className="mt-8 grid grid-cols-1 gap-4 md:mt-10 md:grid-cols-2 md:gap-6">
-        {mappings.map((item) => (
-          <div key={item.question} className={`${frxOutlineCardClass} bg-white`}>
-            <p className={`${frxSectionBodyClass} font-semibold text-black`}>
-              {item.question}
-            </p>
-            <p className={`${frxSectionBodyClass} mt-2`}>{item.response}</p>
-          </div>
+        {vehrArchitectureSection.paragraphs.map((paragraph) => (
+          <p key={paragraph} className={frxSectionBodyClass}>
+            {paragraph}
+          </p>
         ))}
       </div>
 
-      <figure className={`${mediaCardClass} mt-8 w-full md:mt-10`}>
+      <div className="mt-8 md:mt-10">
+        <OouxExploreCard variant="vehr" />
+      </div>
+
+      <figure className={`${mediaCardClass} mt-6 w-full md:mt-8`}>
         <ZoomableProblemImage
           src={objectMap.src}
           alt={objectMap.alt}
+          zoomSrc={objectMap.zoomSrc}
+          zoomAlt={objectMap.zoomAlt}
           shellClassName="w-full min-w-0"
           imgClassName="block h-auto w-full rounded-md border-0"
           elevateOnHover={false}
         />
-        <figcaption className={captionClass}>{objectMap.caption}</figcaption>
+        <figcaption className={captionClass}>{objectMapCaption}</figcaption>
       </figure>
     </section>
   );
 }
 
-export function VehrPrinciplesSection() {
+export function VehrDesignChallengeSection() {
   return (
     <section
-      id="vehr-nav-principles"
+      id="vehr-nav-design-challenge"
       data-vehr-case-study-section=""
       className={`${frxSectionGapClass} ${vehrNavScrollMtClass}`}
-      aria-labelledby="vehr-principles-heading"
+      aria-labelledby="vehr-design-challenge-heading"
     >
-      <p className={frxMetaEyebrowClass}>{vehrPrinciplesSection.eyebrow}</p>
+      <p className={frxMetaEyebrowClass}>{vehrDesignChallengeSection.eyebrow}</p>
       <div className={`${frxSectionIntroStackClass} mt-6 max-w-3xl`}>
-        <h2 id="vehr-principles-heading" className={frxStrategyHeadlineClass}>
-          {vehrPrinciplesSection.title}
+        <h2
+          id="vehr-design-challenge-heading"
+          className={frxStrategyHeadlineClass}
+        >
+          {vehrDesignChallengeSection.title}
         </h2>
-      </div>
-
-      <ol className="mt-8 grid list-none grid-cols-1 gap-4 p-0 md:mt-10 md:grid-cols-3 md:gap-6">
-        {vehrPrinciplesSection.principles.map((principle, index) => (
-          <li key={principle.title} className={`${frxOutlineCardClass} bg-white`}>
-            <p className="font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-black/55">
-              0{index + 1}
-            </p>
-            <h3 className={`${frxSectionTitleClass} mt-3`}>{principle.title}</h3>
-            <p className={`${frxSectionBodyClass} mt-2`}>{principle.body}</p>
-          </li>
+        {vehrDesignChallengeSection.paragraphs.map((paragraph) => (
+          <p key={paragraph} className={frxSectionBodyClass}>
+            {paragraph}
+          </p>
         ))}
-      </ol>
+      </div>
     </section>
   );
 }
 
-export function VehrValidationSection() {
+export function VehrExplorationSection() {
   return (
     <section
-      id="vehr-nav-validation"
+      id="vehr-nav-iteration"
       data-vehr-case-study-section=""
       className={`${frxSectionGapClass} ${vehrNavScrollMtClass}`}
-      aria-labelledby="vehr-validation-heading"
+      aria-labelledby="vehr-iteration-heading"
     >
-      <p className={frxMetaEyebrowClass}>{vehrValidationSection.eyebrow}</p>
+      <p className={frxMetaEyebrowClass}>{vehrExplorationSection.eyebrow}</p>
       <div className={`${frxSectionIntroStackClass} mt-6 max-w-3xl`}>
-        <h2 id="vehr-validation-heading" className={frxStrategyHeadlineClass}>
-          {vehrValidationSection.title}
+        <h2 id="vehr-iteration-heading" className={frxStrategyHeadlineClass}>
+          {vehrExplorationSection.title}
         </h2>
-        <p className={frxSectionBodyClass}>{vehrValidationSection.lead}</p>
+        <p className={frxSectionBodyClass}>{vehrExplorationSection.lead}</p>
       </div>
 
-      <div className="mt-8 flex w-full flex-col md:mt-10">
-        {vehrValidationSection.lessons.map((lesson, index) => (
-          <article
-            key={lesson.id}
-            className={`${frxSplitRowGridClass} ${
-              index === 0 ? "pt-0" : "border-t border-black/10 pt-10 md:pt-12"
-            } pb-10 md:pb-12`}
-          >
-            <div className={frxSectionIntroStackClass}>
-              <h3 className={frxSectionTitleClass}>{lesson.title}</h3>
-              <TriedLearnedChanged
-                tried={lesson.explored}
-                learned={lesson.revealed}
-                changed={lesson.changed}
-              />
-            </div>
-            <figure className={`${mediaCardClass} min-w-0 w-full`}>
-              <ZoomableProblemImage
-                src={lesson.imageSrc}
-                alt={lesson.imageAlt}
-                shellClassName="w-full min-w-0"
-                imgClassName="block h-auto w-full rounded-md border-0"
-                elevateOnHover={false}
-              />
-              <figcaption className={captionClass}>{lesson.imageNote}</figcaption>
-            </figure>
-          </article>
-        ))}
-      </div>
-
-      <div
-        className={`${draftCardClass} mt-2`}
-        role="note"
-        aria-label={vehrValidationSection.draftPlaceholder.label}
-      >
-        <p className="font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-black/55">
-          {vehrValidationSection.draftPlaceholder.label}
-        </p>
-        <p className={`${frxSectionBodyClass} mt-3`}>
-          {vehrValidationSection.draftPlaceholder.body}
-        </p>
-      </div>
+      <ZoomLightboxGroup id="vehr-iteration">
+        <div className="mt-8 flex w-full flex-col md:mt-10">
+          {vehrExplorationSection.stages.map((stage, index) => (
+            <article
+              key={stage.id}
+              className={`${frxSplitRowGridClass} ${
+                index === 0 ? "pt-0" : "border-t border-black/10 pt-10 md:pt-12"
+              } pb-10 md:pb-12`}
+            >
+              <div className={frxSectionIntroStackClass}>
+                <h3 className={frxSectionTitleClass}>{stage.title}</h3>
+                {"tried" in stage ? (
+                  <TriedLearnedChanged
+                    tried={stage.tried}
+                    learned={stage.learned}
+                    changed={stage.changed}
+                  />
+                ) : (
+                  <>
+                    {stage.paragraphs.map((paragraph) => (
+                      <p key={paragraph} className={frxSectionBodyClass}>
+                        {paragraph}
+                      </p>
+                    ))}
+                    {"quote" in stage ? (
+                      <blockquote
+                        className={`${frxSectionBodyClass} border-l-2 border-black/25 pl-4 text-black`}
+                      >
+                        {stage.quote}
+                      </blockquote>
+                    ) : null}
+                  </>
+                )}
+              </div>
+              <figure className={`${mediaCardClass} min-w-0 w-full`}>
+                <ZoomableProblemImage
+                  src={stage.imageSrc}
+                  alt={stage.imageAlt}
+                  shellClassName="w-full min-w-0"
+                  imgClassName="block h-auto w-full rounded-md border-0"
+                  elevateOnHover={false}
+                />
+                <figcaption className={captionClass}>{stage.imageNote}</figcaption>
+              </figure>
+            </article>
+          ))}
+        </div>
+      </ZoomLightboxGroup>
     </section>
   );
 }
@@ -257,34 +255,32 @@ export function VehrExperienceSection() {
         <p className={frxSectionBodyClass}>{vehrExperienceSection.lead}</p>
       </div>
 
-      <div className="mt-8 flex w-full flex-col md:mt-10">
-        {vehrExperienceSection.blocks.map((block, index) => (
-          <article
-            key={block.id}
-            className={`${
-              index === 0 ? "pt-0" : "border-t border-black/10 pt-10 md:pt-12"
-            } pb-10 md:pb-12`}
-          >
-            <div className={`${frxSectionIntroStackClass} max-w-3xl`}>
-              <h3 className={frxSectionTitleClass}>{block.title}</h3>
-              <p className={frxSectionBodyClass}>{block.body}</p>
-            </div>
-            <figure className={`${mediaCardClass} mt-6 min-w-0 w-full`}>
-              <ZoomableProblemImage
-                src={block.imageSrc}
-                alt={block.imageAlt}
-                shellClassName="w-full min-w-0"
-                imgClassName="block h-auto w-full rounded-md border-0"
-                elevateOnHover={false}
-              />
-            </figure>
-          </article>
-        ))}
-      </div>
-
-      <p className={`${frxSectionBodyClass} text-black/65`}>
-        {vehrExperienceSection.caveat}
-      </p>
+      <ZoomLightboxGroup id="vehr-visual-system">
+        <div className="mt-8 flex w-full flex-col md:mt-10">
+          {vehrExperienceSection.rows.map((row, index) => (
+            <article
+              key={row.id}
+              className={`${frxSplitRowGridClass} ${
+                index === 0 ? "pt-0" : "border-t border-black/10 pt-10 md:pt-12"
+              } pb-10 md:pb-12`}
+            >
+              <div className={frxSectionIntroStackClass}>
+                <h3 className={frxSectionTitleClass}>{row.title}</h3>
+                <p className={frxSectionBodyClass}>{row.body}</p>
+              </div>
+              <figure className={`${mediaCardClass} min-w-0 w-full`}>
+                <ZoomableProblemImage
+                  src={row.imageSrc}
+                  alt={row.imageAlt}
+                  shellClassName="w-full min-w-0"
+                  imgClassName="block h-auto w-full rounded-md border-0"
+                  elevateOnHover={false}
+                />
+              </figure>
+            </article>
+          ))}
+        </div>
+      </ZoomLightboxGroup>
     </section>
   );
 }

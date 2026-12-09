@@ -3,6 +3,7 @@ import {
   frxImpactScale,
   frxImpactSectionIntro,
   frxImpactThemeColors,
+  frxOutcomeTestimonials,
   type FrxImpactEvidenceRow,
   type FrxImpactThemeKey,
 } from "./frxImpactData";
@@ -15,6 +16,7 @@ import { frxNavScrollMtClass } from "./frxCaseStudyNav";
 import {
   frxFilledBandClass,
   frxMetaEyebrowClass,
+  frxOutlineCardClass,
   frxSectionBodyClass,
   frxSectionGapClass,
   frxSectionIntroStackClass,
@@ -32,6 +34,14 @@ const frxImpactAttributionClass =
 
 const frxImpactRowGridClass =
   "grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-0";
+
+const frxImpactIconCircleClass =
+  "flex h-[72px] w-[72px] shrink-0 items-center justify-center overflow-hidden rounded-full md:h-20 md:w-20";
+
+const frxImpactThemeIconSvgClass = "h-[58%] w-[58%]";
+
+const frxImpactThemeIconScale =
+  "translate(16 16) scale(1.4) translate(-16 -16)";
 
 function FrxImpactQuoteMark() {
   return (
@@ -63,17 +73,12 @@ function FrxImpactThemeIcon({
 }) {
   return (
     <div
-      className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full md:h-20 md:w-20"
+      className={frxImpactIconCircleClass}
       style={{ backgroundColor: muted }}
       aria-hidden
     >
-      <svg
-        width="32"
-        height="32"
-        viewBox="0 0 32 32"
-        fill="none"
-        className="md:h-[34px] md:w-[34px]"
-      >
+      <svg viewBox="0 0 32 32" fill="none" className={frxImpactThemeIconSvgClass}>
+        <g transform={frxImpactThemeIconScale}>
         {theme === "green" && (
           <>
             <circle
@@ -135,6 +140,7 @@ function FrxImpactThemeIcon({
             />
           </>
         )}
+        </g>
       </svg>
     </div>
   );
@@ -149,19 +155,28 @@ function FrxImpactClinicsIcon({
 }) {
   return (
     <div
-      className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full md:h-20 md:w-20"
+      className={frxImpactIconCircleClass}
       style={{ backgroundColor: muted }}
       aria-hidden
     >
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <circle cx="12" cy="11" r="3.5" fill={accent} />
-        <circle cx="20" cy="11" r="3.5" fill={accent} />
-        <path
-          d="M6 24c0-3.5 2.5-6 6-6s6 2.5 6 6M14 24c0-2.5 1.75-4.5 4.5-4.5S23 21.5 23 24"
-          stroke={accent}
-          strokeWidth="1.75"
-          strokeLinecap="round"
-        />
+      <svg viewBox="0 0 32 32" fill="none" className={frxImpactThemeIconSvgClass}>
+        <g transform="translate(16 16) scale(1.24) translate(-16 -16)">
+          <circle cx="8" cy="11.4" r="2.6" fill={accent} />
+          <circle cx="24" cy="11.4" r="2.6" fill={accent} />
+          <path
+            d="M5 24c0-2.7 1.4-4.6 3-4.6s3 1.9 3 4.6M21 24c0-2.7 1.4-4.6 3-4.6s3 1.9 3 4.6"
+            stroke={accent}
+            strokeWidth="1.75"
+            strokeLinecap="round"
+          />
+          <circle cx="16" cy="10.4" r="2.9" fill={accent} />
+          <path
+            d="M11.2 24.6c0-3.2 2.1-5.4 4.8-5.4s4.8 2.2 4.8 5.4"
+            stroke={accent}
+            strokeWidth="1.75"
+            strokeLinecap="round"
+          />
+        </g>
       </svg>
     </div>
   );
@@ -266,5 +281,37 @@ export default function FrxImpactSection() {
         </div>
       </div>
     </section>
+  );
+}
+
+export function FrxOutcomeTestimonials() {
+  return (
+    <div className="mt-8 flex flex-col gap-4 md:mt-10 md:gap-6">
+      {frxOutcomeTestimonials.map((item) => (
+        <figure key={item.name} className={`${frxOutlineCardClass} bg-white/70`}>
+          <blockquote className={frxSectionBodyClass}>
+            &ldquo;{item.quote}&rdquo;
+          </blockquote>
+          <figcaption className="mt-6 flex items-center gap-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={item.avatarSrc}
+              alt={item.name}
+              width={52}
+              height={52}
+              className="h-[52px] w-[52px] shrink-0 rounded-full object-cover"
+            />
+            <span>
+              <span className="block font-sans text-[16px] font-semibold leading-[1.4] text-black">
+                {item.name}
+              </span>
+              <span className="mt-1 block font-sans text-[14px] leading-[1.4] text-black/65">
+                {item.title}
+              </span>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
   );
 }

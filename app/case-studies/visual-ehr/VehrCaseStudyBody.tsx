@@ -5,11 +5,13 @@ import VehrChallengeCard from "./VehrChallengeCard";
 import VehrClosingSections from "./VehrClosingSections";
 import {
   VehrArchitectureSection,
+  VehrDesignChallengeSection,
   VehrExperienceSection,
-  VehrPrinciplesSection,
+  VehrExplorationSection,
   VehrResearchSection,
-  VehrValidationSection,
 } from "./VehrNarrativeSections";
+import VehrProductVisionSection from "./VehrProductVisionSection";
+import VehrStoryMapSection from "./VehrStoryMapSection";
 import { vehrNavScrollMtClass } from "./vehrCaseStudyNav";
 
 function NavAnchor({ id, children }: { id: string; children: ReactNode }) {
@@ -21,8 +23,9 @@ function NavAnchor({ id, children }: { id: string; children: ReactNode }) {
 }
 
 /**
- * Overview → Challenge → Research → Architecture → Principles →
- * Validation → Final experience → Outcomes (hero lives in VehrCaseStudyView).
+ * Overview → Challenge → Product vision → Research → Mapping → Architecture →
+ * Design challenge → Iteration → Visual system → Outcomes
+ * (hero lives in VehrCaseStudyView).
  */
 export default function VehrCaseStudyBody() {
   return (
@@ -33,13 +36,17 @@ export default function VehrCaseStudyBody() {
 
       <VehrChallengeCard />
 
+      <VehrProductVisionSection />
+
       <VehrResearchSection />
+
+      <VehrStoryMapSection />
 
       <VehrArchitectureSection />
 
-      <VehrPrinciplesSection />
+      <VehrDesignChallengeSection />
 
-      <VehrValidationSection />
+      <VehrExplorationSection />
 
       <VehrExperienceSection />
 

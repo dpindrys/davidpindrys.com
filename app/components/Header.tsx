@@ -177,8 +177,9 @@ export default function Header() {
   const onHome = pathname === "/";
   const sectionHref = (href: string) => (onHome ? href : `/${href}`);
 
-  // Full-viewport sticky sidebar case studies: skip site chrome to avoid double nav.
+  // Homepage and case studies use their own sidebar, so the site header stays off those routes.
   if (
+    pathname === "/" ||
     pathname === "/case-studies/frx" ||
     pathname === "/case-studies/visual-ehr" ||
     pathname === "/case-studies/vinyl" ||

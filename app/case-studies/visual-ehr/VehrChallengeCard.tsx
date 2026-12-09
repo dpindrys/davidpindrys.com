@@ -41,7 +41,11 @@ export default function VehrChallengeCard() {
                 src={item.src}
                 alt={item.alt}
                 shellClassName="w-full min-w-0"
-                imgClassName="block h-auto w-full rounded-md border-0"
+                imgClassName={
+                  item.src.endsWith("epic-encounters.png")
+                    ? "block aspect-[1153/718] w-full rounded-md border-0 object-cover object-left"
+                    : "block h-auto w-full rounded-md border-0"
+                }
                 elevateOnHover={false}
               />
               <figcaption className="mt-3 font-sans text-[14px] leading-[1.45] text-black/65">

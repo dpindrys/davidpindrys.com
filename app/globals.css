@@ -146,3 +146,198 @@ button[data-hover-video-play]:focus-visible {
     animation: none;
   }
 }
+
+/* FRx final-design refill. 17s loop. The dialog is fully visible for 4s
+   (8.16s–12.16s). The circle stays on Submit, then moves to Confirm and taps
+   only as the dialog closes. Playback stays paused until
+   .frx-refill-root[data-playing="true"]. */
+.frx-refill-stage {
+  aspect-ratio: 1156 / 1942;
+  animation: frx-refill-stage 17s linear infinite;
+}
+
+.frx-refill-panel {
+  opacity: 1;
+  animation: frx-refill-panel 17s linear infinite;
+}
+
+.frx-refill-success,
+.frx-refill-scrim,
+.frx-refill-modal {
+  opacity: 0;
+}
+
+.frx-refill-success {
+  animation: frx-refill-success 17s linear infinite;
+}
+
+.frx-refill-scrim,
+.frx-refill-modal {
+  animation: frx-refill-modal 17s linear infinite;
+}
+
+.frx-refill-modal {
+  top: 32.93%;
+  /* Crop the file's soft transparent fringe so it doesn't halo over the panel. */
+  clip-path: inset(0 1% 3.6% 0);
+}
+
+.frx-refill-cursor {
+  left: 20%;
+  top: 22.4%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1);
+  animation: frx-refill-cursor 17s ease-in-out infinite;
+}
+
+.frx-refill-root .frx-refill-stage,
+.frx-refill-root .frx-refill-panel,
+.frx-refill-root .frx-refill-success,
+.frx-refill-root .frx-refill-scrim,
+.frx-refill-root .frx-refill-modal,
+.frx-refill-root .frx-refill-cursor {
+  animation-play-state: paused;
+}
+
+.frx-refill-root[data-playing="true"] .frx-refill-stage,
+.frx-refill-root[data-playing="true"] .frx-refill-panel,
+.frx-refill-root[data-playing="true"] .frx-refill-success,
+.frx-refill-root[data-playing="true"] .frx-refill-scrim,
+.frx-refill-root[data-playing="true"] .frx-refill-modal,
+.frx-refill-root[data-playing="true"] .frx-refill-cursor {
+  animation-play-state: running;
+}
+
+@keyframes frx-refill-stage {
+  0%,
+  71.52% {
+    aspect-ratio: 1156 / 1942;
+  }
+  71.53%,
+  91.17% {
+    aspect-ratio: 1156 / 1536;
+  }
+  91.18%,
+  100% {
+    aspect-ratio: 1156 / 1942;
+  }
+}
+
+@keyframes frx-refill-panel {
+  0%,
+  71.52% {
+    opacity: 1;
+  }
+  71.53%,
+  91.17% {
+    opacity: 0;
+  }
+  91.18%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes frx-refill-success {
+  0%,
+  71.52% {
+    opacity: 0;
+  }
+  71.53%,
+  91.17% {
+    opacity: 1;
+  }
+  91.18%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes frx-refill-modal {
+  0%,
+  43.29% {
+    opacity: 0;
+  }
+  48%,
+  71.52% {
+    opacity: 1;
+  }
+  71.53%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes frx-refill-cursor {
+  0% {
+    left: 20%;
+    top: 22.4%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  3.76%,
+  7.53% {
+    left: 20%;
+    top: 22.4%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  16.94% {
+    left: 62%;
+    top: 27%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  28.24% {
+    left: 24%;
+    top: 35.5%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  39.53% {
+    left: 88.8%;
+    top: 41.6%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  41.41% {
+    left: 88.8%;
+    top: 41.6%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.68);
+  }
+  43.29%,
+  58% {
+    left: 88.8%;
+    top: 41.6%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  70.2%,
+  70.45% {
+    left: 49.5%;
+    top: 62.7%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  70.85% {
+    left: 49.5%;
+    top: 62.7%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.68);
+  }
+  71.35% {
+    left: 49.5%;
+    top: 62.7%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  71.53%,
+  100% {
+    left: 20%;
+    top: 22.4%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}

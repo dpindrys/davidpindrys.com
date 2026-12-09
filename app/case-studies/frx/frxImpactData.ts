@@ -51,8 +51,25 @@ export const frxImpactScale = {
     "Deployed enterprise-wide and refined with real-world feedback from nurses, dietitians, and clinic staff.",
   stat: "70%",
   statDetail:
-    "faster time-to-refill with more medication visibility across 2,800+ clinics and 43,000+ patients.",
+    "faster time-to-refill with more medication visibility across 2,800+ clinics and 43,000+ patients (reported by clinic staff).",
 } as const;
+
+export const frxOutcomeTestimonials = [
+  {
+    quote:
+      "David’s remarkable initiative in building our UI/UX architecture from scratch has been nothing short of impressive.",
+    name: "Larissa Doronina",
+    title: "Principal UX Architect, Fresenius Medical Care",
+    avatarSrc: "/images/larissa.png",
+  },
+  {
+    quote:
+      "David didn’t just hand off designs—he stayed engaged through the pilot, tackled edge cases, and iterated until the solution worked in the real world, not just in Figma.",
+    name: "Mahesh",
+    title: "Lead Salesforce Engineer, Fresenius Medical Care",
+    avatarSrc: "/images/mahesh.png",
+  },
+] as const;
 
 export const frxImpactThemeColors: Record<
   FrxImpactThemeKey,

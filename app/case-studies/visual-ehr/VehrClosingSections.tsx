@@ -1,4 +1,3 @@
-import { PRIMARY_FILLED_INTERACTIVE } from "../../components/buttonTokens";
 import {
   frxMetaEyebrowClass,
   frxOutlineCardClass,
@@ -16,7 +15,7 @@ export default function VehrClosingSections() {
     <section
       id="vehr-nav-outcomes"
       data-vehr-case-study-section=""
-      className={`${frxSectionGapClass} ${vehrNavScrollMtClass} pb-20 md:pb-28`}
+      className={`${frxSectionGapClass} ${vehrNavScrollMtClass}`}
       aria-labelledby="vehr-outcomes-heading"
     >
       <p className={frxMetaEyebrowClass}>{vehrOutcomesSection.eyebrow}</p>
@@ -40,7 +39,7 @@ export default function VehrClosingSections() {
           target="_blank"
           rel="noopener noreferrer"
           className="block w-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
-          aria-label="View interactive prototype (opens in new tab)"
+          aria-label="Interactive prototype (opens in new tab)"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -49,32 +48,6 @@ export default function VehrClosingSections() {
             alt={vehrOutcomesSection.prototypeImageAlt}
           />
         </a>
-        <div className="mt-6 flex justify-center">
-          <a
-            href={vehrOutcomesSection.prototypeHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex h-12 shrink-0 items-center gap-2 rounded-2xl px-5 font-sans text-[16px] font-semibold leading-none transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-offset-2 focus-visible:ring-offset-white ${PRIMARY_FILLED_INTERACTIVE}`}
-            aria-label="View interactive prototype (opens in new tab)"
-          >
-            <span>View interactive prototype</span>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="shrink-0"
-              aria-hidden
-            >
-              <path d="M7 17L17 7M17 7H10M17 7V15" />
-            </svg>
-          </a>
-        </div>
       </div>
 
       <figure className={`${frxOutlineCardClass} mt-8 bg-white/70 md:mt-10`}>

@@ -5,7 +5,9 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 import CaseStudyHeroVideo from "../../components/CaseStudyHeroVideo";
 import CaseStudyMobileStickyChrome from "../../components/CaseStudyMobileStickyChrome";
+import CaseStudySidebarNext from "../../components/CaseStudySidebarNext";
 import { DemoWalkthroughMobileCaptions } from "../../components/DemoCaptionChrome";
+import { ZoomLightboxProvider } from "../../components/ZoomLightbox";
 import { useNarratedDemoPlayback } from "../../hooks/useNarratedDemoPlayback";
 import { frxDemoCaptions } from "../../lib/frxDemoCaptions";
 import { instantScrollToTop } from "../../lib/instantScrollToTop";
@@ -24,7 +26,7 @@ const FRX_HERO_BG = "/images/frx/bg.png";
 const FRX_PLAYBACK_CLIENT = "Fresenius Medical Care";
 
 const sidebarBackLinkClass =
-  "flex w-full items-center gap-2 border-b border-black/10 bg-black/[0.05] px-3 py-2.5 font-sans text-[14px] font-medium leading-snug tracking-[-0.01em] text-black/70 outline-none transition-colors hover:text-black focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-inset";
+  "flex w-full items-center gap-2 rounded-none border-y border-black/10 px-3 py-2.5 font-sans text-[14px] font-medium leading-snug tracking-[-0.01em] text-black/70 outline-none transition-colors hover:bg-black/[0.04] hover:text-black focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-inset";
 
 const navButtonClass =
   "w-full rounded-md px-3 py-2 text-left font-sans text-[14px] font-medium leading-snug tracking-[-0.01em] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F2EE]";
@@ -57,9 +59,7 @@ function SidebarBackChevronIcon() {
 export default function FrxCaseStudyView() {
   const titleId = useId();
   const heroCaptionRef = useRef<HTMLElement>(null);
-  const [activeNavId, setActiveNavId] = useState<FrxCaseStudyNavId>(
-    frxCaseStudyNavSections[0].id,
-  );
+  const [activeNavId, setActiveNavId] = useState<FrxCaseStudyNavId | null>(null);
 
   const {
     videoRef,
@@ -81,6 +81,7 @@ export default function FrxCaseStudyView() {
     resetKey: "frx-case-study-page",
     onPlayIntent: instantScrollToTop,
     pauseWhenOffscreenRef: heroCaptionRef,
+    autoplay: true,
   });
 
   /** While smooth-scrolling from a nav click, ignore spy updates so the highlight does not thrash. */
@@ -138,7 +139,7 @@ export default function FrxCaseStudyView() {
       const forwardAnchor = desktop ? 48 : 120;
       const backwardAnchor = desktop ? 120 : 180;
 
-      let candidate = sectionEls[0].id as FrxCaseStudyNavId;
+      let candidate: FrxCaseStudyNavId | null = null;
       for (const el of sectionEls) {
         if (el.getBoundingClientRect().top <= forwardAnchor) {
           candidate = el.id as FrxCaseStudyNavId;
@@ -157,8 +158,8 @@ export default function FrxCaseStudyView() {
       setActiveNavId((prev) => {
         if (candidate === prev) return prev;
 
-        const prevIndex = indexById.get(prev);
-        const nextIndex = indexById.get(candidate);
+        const prevIndex = prev == null ? undefined : indexById.get(prev);
+        const nextIndex = candidate == null ? undefined : indexById.get(candidate);
         if (prevIndex == null || nextIndex == null) return candidate;
 
         // Moving forward: accept immediately once the next section crosses the top.
@@ -198,6 +199,7 @@ export default function FrxCaseStudyView() {
   }, []);
 
   return (
+    <ZoomLightboxProvider>
     <main
       id="main-content"
       className="min-h-dvh bg-[#F4F2EE]"
@@ -210,12 +212,72 @@ export default function FrxCaseStudyView() {
         </p>
       ) : null}
 
-      <div className="flex min-h-dvh min-w-0">
+      <CaseStudyMobileStickyChrome
+        title={FRX_CASE_STUDY_MODAL_TITLE}
+        subtitle={FRX_CASE_STUDY_MODAL_SUBTITLE}
+      >
+        <header
+          ref={heroCaptionRef}
+          className="flex min-h-0 flex-1 flex-col border-b border-black/10"
+        >
+          <h1 id={titleId} className="sr-only">
+            {FRX_CASE_STUDY_MODAL_TITLE}
+          </h1>
+          <div
+            className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-cover bg-center px-4 py-4 md:px-0"
+            style={{ backgroundImage: `url(${FRX_HERO_BG})` }}
+          >
+            <div className="relative flex w-full max-w-[1480px] items-center justify-center">
+              <div className="relative w-fit max-w-full overflow-hidden rounded-[12px] shadow-[0_24px_60px_-20px_rgba(15,40,80,0.35)]">
+                <CaseStudyHeroVideo
+                  videoRef={videoRef}
+                  src={FRX_HERO_VIDEO_SRC}
+                  poster={FRX_HERO_POSTER}
+                  label="In-clinic digital refill workflow in CareTeamHub"
+                  playing={playing}
+                  onTogglePlayback={togglePlayback}
+                  videoHandlers={videoHandlers}
+                />
+              </div>
+            </div>
+          </div>
+
+          {hasCaptions && captions ? (
+            <DemoWalkthroughMobileCaptions
+              captions={captions}
+              activeCueIndex={activeCueIndex}
+              onSeekToAdjacentCaption={seekToAdjacentCaption}
+              onSeekToCaption={seekToCaption}
+              playing={playing}
+              onTogglePlayback={togglePlayback}
+              playbackClient={FRX_PLAYBACK_CLIENT}
+              hasNarrationAudio={hasNarrationAudio}
+              narrationMuted={narrationMuted}
+              onToggleNarrationMute={toggleNarrationMute}
+              showFromMd
+              showNavArrows={false}
+              flush
+              spanShell
+              primaryControl="mute"
+            />
+          ) : null}
+        </header>
+      </CaseStudyMobileStickyChrome>
+
+      <div className="mx-auto flex w-full min-w-0 max-w-[1480px]">
+        <div className="hidden w-[min(280px,30vw)] shrink-0 flex-col border-r border-black/10 md:flex">
+        <div className="min-h-0 flex-1">
         <aside
-          className="sticky top-0 hidden h-dvh max-h-dvh w-[min(280px,30vw)] shrink-0 flex-col self-start border-r border-black/10 bg-[#F4F2EE] md:flex"
+          className="sticky top-0 flex max-h-dvh flex-col overflow-y-auto bg-[#F4F2EE]"
           aria-label="Case study sections"
         >
-          <div className="border-b border-black/10">
+          <div>
+            <div className="min-w-0 px-3 py-4">
+              <p className={companyNameClass}>{FRX_CASE_STUDY_MODAL_TITLE}</p>
+              <p className="mt-1 font-sans text-[15px] leading-[1.4] text-black/70 md:text-[16px]">
+                {FRX_CASE_STUDY_MODAL_SUBTITLE}
+              </p>
+            </div>
             <Link
               href="/#work"
               aria-label="Selected work"
@@ -224,12 +286,6 @@ export default function FrxCaseStudyView() {
               <SidebarBackChevronIcon />
               Selected work
             </Link>
-            <div className="min-w-0 px-3 py-4">
-              <p className={companyNameClass}>{FRX_CASE_STUDY_MODAL_TITLE}</p>
-              <p className="mt-1 font-sans text-[15px] leading-[1.4] text-black/70 md:text-[16px]">
-                {FRX_CASE_STUDY_MODAL_SUBTITLE}
-              </p>
-            </div>
           </div>
           <nav className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2 py-3">
             <ul className="flex flex-col gap-0.5">
@@ -255,65 +311,17 @@ export default function FrxCaseStudyView() {
             </ul>
           </nav>
         </aside>
+        </div>
+          <CaseStudySidebarNext currentPath="/case-studies/frx" />
+        </div>
 
         <div className="min-w-0 flex-1">
-          <CaseStudyMobileStickyChrome
-            title={FRX_CASE_STUDY_MODAL_TITLE}
-            subtitle={FRX_CASE_STUDY_MODAL_SUBTITLE}
-          >
-            <header
-              ref={heroCaptionRef}
-              className="relative border-b border-black/10"
-            >
-              <h1 id={titleId} className="sr-only">
-                {FRX_CASE_STUDY_MODAL_TITLE}
-              </h1>
-              <div
-                className="relative flex w-full flex-col overflow-hidden bg-cover bg-center"
-                style={{ backgroundImage: `url(${FRX_HERO_BG})` }}
-              >
-                <div className="relative mx-auto w-full max-w-[1200px] px-4 py-4">
-                  <div className="relative w-full overflow-hidden rounded-[12px] shadow-[0_24px_60px_-20px_rgba(15,40,80,0.35)]">
-                    <CaseStudyHeroVideo
-                      videoRef={videoRef}
-                      src={FRX_HERO_VIDEO_SRC}
-                      poster={FRX_HERO_POSTER}
-                      label="In-clinic digital refill workflow in CareTeamHub"
-                      playing={playing}
-                      onTogglePlayback={togglePlayback}
-                      videoHandlers={videoHandlers}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {hasCaptions && captions ? (
-                <DemoWalkthroughMobileCaptions
-                  captions={captions}
-                  activeCueIndex={activeCueIndex}
-                  onSeekToAdjacentCaption={seekToAdjacentCaption}
-                  onSeekToCaption={seekToCaption}
-                  playing={playing}
-                  onTogglePlayback={togglePlayback}
-                  playbackClient={FRX_PLAYBACK_CLIENT}
-                  hasNarrationAudio={hasNarrationAudio}
-                  narrationMuted={narrationMuted}
-                  onToggleNarrationMute={toggleNarrationMute}
-                  showFromMd
-                  showNavArrows={false}
-                  flush
-                />
-              ) : null}
-            </header>
-          </CaseStudyMobileStickyChrome>
-
-          <div className="mx-auto w-full max-w-[1200px]">
-            <div className="w-full px-4 py-6 md:py-8">
-              <FrxCaseStudyBody />
-            </div>
+          <div className="w-full px-4 pt-4 pb-6 md:pb-8">
+            <FrxCaseStudyBody />
           </div>
         </div>
       </div>
     </main>
+    </ZoomLightboxProvider>
   );
 }

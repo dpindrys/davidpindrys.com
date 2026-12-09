@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
 
+import { ZoomLightboxGroup } from "../../components/ZoomLightbox";
 import ZoomableProblemImage from "../../components/ZoomableProblemImage";
 import ZoomableProblemMediaPair from "../../components/ZoomableProblemMediaPair";
 // import FrxPrototypeScanGallery from "./FrxPrototypeScanGallery";
-import OouxTermLink from "./OouxTermLink";
+import FrxRefillSubmitSequence from "./FrxRefillSubmitSequence";
+import OouxExploreCard from "./OouxTermLink";
 import {
   frxDesignSection,
   frxInformationSection,
@@ -150,21 +152,21 @@ export function FrxSectionsBeforeSolution() {
             >
               {frxInformationSection.title}
             </h2>
-            <p className={frxSectionBodyClass}>
-              {frxInformationSection.leadBefore}
-              <OouxTermLink />
-              {frxInformationSection.leadAfter}
-            </p>
+            <p className={frxSectionBodyClass}>{frxInformationSection.lead}</p>
           </div>
 
-          <div
-            className={`${mediaCardClass} grid w-full min-w-0 grid-cols-1 gap-4 md:grid-cols-2 md:gap-5`}
-          >
-            <ZoomableProblemMediaPair
-              dialogLabel="Refill object map and early wireframe"
-              items={strategyMedia}
-            />
-          </div>
+          <OouxExploreCard />
+
+          <ZoomLightboxGroup id="frx-architecture">
+            <div
+              className={`${mediaCardClass} grid w-full min-w-0 grid-cols-1 gap-4 md:grid-cols-2 md:gap-5`}
+            >
+              <ZoomableProblemMediaPair
+                dialogLabel="Refill object map and early wireframe"
+                items={strategyMedia}
+              />
+            </div>
+          </ZoomLightboxGroup>
         </div>
       </section>
 
@@ -182,43 +184,45 @@ export function FrxSectionsBeforeSolution() {
           <p className={frxSectionBodyClass}>{frxValidationSection.lead}</p>
         </div>
 
-        <div className="mt-8 flex w-full flex-col md:mt-10">
-          {frxValidationSection.lessons.map((lesson, index) => (
-            <article
-              key={lesson.id}
-              className={`${frxSplitRowGridClass} ${
-                index === 0
-                  ? "pt-0"
-                  : "border-t border-black/10 pt-10 md:pt-12"
-              } pb-10 md:pb-12`}
-            >
-              <div className={frxSectionIntroStackClass}>
-                <h3 className={frxSectionTitleClass}>{lesson.title}</h3>
-                <TriedLearnedChanged
-                  tried={lesson.tried}
-                  learned={lesson.learned}
-                  changed={lesson.changed}
-                />
-              </div>
-              <figure className={`${mediaCardClass} min-w-0 w-full`}>
-                <ZoomableProblemImage
-                  src={lesson.imageSrc}
-                  alt={lesson.imageAlt}
-                  shellClassName="w-full min-w-0"
-                  imgClassName={
-                    lesson.id === "timing"
-                      ? "block h-auto w-full rounded-md border-b border-black/10"
-                      : "block h-auto w-full rounded-md border-0"
-                  }
-                  elevateOnHover={false}
-                />
-                <figcaption className="mt-3 font-sans text-[14px] leading-[1.45] text-black/65">
-                  {lesson.imageNote}
-                </figcaption>
-              </figure>
-            </article>
-          ))}
-        </div>
+        <ZoomLightboxGroup id="frx-validation">
+          <div className="mt-8 flex w-full flex-col md:mt-10">
+            {frxValidationSection.lessons.map((lesson, index) => (
+              <article
+                key={lesson.id}
+                className={`${frxSplitRowGridClass} ${
+                  index === 0
+                    ? "pt-0"
+                    : "border-t border-black/10 pt-10 md:pt-12"
+                } pb-10 md:pb-12`}
+              >
+                <div className={frxSectionIntroStackClass}>
+                  <h3 className={frxSectionTitleClass}>{lesson.title}</h3>
+                  <TriedLearnedChanged
+                    tried={lesson.tried}
+                    learned={lesson.learned}
+                    changed={lesson.changed}
+                  />
+                </div>
+                <figure className={`${mediaCardClass} min-w-0 w-full`}>
+                  <ZoomableProblemImage
+                    src={lesson.imageSrc}
+                    alt={lesson.imageAlt}
+                    shellClassName="w-full min-w-0"
+                    imgClassName={
+                      lesson.id === "timing"
+                        ? "block h-auto w-full rounded-md border-b border-black/10"
+                        : "block h-auto w-full rounded-md border-0"
+                    }
+                    elevateOnHover={false}
+                  />
+                  <figcaption className="mt-3 font-sans text-[14px] leading-[1.45] text-black/65">
+                    {lesson.imageNote}
+                  </figcaption>
+                </figure>
+              </article>
+            ))}
+          </div>
+        </ZoomLightboxGroup>
 
         {/* Pilot findings — restore when ready
         <div className={`${frxSplitRowGridClass} border-t border-black/10 pt-10 md:pt-12`}>
@@ -279,55 +283,71 @@ export function FrxSectionsBeforeSolution() {
           <p className={frxSectionBodyClass}>{frxDesignSection.lead}</p>
         </div>
 
-        <div className="mt-8 flex w-full flex-col md:mt-10">
-          {frxDesignSection.decisions.map((decision, index) => (
-            <article
-              key={decision.id}
-              className={`${frxSplitRowGridClass} ${
-                index === 0
-                  ? "pt-0"
-                  : "border-t border-black/10 pt-10 md:pt-12"
-              } pb-10 md:pb-12`}
-            >
-              <div className={frxSectionIntroStackClass}>
-                <p className="font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-black/55">
-                  {decision.label}
-                </p>
-                <h3 className={frxSectionTitleClass}>{decision.title}</h3>
-                <div>
-                  <p className={`${frxSectionBodyClass} font-semibold text-black`}>
-                    Evidence
+        <ZoomLightboxGroup id="frx-design">
+          <div className="mt-8 flex w-full flex-col md:mt-10">
+            {frxDesignSection.decisions.map((decision, index) => (
+              <article
+                key={decision.id}
+                className={`${frxSplitRowGridClass} ${
+                  index === 0
+                    ? "pt-0"
+                    : "border-t border-black/10 pt-10 md:pt-12"
+                } pb-10 md:pb-12`}
+              >
+                <div className={frxSectionIntroStackClass}>
+                  <p className="font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-black/55">
+                    {decision.label}
                   </p>
-                  <p className={`${frxSectionBodyClass} mt-1`}>
-                    {decision.evidence}
-                  </p>
+                  <h3 className={frxSectionTitleClass}>{decision.title}</h3>
+                  <div>
+                    <p
+                      className={`${frxSectionBodyClass} font-semibold text-black`}
+                    >
+                      Evidence
+                    </p>
+                    <p className={`${frxSectionBodyClass} mt-1`}>
+                      {decision.evidence}
+                    </p>
+                  </div>
+                  <div>
+                    <p
+                      className={`${frxSectionBodyClass} font-semibold text-black`}
+                    >
+                      Design response
+                    </p>
+                    <p className={`${frxSectionBodyClass} mt-1`}>
+                      {decision.response}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className={`${frxSectionBodyClass} font-semibold text-black`}>
-                    Design response
-                  </p>
-                  <p className={`${frxSectionBodyClass} mt-1`}>
-                    {decision.response}
-                  </p>
-                </div>
-              </div>
-              <figure className={`${mediaCardClass} min-w-0 w-full`}>
-                <ZoomableProblemImage
-                  src={decision.imageSrc}
-                  alt={decision.imageAlt}
-                  shellClassName="w-full min-w-0"
-                  imgClassName="block h-auto w-full rounded-md border-0"
-                  elevateOnHover={false}
-                />
-                {"caption" in decision && decision.caption ? (
-                  <figcaption className="mt-3 font-sans text-[14px] leading-[1.45] text-black/65">
-                    {decision.caption}
-                  </figcaption>
-                ) : null}
-              </figure>
-            </article>
-          ))}
-        </div>
+                <figure
+                  className={`${
+                    decision.id === "follow-up"
+                      ? `${frxOutlineCardClass} overflow-visible bg-white`
+                      : mediaCardClass
+                  } min-w-0 w-full`}
+                >
+                  {decision.id === "follow-up" ? (
+                    <FrxRefillSubmitSequence />
+                  ) : (
+                    <ZoomableProblemImage
+                      src={decision.imageSrc}
+                      alt={decision.imageAlt}
+                      shellClassName="w-full min-w-0"
+                      imgClassName="block h-auto w-full rounded-md border-0"
+                      elevateOnHover={false}
+                    />
+                  )}
+                  {"caption" in decision && decision.caption ? (
+                    <figcaption className="mt-3 font-sans text-[14px] leading-[1.45] text-black/65">
+                      {decision.caption}
+                    </figcaption>
+                  ) : null}
+                </figure>
+              </article>
+            ))}
+          </div>
+        </ZoomLightboxGroup>
       </section>
     </>
   );

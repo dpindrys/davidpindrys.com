@@ -1,28 +1,28 @@
-import type { ReactNode } from "react";
-import CaseStudyCardCtas from "./components/CaseStudyCardCtas";
-import CaseStudyCardHeader from "./components/CaseStudyCardHeader";
 import ColleagueQuotes from "./components/ColleagueQuotes";
 import { TalkButton } from "./components/ContactModal";
-import CaseStudyHeroLink from "./components/CaseStudyHeroLink";
-import { DemoPlayOverlay, type DemoCaption } from "./components/DemoDialog";
 import LinkedInButton from "./components/LinkedInButton";
-import { buttonPrimaryClass } from "./components/buttonTokens";
 import { heroBandClass } from "./lib/heroBand";
 import DchpHeroMedia from "./components/DchpHeroMedia";
-import { FloatingColumnsToggle, FloatingPlaybackProvider } from "./components/FloatingColumns";
-import { HeroVideoProvider, HeroVideoToggle } from "./components/HeroVideo";
+import HomeChrome from "./components/HomeChrome";
+import {
+  dellWorkTagline,
+  dellWorkTitle,
+  vinylWorkTagline,
+  frxCaseStudy,
+  LinkedCaseStudyMedia,
+  vehrCaseStudy,
+  WorkStudyRow,
+  type WorkCard,
+} from "./components/WorkStudyCard";
 // import PhotoGroups from "./components/PhotoGroups";
 // import { getPhotoGroups } from "./lib/photos";
 import {
   bodyClass,
   cardBodyClass,
   cardTitleClass,
-  columnClass,
   filledCardClass,
-  heroToggleClass,
   outlineCardClass,
   sectionGapClass,
-  shellClass,
   sideLeadClass,
 } from "./lib/pageStyles";
 
@@ -66,233 +66,40 @@ const processSteps = [
   },
 ] as const;
 
-const workTaglineClass = "mt-1 font-sans text-[15px] leading-[1.4] text-black/80 md:text-[16px]";
-
-type WorkCard = {
-  id: string;
-  client: string;
-  tagline: string;
-  description: string;
-  /** When set, enables the View case study CTA (unless `heroCaseStudyLink`). */
-  caseStudyHref?: string;
-  /** Whole hero links to `caseStudyHref`; no play-demo overlay or separate CTA. */
-  heroCaseStudyLink?: boolean;
-  demoVideo?: string;
-  demoTitle?: string;
-  /** Walkthrough: heading beside play, above captions/segments. */
-  demoWalkthroughHeading?: string;
-  demoDescription?: string;
-  demoCaptions?: readonly DemoCaption[];
-  bgImage?: string;
-  media: ReactNode;
+const vinylCaseStudy: WorkCard = {
+  id: "vinyl",
+  client: "Vinyl Health",
+  tagline: vinylWorkTagline,
+  caseStudyHref: "/case-studies/vinyl",
+  heroCaseStudyLink: true,
+  description:
+    "An AI-assisted overview that helps clinicians review changes in a patient’s condition and trace generated summaries back to the underlying clinical records.",
+  media: <LinkedCaseStudyMedia bgSrc="/images/vinyl/bg.png" shotSrc="/images/vinyl/hero.png" />,
 };
 
-const workCards: readonly WorkCard[] = [
-  {
-    id: "vehr",
-    client: "VEHR Technologies",
-    tagline: "Clinical timeline",
-    description:
-      "A clinical timeline that brings symptoms, encounters, and measurements into one view, helping clinicians follow a patient’s history and see how changes connect.",
-    media: (
-      <div className="relative aspect-[16/10] w-full select-none overflow-hidden rounded-[12px] border border-black/15">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/vehr/bg.png"
-          alt=""
-          draggable={false}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="w-[78%] rounded-[12px] shadow-[0_24px_60px_-20px_rgba(15,40,80,0.35)]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/vehr/hero.png"
-              alt=""
-              draggable={false}
-              className="block h-auto w-full rounded-[12px]"
-              style={{ clipPath: "inset(0 0 0 1px round 12px)" }}
-            />
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "vinyl",
-    client: "Vinyl Health",
-    tagline: "AI-assisted patient overview",
-    description:
-      "An AI-assisted overview that helps clinicians review changes in a patient’s condition and trace generated summaries back to the underlying clinical records.",
-    media: (
-      <div className="relative aspect-[16/10] w-full select-none overflow-hidden rounded-[12px] border border-black/15">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/vinyl/bg.png"
-          alt=""
-          draggable={false}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="w-[78%] rounded-[12px] shadow-[0_24px_60px_-20px_rgba(15,40,80,0.35)]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/vinyl/hero.png"
-              alt=""
-              draggable={false}
-              className="block h-auto w-full rounded-[12px]"
-              style={{ clipPath: "inset(0 0 0 1px round 12px)" }}
-            />
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "frx",
-    client: "Fresenius Medical Care",
-    tagline: "In-clinic refill workflow",
-    description:
-      "Designed a medication refill workflow within clinic staff’s Salesforce application, replacing paper, fax, and phone follow-ups and making refills 70% faster across 2,800+ dialysis clinics.",
-    caseStudyHref: "/case-studies/frx",
-    heroCaseStudyLink: true,
-    media: (
-      <div className="relative aspect-[16/10] w-full select-none overflow-hidden rounded-[12px] border border-black/15">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/frx/bg.png"
-          alt=""
-          draggable={false}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="w-[78%] rounded-[12px] shadow-[0_24px_60px_-20px_rgba(15,40,80,0.35)]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/frx/hero.png"
-              alt=""
-              draggable={false}
-              className="block h-auto w-full rounded-[12px]"
-              style={{ clipPath: "inset(0 0 0 1px round 12px)" }}
-            />
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "dell",
-    client: "Dell Children’s Health Plan",
-    tagline: "Member self-service portal",
-    description:
-      "Led design of a children’s Medicaid member portal, launching care team, ID card, and prior authorization tools for 40,000+ members in four months.",
-    media: <DchpHeroMedia />,
-  },
-];
-
-const vehrCaseStudy = workCards.find((item) => item.id === "vehr")!;
-const vinylCaseStudy = workCards.find((item) => item.id === "vinyl")!;
-const frxCaseStudy = workCards.find((item) => item.id === "frx")!;
-const dellCaseStudy = workCards.find((item) => item.id === "dell")!;
-
-function ProjectHero({ project }: { project: WorkCard }) {
-  const heroMedia =
-    project.heroCaseStudyLink && project.caseStudyHref ? (
-      <CaseStudyHeroLink
-        href={project.caseStudyHref}
-        label={`View ${project.client} case study`}
-      >
-        {project.media}
-      </CaseStudyHeroLink>
-    ) : (
-      project.media
-    );
-
-  return (
-    <HeroVideoProvider>
-      <FloatingPlaybackProvider>
-        <div className="hero-area group group/hero relative mt-5">
-          {heroMedia}
-          {project.demoVideo && !project.heroCaseStudyLink ? (
-            <DemoPlayOverlay
-              client={project.client}
-              video={project.demoVideo}
-              title={project.demoTitle}
-              subtitle={project.client}
-              walkthroughHeading={project.demoWalkthroughHeading}
-              description={project.demoDescription}
-              bgImage={project.bgImage}
-              captions={project.demoCaptions}
-              layout="walkthrough"
-              demoSwitchId={project.id as "vehr" | "vinyl"}
-            />
-          ) : null}
-          <HeroVideoToggle className={heroToggleClass} />
-          <FloatingColumnsToggle className={heroToggleClass} />
-        </div>
-      </FloatingPlaybackProvider>
-    </HeroVideoProvider>
-  );
-}
-
-function CaseStudyArticle({
-  project,
-  wide = false,
-}: {
-  project: WorkCard;
-  /** Full-width row: side-by-side body and CTA on md+, like pre-grid case study cards. */
-  wide?: boolean;
-}) {
-  return (
-    <article
-      id={project.id}
-      aria-labelledby={`${project.id}-title`}
-      className={
-        wide
-          ? "scroll-mt-32 rounded-[16px] border border-black/15 p-5 md:scroll-mt-8 md:p-6"
-          : "flex h-full min-w-0 scroll-mt-32 flex-col rounded-[16px] border border-black/15 p-5 md:scroll-mt-8 md:p-6"
-      }
-    >
-      <CaseStudyCardHeader
-        id={project.id}
-        client={project.client}
-        tagline={project.tagline}
-        taglineClass={workTaglineClass}
-      />
-      <ProjectHero project={project} />
-      <div
-        className={
-          wide && !project.heroCaseStudyLink
-            ? "mt-5 flex w-full flex-col gap-5 md:grid md:grid-cols-2 md:gap-8"
-            : wide
-              ? "mt-5 flex w-full flex-col gap-5"
-              : "mt-5 flex w-full flex-1 flex-col gap-5"
-        }
-      >
-        <p className={bodyClass}>{project.description}</p>
-        {project.caseStudyHref && !project.heroCaseStudyLink ? (
-          <CaseStudyCardCtas href={project.caseStudyHref} wide={wide} />
-        ) : null}
-      </div>
-    </article>
-  );
-}
+const dellCaseStudy: WorkCard = {
+  id: "dell",
+  client: dellWorkTitle,
+  tagline: dellWorkTagline,
+  caseStudyHref: "/case-studies/dell-childrens",
+  heroCaseStudyLink: true,
+  description:
+    "Led design of a children’s Medicaid member portal, launching care team, ID card, and prior authorization tools for 40,000+ members in four months.",
+  media: <DchpHeroMedia />,
+};
 
 export default function Home() {
   return (
     <>
-      <main id="main-content" className="min-h-screen bg-[#F4F2EE]">
+      <main id="main-content" className="min-h-dvh bg-[#F4F2EE]">
         <section
           aria-labelledby="hero-title"
-          className={`${shellClass} ${heroBandClass} flex min-h-[80svh] flex-col justify-center pb-16 pt-16 md:pb-24 md:pt-24`}
+          className={`${heroBandClass} border-b border-black/10`}
         >
-          <div className={columnClass}>
-            <p className="font-sans text-[15px] font-medium leading-none text-black/80 md:text-[16px]">
-              Senior Product Designer
-            </p>
+          <div className="mx-auto flex w-full min-w-0 max-w-[1480px] flex-col justify-center px-4 py-20 md:py-28 md:pl-3 md:pr-4">
             <h1
               id="hero-title"
-              className="mt-5 max-w-[18ch] font-sans text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.04em] text-black md:mt-6"
+              className="max-w-[18ch] font-sans text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.04em] text-black"
             >
               I design healthcare
               <br />
@@ -305,39 +112,24 @@ export default function Home() {
               reduce complexity, improve clinical efficiency, and enable better patient outcomes.
             </p>
             <div className="mt-8 flex flex-col items-start gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <a href="#work" className={`group ${buttonPrimaryClass}`}>
-                View my work
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-[1em] w-[1em] shrink-0 transition-transform duration-200 ease-out group-hover:translate-y-0.5 group-focus-visible:translate-y-0.5 motion-reduce:transition-none"
-                  aria-hidden="true"
-                  fill="none"
-                >
-                  <path
-                    d="M12 5v14M6 13l6 6 6-6"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </a>
               <TalkButton variant="outline">Let&apos;s talk</TalkButton>
               <LinkedInButton />
             </div>
           </div>
         </section>
 
-        <section id="work" aria-labelledby="work-title" className={`${shellClass} scroll-mt-32 pt-10 md:-scroll-mt-6 md:pt-14`}>
-          <div className={columnClass}>
+        <HomeChrome>
+        <div className="w-full max-w-[1200px] px-4 pt-4 pb-8 md:pb-10">
+        <section id="work" aria-labelledby="work-title" className="scroll-mt-28 md:scroll-mt-8">
+          <div>
             <h2 id="work-title" className={sideLeadClass}>
               Selected work
             </h2>
-            <div className="mt-6 grid grid-cols-1 gap-6 min-[1025px]:grid-cols-2">
-              <CaseStudyArticle project={frxCaseStudy} />
-              <CaseStudyArticle project={dellCaseStudy} />
-              <CaseStudyArticle project={vehrCaseStudy} />
-              <CaseStudyArticle project={vinylCaseStudy} />
+            <div className="mt-8 flex flex-col gap-14 md:mt-[50px] md:gap-16">
+              <WorkStudyRow project={frxCaseStudy} />
+              <WorkStudyRow project={vehrCaseStudy} />
+              <WorkStudyRow project={dellCaseStudy} />
+              <WorkStudyRow project={vinylCaseStudy} />
             </div>
           </div>
         </section>
@@ -345,9 +137,9 @@ export default function Home() {
         <section
           id="services"
           aria-labelledby="services-title"
-          className={`${shellClass} scroll-mt-32 md:scroll-mt-8 ${sectionGapClass}`}
+          className={`scroll-mt-28 md:scroll-mt-8 ${sectionGapClass}`}
         >
-          <div className={columnClass}>
+          <div>
             <div>
               <h2 id="services-title" className={sideLeadClass}>
                 A few ways I can help
@@ -368,8 +160,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section aria-labelledby="quotes-title" className={`${shellClass} scroll-mt-8 ${sectionGapClass}`}>
-          <div className={columnClass}>
+        <section id="quotes" aria-labelledby="quotes-title" className={`scroll-mt-28 md:scroll-mt-8 ${sectionGapClass}`}>
+          <div>
             <h2 id="quotes-title" className={`${sideLeadClass} mb-8`}>
               In their words
             </h2>
@@ -380,9 +172,9 @@ export default function Home() {
         <section
           id="about"
           aria-labelledby="about-title"
-          className={`${shellClass} scroll-mt-32 md:scroll-mt-8 ${sectionGapClass}`}
+          className={`scroll-mt-28 md:scroll-mt-8 ${sectionGapClass}`}
         >
-          <div className={columnClass}>
+          <div>
             <h2 id="about-title" className={sideLeadClass}>
               About
             </h2>
@@ -447,9 +239,9 @@ export default function Home() {
         <section
           id="process"
           aria-labelledby="process-title"
-          className={`${shellClass} scroll-mt-32 pb-20 md:scroll-mt-8 md:pb-28 ${sectionGapClass}`}
+          className={`scroll-mt-28 pb-20 md:scroll-mt-8 md:pb-28 ${sectionGapClass}`}
         >
-          <div className={columnClass}>
+          <div>
             <h2 id="process-title" className={sideLeadClass}>
               My design process
             </h2>
@@ -479,6 +271,8 @@ export default function Home() {
             </ol>
           </div>
         </section>
+        </div>
+        </HomeChrome>
       </main>
     </>
   );

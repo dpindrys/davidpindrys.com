@@ -11,150 +11,216 @@ export const vehrResearchSection = {
     "I worked directly with physician founder Dr. Cole Marolf to understand his chart-review process, including his use of paper charts and handwritten notes.",
   follow:
     "We examined how he moved between information sources, which details he compared, and where the existing interface interrupted his reasoning. I combined these observations with secondary research and the team’s clinical requirements to establish the design foundations.",
-  questions: [
-    "What does the clinician need to understand first?",
-    "Which information needs to be compared across time?",
-    "What context changes the interpretation of a result?",
-    "When is a summary sufficient, and when is source detail necessary?",
+  findingsLead:
+    "Working with Cole highlighted three needs in reconstructing a patient’s story.",
+  findings: [
+    {
+      title: "Connect information across sources",
+      body: "Encounters, medications, and results each held part of the story. Understanding the patient meant bringing those pieces together.",
+    },
+    {
+      title: "Understand changes in context",
+      body: "A change in a measurement prompted questions about nearby visits, treatments, and results.",
+    },
+    {
+      title: "Move between overview and detail",
+      body: "Chart review required both a broad view of the patient’s history and access to specific clinical details.",
+    },
   ],
   artifact: {
-    src: "/images/vehr/note.png",
-    alt: "Handwritten clinical note and chart materials used while reviewing how information is accessed during a visit",
+    src: "/images/vehr/chart.png",
+    alt: "Full paper chart page with handwritten notes, orders, and chart tabs",
     caption:
       "Working with Dr. Cole Marolf’s paper charts and notes to understand how he reconstructed a patient’s story.",
   },
 } as const;
 
-export const vehrArchitectureSection = {
-  eyebrow: "Research synthesis",
-  title: "Turning clinical questions into an information structure",
+export const vehrStoryMapSection = {
+  eyebrow: "Workflow mapping",
+  title: "Mapping how the patient’s story comes together",
   lead:
-    "A recurring requirement was to move between an overview and specific details without losing context.",
-  follow:
-    "I mapped the core clinical objects—encounters, diagnoses, medications, vitals, and tests—and their relationships. This translated clinical questions into interface requirements.",
-  mappings: [
-    {
-      question: "What changed over time?",
-      response: "Align information on a shared timeline.",
-    },
-    {
-      question: "What else happened around that change?",
-      response:
-        "Keep encounters, treatments, and results in temporal context.",
-    },
-    {
-      question: "What needs closer attention?",
-      response: "Give abnormal values a clear visual hierarchy.",
-    },
-    {
-      question: "Where can I investigate further?",
-      response: "Provide access to details without abandoning the overview.",
-    },
+    "I mapped the questions and information involved in chart review to identify where the interface could better support clinical reasoning.",
+} as const;
+
+export const vehrStoryMapStages = [
+  "Orient to the patient",
+  "Identify changes",
+  "Investigate context",
+  "Examine details",
+] as const;
+
+export const vehrStoryMapLanes = [
+  {
+    id: "questions",
+    label: "Clinical questions",
+    tone: "stage",
+    cells: [
+      "What’s the patient’s history?",
+      "What changed, and when?",
+      "What else happened around that change?",
+      "What information supports my interpretation?",
+    ],
+  },
+  {
+    id: "actions",
+    label: "Clinician actions",
+    tone: "stage",
+    cells: [
+      "Review diagnoses, encounters, and current treatments.",
+      "Compare measurements and findings across dates.",
+      "Review nearby encounters, medication changes, and results.",
+      "Open relevant notes, measurements, and test results.",
+    ],
+  },
+  {
+    id: "breakdowns",
+    label: "Workflow breakdowns",
+    tone: "breakdown",
+    cells: [
+      "The patient’s story is spread across separate records.",
+      "Dense tables make trends difficult to scan.",
+      "Relationships must be reconstructed across views.",
+      "Opening individual records can interrupt the broader review.",
+    ],
+  },
+  {
+    id: "opportunities",
+    label: "Design opportunities",
+    tone: "opportunity",
+    cells: [
+      "Provide a connected overview of the patient’s history.",
+      "Make changes and abnormal values easier to see.",
+      "Align clinical events on a shared timeline.",
+      "Keep supporting details accessible within the overview.",
+    ],
+  },
+] as const;
+
+export const vehrProductVisionSection = {
+  eyebrow: "Product vision",
+  title: "From record types to clinical context",
+  paragraphs: [
+    "Traditional EHRs typically organize information by record type, requiring clinicians to reconstruct relationships across separate views.",
+    "Cole envisioned a problem-oriented alternative that brought related clinical information together within a longitudinal workspace. Working together, we refined this vision into a structured clinical experience.",
+  ],
+  source: {
+    title: "Source-oriented",
+    subtitle: "Organized by record type",
+    caption:
+      "Clinicians reconstruct relationships across separate information sources.",
+  },
+  problem: {
+    title: "Problem-oriented",
+    subtitle: "Organized by clinical context",
+    caption:
+      "Related clinical information is brought together within a meaningful context.",
+  },
+  comparisonCaption: "Conceptual comparison of information organization.",
+} as const;
+
+export const vehrDesignChallengeSection = {
+  eyebrow: "Design challenge",
+  title: "Integrating labs and vitals",
+  paragraphs: [
+    "The longitudinal, domain-based structure established a foundation for organizing clinical information. However, integrating labs and vitals introduced a distinct challenge: measurements needed to communicate both their values and changes over time while remaining aligned with other clinical events.",
+    "As the number of measurements increased, conventional tables and graphs competed for space, making it harder to preserve the broader clinical context.",
+    "The challenge was to increase information density without sacrificing readability or access to clinical detail.",
+  ],
+} as const;
+
+export const vehrArchitectureSection = {
+  eyebrow: "Information architecture",
+  title: "Building the structure behind the clinical story",
+  paragraphs: [
+    "Working closely with Cole, I used Object-Oriented UX (OOUX) to refine the core clinical objects—encounters, diagnoses, medications, vitals, and tests—and map their relationships.",
+    "This helped establish how different clinical domains could coexist within a unified longitudinal workspace and how clinicians could move between the patient overview and supporting clinical details.",
   ],
   objectMap: {
-    src: "/images/vehr/map.png",
-    alt: "Object map connecting provider, patient, diagnoses, vitals, testing, treatments, and notes",
-    caption:
-      "Object map highlighting relationships among encounters, diagnoses, medications, vitals, and tests.",
+    src: "/images/vehr/map-landscape.png",
+    alt: "Wide object map connecting provider, patient, diagnoses, vitals, testing, treatments, and notes",
+    zoomSrc: "/images/vehr/map2.png",
+    zoomAlt:
+      "Expanded object map with additional clinical objects, attributes, and open questions",
   },
+  objectMapCaption:
+    "Object map highlighting relationships among encounters, diagnoses, medications, vitals, and tests.",
 } as const;
 
-export const vehrPrinciplesSection = {
-  eyebrow: "Design foundations",
-  title: "Supporting understanding from overview to detail",
-  // DRAFT synthesis: principles distilled from project materials; not a validated scientific model.
-  principles: [
-    {
-      title: "Make essential information discoverable.",
-      body: "Give clinical objects consistent locations, recognizable representations, and clear actions.",
-    },
-    {
-      title: "Preserve context during investigation.",
-      body: "Keep surrounding patient history visible while clinicians explore individual events and results.",
-    },
-    {
-      title: "Make meaningful changes easier to notice.",
-      body: "Use alignment and visual hierarchy to support comparison across visits.",
-    },
-  ],
-} as const;
-
-export const vehrValidationSection = {
-  eyebrow: "Clinical review and iteration",
-  title: "Reviewing the design in clinical context",
+export const vehrExplorationSection = {
+  eyebrow: "Design exploration and iteration",
+  title: "Bringing the patient’s history onto one timeline",
   lead:
-    "Early prototypes were reviewed with Dr. Cole Marolf before presenting the resulting experience. The reviews focused on whether the interface supported clinical reasoning—not on proving clinical effectiveness.",
-  lessons: [
+    "I explored how a shared timeline could hold the patient’s history, and how measurements could fit into that view alongside other clinical events.",
+  stages: [
     {
       id: "timeline",
-      title: "Aligning the story across time",
-      explored:
-        "I explored a shared visit-column timeline so diagnoses and encounters could be read vertically within a visit or horizontally across history.",
-      revealed:
-        "Reviewing early wireframes with Cole reinforced that temporal alignment was essential for reconstructing what changed and what surrounded that change.",
+      title: "Establishing a shared timeline",
+      tried:
+        "I organized diagnoses and encounters along a shared time axis, allowing events from the same period to line up across rows.",
+      learned:
+        "The timeline provided a common structure for reviewing the patient’s history. Vitals and lab results introduced another challenge: showing both when a measurement occurred and how its value changed.",
       changed:
-        "I carried the shared-timeline structure forward and refined how encounter types and diagnosis states read across visits.",
+        "I extended the timeline with individual line graphs, exploring how measurement trends could sit alongside clinical events.",
       imageSrc: "/images/vehr/foundation.png",
       imageAlt:
-        "Early grayscale timeline wireframe aligning diagnoses and encounters across visit columns",
-      imageNote: "Early timeline wireframe",
-      documented: true,
+        "Early timeline aligning diagnoses and encounter types across dates, with a vitals row below",
+      imageNote: "Early shared timeline",
     },
     {
-      id: "heatmap",
-      title: "Replacing competing trend lines",
-      explored:
-        "I explored alternatives to overlapping multi-scale trend graphs for longitudinal vitals and labs.",
-      revealed:
-        "Cole’s review highlighted the heatmap’s ability to improve data density while keeping abnormal values clearer to scan.",
+      id: "measurements",
+      title: "Fitting measurements into the overview",
+      tried:
+        "Each measurement had its own line graph aligned to the timeline, keeping individual trends separate and readable.",
+      learned:
+        "Each graph needed enough vertical space to show variation. As more vitals and lab results were added, the layout grew taller, pushing related information out of view.",
       changed:
-        "I advanced the heatmap encoding—color for high/low direction and intensity for deviation—while keeping values available for closer inspection.",
-      imageSrc: "/images/vehr/vitalsandlabs.png",
+        "I shifted the design question from how to fit more graphs onto the screen to how to summarize measurements while making changes and abnormal values visible.",
+      imageSrc: "/images/vehr/vitals-linegraph.png",
       imageAlt:
-        "Longitudinal vitals and labs shown as an aligned heatmap across visits",
-      imageNote: "Heatmap direction reviewed in clinical context",
-      documented: true,
+        "Separate line graphs for heart rate, blood pressure, and oxygen saturation on a shared date axis",
+      imageNote: "Line graphs for each measurement",
+    },
+    {
+      id: "overlap",
+      title: "Looking at an existing approach",
+      paragraphs: [
+        "Epic’s results view combined measurements in one plot, conserving space but introducing overlapping lines and multiple scales.",
+        "Color distinguished one measurement from another. This prompted a different question:",
+      ],
+      quote:
+        "Could color show whether a result was within, above, or below its reference range?",
+      imageSrc: "/images/vehr/overload.png",
+      imageAlt:
+        "EHR results review plotting many lab measurements as overlapping lines on one chart",
+      imageNote:
+        "Overlapping measurements reduced the space required but increased visual competition.",
     },
   ],
-  draftPlaceholder: {
-    label: "Draft",
-    body: "Draft: add a documented review finding and resulting design change for detail access without losing place in the overview.",
-  },
 } as const;
 
 export const vehrExperienceSection = {
-  eyebrow: "The final experience",
-  title: "Bringing the patient history together",
+  eyebrow: "Visual system",
+  title: "Adapting heatmaps to the clinical timeline",
   lead:
-    "The resulting prototype brings clinical objects onto one longitudinal surface so clinicians can move from overview to investigation without reconstructing the story from disconnected modules.",
-  blocks: [
+    "The timeline needed a compact way to show measurements while preserving their relationship to clinical events.",
+  rows: [
     {
-      id: "timeline",
-      title: "A shared timeline",
-      body: "Encounters, diagnoses, medications, vitals, and results align across time. Clinicians can examine a visit vertically or follow a clinical measure horizontally through the patient’s history.",
-      imageSrc: "/images/vehr/diagnoses-encounters.png",
+      id: "patterns",
+      title: "Using color to reveal patterns",
+      body: "Heatmaps encode values as colored cells, making patterns visible across a compact grid. This offered a way to show more measurements without allocating a separate graph to each one.",
+      imageSrc: "/images/vehr/heatmap-greyscale.png",
       imageAlt:
-        "Shared timeline aligning diagnoses and encounters across visits",
+        "Greyscale heatmap across time, with lighter cells for lower values and darker cells for higher values",
     },
     {
-      id: "heatmap",
-      title: "A clearer hierarchy for results",
-      body: "I developed a heatmap approach to reduce the visual competition of overlapping trend lines. Color distinguishes high and low results, while intensity emphasizes deviation from the reference range. Values and supporting details remain available for closer inspection.",
-      imageSrc: "/images/vehr/vitalsandlabs.png",
+      id: "meaning",
+      title: "Encoding clinical meaning",
+      body: "I mapped color intensity to each result’s deviation from its reference range. Stronger shades highlighted larger departures; lighter shades showed movement toward the range. Exact values remained visible in each cell.",
+      imageSrc: "/images/vehr/clinical-heatmap.png",
       imageAlt:
-        "Vitals and labs heatmap using color and intensity to emphasize deviation from reference ranges",
-    },
-    {
-      id: "detail",
-      title: "Detail without losing the overview",
-      body: "Expandable information lets clinicians investigate an encounter, diagnosis, or result while retaining the surrounding timeline. Patient-reported symptoms appear alongside other clinical events, adding context to changes over time.",
-      imageSrc: "/images/vehr/patientreported.png",
-      imageAlt:
-        "Patient-reported symptoms aligned on the shared timeline with surrounding clinical events",
+        "Example measurement across time, with teal for values below the reference range, neutral for values within range, and pink for values above range",
     },
   ],
-  caveat:
-    "Temporal proximity helps investigation; it does not establish causation by itself.",
 } as const;
 
 export const vehrOutcomesSection = {
