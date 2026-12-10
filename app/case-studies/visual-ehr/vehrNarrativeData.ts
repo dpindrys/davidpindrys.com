@@ -28,15 +28,17 @@ export const vehrResearchSection = {
     },
   ],
   artifact: {
-    src: "/images/vehr/chart.png",
-    alt: "Full paper chart page with handwritten notes, orders, and chart tabs",
+    src: "/images/vehr/chart2.png",
+    zoomSrc: "/images/vehr/chart.png",
+    alt: "Paper chart page with handwritten notes, orders, and chart tabs",
+    zoomAlt: "Full paper chart page with handwritten notes, orders, and chart tabs",
     caption:
       "Working with Dr. Cole Marolf’s paper charts and notes to understand how he reconstructed a patient’s story.",
   },
 } as const;
 
 export const vehrStoryMapSection = {
-  eyebrow: "Workflow mapping",
+  eyebrow: "Blueprint",
   title: "Mapping how the patient’s story comes together",
   lead:
     "I mapped the questions and information involved in chart review to identify where the interface could better support clinical reasoning.",
@@ -118,16 +120,6 @@ export const vehrProductVisionSection = {
   comparisonCaption: "Conceptual comparison of information organization.",
 } as const;
 
-export const vehrDesignChallengeSection = {
-  eyebrow: "Design challenge",
-  title: "Integrating labs and vitals",
-  paragraphs: [
-    "The longitudinal, domain-based structure established a foundation for organizing clinical information. However, integrating labs and vitals introduced a distinct challenge: measurements needed to communicate both their values and changes over time while remaining aligned with other clinical events.",
-    "As the number of measurements increased, conventional tables and graphs competed for space, making it harder to preserve the broader clinical context.",
-    "The challenge was to increase information density without sacrificing readability or access to clinical detail.",
-  ],
-} as const;
-
 export const vehrArchitectureSection = {
   eyebrow: "Information architecture",
   title: "Building the structure behind the clinical story",
@@ -146,68 +138,66 @@ export const vehrArchitectureSection = {
     "Object map highlighting relationships among encounters, diagnoses, medications, vitals, and tests.",
 } as const;
 
+export const vehrTimelineStages = [
+  {
+    id: "timeline",
+    title: "Establishing a shared timeline",
+    tried:
+      "I organized diagnoses and encounters along a shared time axis, allowing events from the same period to line up across rows.",
+    learned:
+      "The timeline provided a common structure for reviewing the patient’s history. Vitals and lab results introduced another challenge: showing both when a measurement occurred and how its value changed.",
+    changed:
+      "I extended the timeline with individual line graphs, exploring how measurement trends could sit alongside clinical events.",
+    imageSrc: "/images/vehr/foundation.png",
+    imageAlt:
+      "Early timeline aligning diagnoses and encounter types across dates, with a vitals row below",
+    imageNote: "Early shared timeline",
+  },
+  {
+    id: "measurements",
+    title: "Fitting measurements into the overview",
+    tried:
+      "Each measurement had its own line graph aligned to the timeline, keeping individual trends separate and readable.",
+    learned:
+      "Each graph needed enough vertical space to show variation. As more vitals and lab results were added, the layout grew taller, pushing related information out of view.",
+    changed:
+      "I shifted the design question from how to fit more graphs onto the screen to how to summarize measurements while making changes and abnormal values visible.",
+    imageSrc: "/images/vehr/vitals-linegraph.png",
+    imageAlt:
+      "Separate line graphs for heart rate, blood pressure, and oxygen saturation on a shared date axis",
+    imageNote: "Line graphs for each measurement",
+  },
+] as const;
+
 export const vehrExplorationSection = {
-  eyebrow: "Design exploration and iteration",
-  title: "Bringing the patient’s history onto one timeline",
-  lead:
-    "I explored how a shared timeline could hold the patient’s history, and how measurements could fit into that view alongside other clinical events.",
-  stages: [
-    {
-      id: "timeline",
-      title: "Establishing a shared timeline",
-      tried:
-        "I organized diagnoses and encounters along a shared time axis, allowing events from the same period to line up across rows.",
-      learned:
-        "The timeline provided a common structure for reviewing the patient’s history. Vitals and lab results introduced another challenge: showing both when a measurement occurred and how its value changed.",
-      changed:
-        "I extended the timeline with individual line graphs, exploring how measurement trends could sit alongside clinical events.",
-      imageSrc: "/images/vehr/foundation.png",
-      imageAlt:
-        "Early timeline aligning diagnoses and encounter types across dates, with a vitals row below",
-      imageNote: "Early shared timeline",
-    },
-    {
-      id: "measurements",
-      title: "Fitting measurements into the overview",
-      tried:
-        "Each measurement had its own line graph aligned to the timeline, keeping individual trends separate and readable.",
-      learned:
-        "Each graph needed enough vertical space to show variation. As more vitals and lab results were added, the layout grew taller, pushing related information out of view.",
-      changed:
-        "I shifted the design question from how to fit more graphs onto the screen to how to summarize measurements while making changes and abnormal values visible.",
-      imageSrc: "/images/vehr/vitals-linegraph.png",
-      imageAlt:
-        "Separate line graphs for heart rate, blood pressure, and oxygen saturation on a shared date axis",
-      imageNote: "Line graphs for each measurement",
-    },
-    {
-      id: "overlap",
-      title: "Looking at an existing approach",
-      paragraphs: [
-        "Epic’s results view combined measurements in one plot, conserving space but introducing overlapping lines and multiple scales.",
-        "Color distinguished one measurement from another. This prompted a different question:",
-      ],
-      quote:
-        "Could color show whether a result was within, above, or below its reference range?",
-      imageSrc: "/images/vehr/overload.png",
-      imageAlt:
-        "EHR results review plotting many lab measurements as overlapping lines on one chart",
-      imageNote:
-        "Overlapping measurements reduced the space required but increased visual competition.",
-    },
-  ],
+  eyebrow: "A denser clinical timeline",
+  stage: {
+    id: "overlap",
+    title: "Comparing results across dates and categories",
+    paragraphs: [
+      "We wanted the timeline to show more lab and vital-sign results in one view. Clinicians needed to follow each measurement across dates and see what changed around the same time in other categories.",
+      "Epic’s results view saved space by plotting several measurements together. As lines overlapped, clinicians had to trace each series and read it against its own scale. Color helped identify the series, but it didn’t show whether a result was in range.",
+    ],
+    quote:
+      "Could color show whether a result was within, above, or below its reference range?",
+    imageSrc: "/images/vehr/overload.png",
+    imageAlt:
+      "EHR results review plotting many lab measurements as overlapping lines on one chart",
+    imageNote:
+      "Epic’s results view fits several measurement series into one plot, where overlapping lines and different scales make trends harder to compare.",
+  },
 } as const;
 
 export const vehrExperienceSection = {
-  eyebrow: "Visual system",
-  title: "Adapting heatmaps to the clinical timeline",
+  eyebrow: "The solution",
+  title: "Making out-of-range results easier to spot",
   lead:
-    "The timeline needed a compact way to show measurements while preserving their relationship to clinical events.",
+    "I gave each measurement its own row on the shared timeline. Color showed whether a result was below, within, or above its reference range, and stronger shades signaled a larger departure. Clinicians could scan for changes alongside encounters and diagnoses, with the exact value still visible in each cell.",
   rows: [
     {
       id: "patterns",
-      title: "Using color to reveal patterns",
-      body: "Heatmaps encode values as colored cells, making patterns visible across a compact grid. This offered a way to show more measurements without allocating a separate graph to each one.",
+      title: "Using shading to reveal patterns",
+      body: "In this grayscale heatmap, lighter cells show lower values and darker cells show higher values. The compact grid makes it possible to scan patterns across several measurements without giving each one a separate graph.",
       imageSrc: "/images/vehr/heatmap-greyscale.png",
       imageAlt:
         "Greyscale heatmap across time, with lighter cells for lower values and darker cells for higher values",

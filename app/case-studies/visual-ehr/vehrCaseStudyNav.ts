@@ -1,15 +1,26 @@
+import { vehrOverviewSection } from "./vehrBelowHeroData";
+import { vehrChallengeIntro } from "./vehrChallengeData";
+import {
+  vehrArchitectureSection,
+  vehrExperienceSection,
+  vehrExplorationSection,
+  vehrOutcomesSection,
+  vehrProductVisionSection,
+  vehrResearchSection,
+  vehrStoryMapSection,
+} from "./vehrNarrativeData";
+
 /** Scroll targets in the Visual EHR case study (sidebar nav + scrollspy). */
 export const vehrCaseStudyNavSections = [
-  { id: "vehr-nav-overview", label: "Overview" },
-  { id: "vehr-nav-challenge", label: "Challenge" },
-  { id: "vehr-nav-vision", label: "Product vision" },
-  { id: "vehr-nav-research", label: "Research" },
-  { id: "vehr-nav-mapping", label: "Mapping" },
-  { id: "vehr-nav-architecture", label: "Architecture" },
-  { id: "vehr-nav-design-challenge", label: "Design challenge" },
-  { id: "vehr-nav-iteration", label: "Iteration" },
-  { id: "vehr-nav-experience", label: "Visual system" },
-  { id: "vehr-nav-outcomes", label: "Outcomes" },
+  { id: "vehr-nav-overview", label: vehrOverviewSection.eyebrow },
+  { id: "vehr-nav-challenge", label: vehrChallengeIntro.eyebrow },
+  { id: "vehr-nav-research", label: vehrResearchSection.eyebrow },
+  { id: "vehr-nav-mapping", label: vehrStoryMapSection.eyebrow },
+  { id: "vehr-nav-architecture", label: vehrArchitectureSection.eyebrow },
+  { id: "vehr-nav-vision", label: vehrProductVisionSection.eyebrow },
+  { id: "vehr-nav-iteration", label: vehrExplorationSection.eyebrow },
+  { id: "vehr-nav-experience", label: vehrExperienceSection.eyebrow },
+  { id: "vehr-nav-outcomes", label: vehrOutcomesSection.eyebrow },
 ] as const;
 
 /** Gap above section eyebrows; clears mobile sticky chrome, modest on desktop sidebar. */

@@ -5,7 +5,6 @@ import VehrChallengeCard from "./VehrChallengeCard";
 import VehrClosingSections from "./VehrClosingSections";
 import {
   VehrArchitectureSection,
-  VehrDesignChallengeSection,
   VehrExperienceSection,
   VehrExplorationSection,
   VehrResearchSection,
@@ -23,8 +22,8 @@ function NavAnchor({ id, children }: { id: string; children: ReactNode }) {
 }
 
 /**
- * Overview → Challenge → Product vision → Research → Mapping → Architecture →
- * Design challenge → Iteration → Visual system → Outcomes
+ * Overview → Challenge → Research → Blueprint → Architecture → Product vision →
+ * A denser clinical timeline → Solution → Outcome
  * (hero lives in VehrCaseStudyView).
  */
 export default function VehrCaseStudyBody() {
@@ -36,15 +35,13 @@ export default function VehrCaseStudyBody() {
 
       <VehrChallengeCard />
 
-      <VehrProductVisionSection />
-
       <VehrResearchSection />
 
       <VehrStoryMapSection />
 
       <VehrArchitectureSection />
 
-      <VehrDesignChallengeSection />
+      <VehrProductVisionSection />
 
       <VehrExplorationSection />
 

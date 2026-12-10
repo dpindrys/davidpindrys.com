@@ -1,7 +1,5 @@
-import ZoomableProblemImage from "../../components/ZoomableProblemImage";
-import { vehrChallengeIntro, vehrChallengeMedia } from "./vehrChallengeData";
+import { vehrChallengeIntro } from "./vehrChallengeData";
 import { vehrNavScrollMtClass } from "./vehrCaseStudyNav";
-import { mediaCardClass } from "../frx/FrxExtendedSections";
 import {
   frxFilledBandClass,
   frxMetaEyebrowClass,
@@ -13,7 +11,7 @@ import {
 export default function VehrChallengeCard() {
   return (
     <section
-      className={`${frxSectionGapClass} ${frxFilledBandClass}`}
+      className={frxSectionGapClass}
       aria-labelledby="vehr-challenge-heading"
     >
       <div
@@ -21,38 +19,30 @@ export default function VehrChallengeCard() {
         data-vehr-case-study-section=""
         className={vehrNavScrollMtClass}
       >
-        <p className={frxMetaEyebrowClass}>{vehrChallengeIntro.eyebrow}</p>
-        <h2
-          id="vehr-challenge-heading"
-          className={`${frxStrategyHeadlineClass} mt-4 md:mt-5`}
-        >
-          {vehrChallengeIntro.title}
-        </h2>
-        {vehrChallengeIntro.body.split("\n\n").map((paragraph) => (
-          <p key={paragraph.slice(0, 24)} className={`${frxSectionBodyClass} mt-4`}>
-            {paragraph}
-          </p>
-        ))}
+        <div className={frxFilledBandClass}>
+          <p className={frxMetaEyebrowClass}>{vehrChallengeIntro.eyebrow}</p>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 md:mt-10 md:grid-cols-2 md:gap-6">
-          {vehrChallengeMedia.map((item) => (
-            <figure key={item.src} className={`${mediaCardClass} min-w-0 bg-white/70`}>
-              <ZoomableProblemImage
-                src={item.src}
-                alt={item.alt}
-                shellClassName="w-full min-w-0"
-                imgClassName={
-                  item.src.endsWith("epic-encounters.png")
-                    ? "block aspect-[1153/718] w-full rounded-md border-0 object-cover object-left"
-                    : "block h-auto w-full rounded-md border-0"
-                }
-                elevateOnHover={false}
+          <div className="mt-6 grid w-full grid-cols-1 items-stretch gap-6 md:grid-cols-[minmax(0,1fr)_20rem] md:gap-8">
+            <div className="flex min-w-0 flex-col gap-4 text-left">
+              <h2 id="vehr-challenge-heading" className={frxStrategyHeadlineClass}>
+                {vehrChallengeIntro.title}
+              </h2>
+              {vehrChallengeIntro.body.split("\n\n").map((paragraph) => (
+                <p key={paragraph.slice(0, 24)} className={frxSectionBodyClass}>
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+
+            <div className="relative min-h-48 overflow-hidden rounded-[16px] border border-black/15 bg-white/40 md:h-full md:min-h-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/vehr/doctorchallenge.png"
+                alt="Clinician reviewing disconnected notes, labs, medications, and a timeline on one screen"
+                className="h-auto w-full object-cover object-[72%_center] md:absolute md:inset-0 md:h-full"
               />
-              <figcaption className="mt-3 font-sans text-[14px] leading-[1.45] text-black/65">
-                {item.caption}
-              </figcaption>
-            </figure>
-          ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

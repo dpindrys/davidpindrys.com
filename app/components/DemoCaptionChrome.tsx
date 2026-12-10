@@ -14,6 +14,7 @@ import {
   isSilentRestLeadCue,
   type DemoCaption,
 } from "../lib/demoNarration";
+import { heroBandClass } from "../lib/heroBand";
 import { compactPlayControlSizeClass } from "../lib/pageStyles";
 
 /** Timed / seekable cues for segment bars (skips silent rest-lead at index 0). */
@@ -622,7 +623,7 @@ export function DemoWalkthroughMobileCaptions({
 
     return (
       <div
-        className={`shrink-0 bg-black/[0.05] ${showFromMd ? "" : "md:hidden"}`}
+        className={`shrink-0 ${heroBandClass} ${showFromMd ? "" : "md:hidden"}`}
       >
         <div
           className={`mx-auto flex w-full items-start gap-3 py-3 sm:gap-3.5 ${
