@@ -16,9 +16,9 @@ import {
 const stageLabelClass =
   "font-sans text-[13px] font-semibold leading-snug tracking-[-0.01em] text-black";
 const laneLabelClass =
-  "font-sans text-[12px] font-medium uppercase tracking-[0.1em] text-black/60";
+  "font-sans text-[12px] font-medium uppercase tracking-[0.1em] text-black/75";
 const cellClass =
-  "font-sans text-[14px] leading-[1.45] text-black/80 md:text-[15px]";
+  "font-sans text-[14px] leading-[1.45] text-black md:text-[15px]";
 
 /**
  * Stage cell backgrounds: white (lane label) → #D0EAFF (final stage).

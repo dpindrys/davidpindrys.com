@@ -76,7 +76,7 @@ export const frxBlueprintLanes = [
     cells: [
       "Identifying refill needs depends on paper prompts and reviewing individual patient records.",
       "Information is spread across records, forms, and pharmacy conversations.",
-      "Printing, signing, faxing, and calling add manual steps.",
+      "Printing, signing, faxing, and calling add manual steps that take clinic staff away from other responsibilities.",
       "Renewals, shipping changes, and urgent requests require additional coordination.",
       "Answering shipment questions can require another phone call and time on hold.",
     ],

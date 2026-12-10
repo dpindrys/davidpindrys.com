@@ -626,7 +626,7 @@ export function DemoWalkthroughMobileCaptions({
       >
         <div
           className={`mx-auto flex w-full items-start gap-3 py-3 sm:gap-3.5 ${
-            spanShell ? "max-w-[1480px] px-4 md:px-0" : "max-w-[1200px] px-4"
+            spanShell ? "max-w-[1480px] px-4 md:pl-3 md:pr-0" : "max-w-[1200px] px-4"
           }`}
         >
           {primaryControl === "mute" ? muteButton : playbackButton}

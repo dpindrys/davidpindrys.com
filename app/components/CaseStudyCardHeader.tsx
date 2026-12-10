@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { companyNameClass } from "../lib/pageStyles";
+import { sideLeadClass } from "../lib/pageStyles";
 
 export default function CaseStudyCardHeader({
   id,
@@ -28,7 +28,7 @@ export default function CaseStudyCardHeader({
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="min-w-0">
-        <h3 id={`${id}-title`} className={companyNameClass}>
+        <h3 id={`${id}-title`} className={sideLeadClass}>
           {title}
         </h3>
         <p className={taglineClass}>{client}</p>

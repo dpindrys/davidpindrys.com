@@ -10,7 +10,7 @@ import { FloatingColumnsToggle, FloatingPlaybackProvider } from "./FloatingColum
 import { HeroVideoProvider, HeroVideoToggle } from "./HeroVideo";
 import { bodyClass, heroToggleClass } from "../lib/pageStyles";
 
-const workTaglineClass = "mt-1 font-sans text-[15px] leading-[1.4] text-black/80 md:text-[16px]";
+const workTaglineClass = "mt-1 font-sans text-[15px] leading-[1.4] text-black/70 md:text-[16px]";
 
 const linkedHeroFrameClass =
   "relative aspect-[16/10] w-full select-none overflow-hidden rounded-[12px] border border-black/15 transition-colors duration-300 ease-out group-hover:border-black/30 group-focus-within:border-black/30 motion-reduce:transition-none";

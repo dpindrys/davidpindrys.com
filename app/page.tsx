@@ -20,6 +20,7 @@ import {
   bodyClass,
   cardBodyClass,
   cardTitleClass,
+  eyebrowClass,
   filledCardClass,
   outlineCardClass,
   sectionGapClass,
@@ -121,10 +122,10 @@ export default function Home() {
         <div className="w-full max-w-[1200px] px-4 pt-4 pb-8 md:pb-10">
         <section id="work" aria-labelledby="work-title" className="scroll-mt-28 md:scroll-mt-8">
           <div>
-            <h2 id="work-title" className={sideLeadClass}>
+            <h2 id="work-title" className={`${eyebrowClass} mt-1`}>
               Selected work
             </h2>
-            <div className="mt-8 flex flex-col gap-14 md:mt-[50px] md:gap-16">
+            <div className="mt-8 flex flex-col gap-14 md:mt-[70px] md:gap-16">
               <WorkStudyRow project={frxCaseStudy} />
               <WorkStudyRow project={vehrCaseStudy} />
               <WorkStudyRow project={dellCaseStudy} />
@@ -140,9 +141,10 @@ export default function Home() {
         >
           <div>
             <div>
-              <h2 id="services-title" className={sideLeadClass}>
-                A few ways I can help
+              <h2 id="services-title" className={eyebrowClass}>
+                Services
               </h2>
+              <p className={`${sideLeadClass} mt-4 md:mt-5`}>A few ways I can help</p>
               <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
                 {offerings.map((offer) => (
                   <li key={offer.index} className={`${filledCardClass} flex flex-col`}>
@@ -161,10 +163,13 @@ export default function Home() {
 
         <section id="quotes" aria-labelledby="quotes-title" className={`scroll-mt-28 md:scroll-mt-8 ${sectionGapClass}`}>
           <div>
-            <h2 id="quotes-title" className={`${sideLeadClass} mb-8`}>
-              In their words
+            <h2 id="quotes-title" className={eyebrowClass}>
+              Testimonials
             </h2>
-            <ColleagueQuotes />
+            <p className={`${sideLeadClass} mt-4 md:mt-5`}>In their words</p>
+            <div className="mt-8">
+              <ColleagueQuotes />
+            </div>
           </div>
         </section>
 
@@ -174,10 +179,10 @@ export default function Home() {
           className={`scroll-mt-28 md:scroll-mt-8 ${sectionGapClass}`}
         >
           <div>
-            <h2 id="about-title" className={sideLeadClass}>
+            <h2 id="about-title" className={eyebrowClass}>
               About
             </h2>
-            <div className="mt-8 flex flex-col gap-6 md:gap-8">
+            <div className="mt-4 flex flex-col gap-6 md:mt-5 md:gap-8">
               <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3 lg:gap-8">
                 <div className="overflow-hidden rounded-[20px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -241,9 +246,10 @@ export default function Home() {
           className={`scroll-mt-28 pb-20 md:scroll-mt-8 md:pb-28 ${sectionGapClass}`}
         >
           <div>
-            <h2 id="process-title" className={sideLeadClass}>
-              My design process
+            <h2 id="process-title" className={eyebrowClass}>
+              Process
             </h2>
+            <p className={`${sideLeadClass} mt-4 md:mt-5`}>My design process</p>
             <p className={`mt-4 md:mt-5 ${bodyClass}`}>
               I bring a human factors engineering perspective to healthcare design. I study how people understand
               information, make decisions, and complete tasks within the realities of care, then work with clinical
