@@ -1,3 +1,4 @@
+import Image from "next/image";
 import ColleagueQuotes from "./components/ColleagueQuotes";
 import { TalkButton } from "./components/ContactModal";
 import LinkedInButton from "./components/LinkedInButton";
@@ -26,6 +27,15 @@ import {
   sectionGapClass,
   sideLeadClass,
 } from "./lib/pageStyles";
+
+const heroLogos = [
+  { name: "Optum", file: "logos/optum.png", width: 360, height: 105, size: "w-24" },
+  { name: "Fresenius Medical Care", file: "fresenius-logo.png", width: 466, height: 116, size: "w-36" },
+  { name: "Ascension", file: "ascension-logo.png", width: 764, height: 201, size: "w-32" },
+  { name: "U.S. Department of Defense", file: "DoD-logo.png", width: 237, height: 162, size: "w-36" },
+  { name: "Dell Children’s Health Plan", file: "logos/dell-childrens-health-plan-mark.png", width: 360, height: 194, size: "w-28" },
+  { name: "Clinical Ink", file: "clinicalink-logo.png", width: 1565, height: 301, size: "w-36" },
+] as const;
 
 const offerings = [
   {
@@ -115,6 +125,25 @@ export default function Home() {
               <TalkButton variant="primary">Let’s connect</TalkButton>
               <LinkedInButton />
             </div>
+          </div>
+          <div className="mx-auto w-full max-w-[1200px] px-4">
+            <ul
+              aria-label="Organizations"
+              role="list"
+              className="grid grid-cols-3 items-center gap-x-4 gap-y-3 border-t border-black/10 py-4 md:grid-cols-6"
+            >
+              {heroLogos.map(({ name, file, width, height, size }) => (
+                <li key={name} className="flex min-w-0 items-center justify-center">
+                  <Image
+                    src={`/images/${file}`}
+                    alt={name}
+                    width={width}
+                    height={height}
+                    className={`h-auto max-w-full ${size}`}
+                  />
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
