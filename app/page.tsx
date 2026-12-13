@@ -32,7 +32,7 @@ const heroLogos = [
   { name: "Optum", file: "logos/optum.png", width: 360, height: 105, size: "w-24" },
   { name: "Fresenius Medical Care", file: "fresenius-logo.png", width: 466, height: 116, size: "w-36" },
   { name: "Ascension", file: "ascension-logo.png", width: 764, height: 201, size: "w-32" },
-  { name: "U.S. Department of Defense", file: "logos/united-states-department-of-defense-logo-png_seeklogo-509624.png", width: 320, height: 320, size: "w-16" },
+  { name: "U.S. Department of Defense", file: "logos/united-states-department-of-defense-logo-png_seeklogo-509624.png", width: 320, height: 320, size: "w-18" },
   { name: "Dell Children’s Health Plan", file: "logos/dell-childrens-health-plan-mark.png", width: 360, height: 194, size: "w-28" },
   { name: "Clinical Ink", file: "clinicalink-logo.png", width: 1565, height: 301, size: "w-36" },
 ] as const;
