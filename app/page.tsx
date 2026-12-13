@@ -211,7 +211,8 @@ export default function Home() {
             <h2 id="about-title" className={eyebrowClass}>
               About
             </h2>
-            <div className="mt-4 flex flex-col gap-6 md:mt-5 md:gap-8">
+            <p className={`${sideLeadClass} mt-4 md:mt-5`}>A bit about me</p>
+            <div className="mt-8 flex flex-col gap-6 md:gap-8">
               <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3 lg:gap-8">
                 <div className="overflow-hidden rounded-[20px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
