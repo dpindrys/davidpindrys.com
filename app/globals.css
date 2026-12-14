@@ -147,159 +147,93 @@ button[data-hover-video-play]:focus-visible {
   }
 }
 
-/* The first three seconds show prescription details and the tap on Refill. */
-.frx-refill-stage {
-  aspect-ratio: 578 / 603;
-  animation: frx-refill-stage 20s linear infinite;
+/* All layers share one clock so each tap and screen change stays in sync. */
+.frx-refill-root {
+  container-type: inline-size;
+  /* Keep dialogs level as the underlying refill screens change height. */
+  --dialog-top: calc(14cqw * 1964 / 1156);
+  --refill-playback: paused;
+  --expiration-width: min(646px, calc(100vw - 2rem));
+  --address-width: min(804px, calc(100vw - 2rem));
+  overflow: visible;
 }
 
-.frx-refill-panel {
-  opacity: 0;
-  animation: frx-refill-panel 20s linear infinite;
-}
+.frx-address-dialog, .frx-refill-modal { top: var(--dialog-top); }
 
-.frx-refill-success,
-.frx-refill-scrim,
+.frx-address-dialog {
+  width: var(--address-width);
+  max-width: none;
+}
+.frx-refill-root[data-playing="true"] { --refill-playback: running; }
+
+.frx-refill-stage { animation-name: frx-refill-stage; }
+.frx-refill-panel { animation-name: frx-refill-panel; }
+.frx-refill-initial { animation-name: frx-refill-initial; }
+.frx-address-FL { animation-name: frx-address-fl; }
+.frx-address-MA { animation-name: frx-address-ma; }
+.frx-refill-scrim { animation-name: frx-refill-scrim; }
 .frx-refill-modal {
-  opacity: 0;
+  width: var(--expiration-width);
+  max-width: none;
+  animation-name: frx-refill-modal;
 }
 
-.frx-refill-success {
-  animation: frx-refill-success 20s linear infinite;
-}
-
-.frx-refill-scrim,
-.frx-refill-modal {
-  animation: frx-refill-modal 20s linear infinite;
-}
-
-.frx-refill-modal {
-  top: 32.93%;
-  /* Crop the file's soft transparent fringe so it doesn't halo over the panel. */
-  clip-path: inset(0 1% 3.6% 0);
-}
-
-.frx-refill-cursor {
-  left: 20%;
-  top: 22.4%;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(1);
-  animation: frx-refill-cursor 20s ease-in-out infinite;
-}
-
-.frx-refill-root .frx-refill-stage,
-.frx-refill-root .frx-refill-panel,
-.frx-refill-root .frx-refill-success,
-.frx-refill-root .frx-refill-scrim,
-.frx-refill-root .frx-refill-modal,
-.frx-refill-root .frx-refill-cursor {
-  animation-play-state: paused;
-}
-
-.frx-refill-root[data-playing="true"] .frx-refill-stage,
-.frx-refill-root[data-playing="true"] .frx-refill-panel,
-.frx-refill-root[data-playing="true"] .frx-refill-success,
-.frx-refill-root[data-playing="true"] .frx-refill-scrim,
-.frx-refill-root[data-playing="true"] .frx-refill-modal,
-.frx-refill-root[data-playing="true"] .frx-refill-cursor {
-  animation-play-state: running;
+.frx-refill-stage, .frx-refill-panel, .frx-refill-initial, .frx-address-FL,
+.frx-address-MA, .frx-refill-scrim, .frx-refill-modal, .frx-refill-cursor {
+  animation-duration: 26s;
+  animation-iteration-count: infinite;
+  animation-timing-function: step-end;
+  animation-play-state: var(--refill-playback);
 }
 
 @keyframes frx-refill-stage {
-  0%, 14.99%, 100% { aspect-ratio: 578 / 603; }
-  15%, 75.79% { aspect-ratio: 1156 / 1942; }
-  75.8%, 99.99% { aspect-ratio: 1156 / 1536; }
+  0%, 100% { aspect-ratio: 1156 / 1964; }
+  52% { aspect-ratio: 1156 / 1942; }
+  85% { aspect-ratio: 1156 / 1536; }
 }
-
+@keyframes frx-address-fl {
+  0%, 36%, 100% { opacity: 0; }
+  17% { opacity: 1; }
+}
+@keyframes frx-address-ma {
+  0%, 52%, 100% { opacity: 0; }
+  36% { opacity: 1; }
+}
+/* Reveal the already-painted confirmation beneath the dialog before it closes. */
 @keyframes frx-refill-panel {
-  0%, 14.99%, 75.8%, 100% { opacity: 0; }
-  15%, 75.79% { opacity: 1; }
+  0%, 84.9%, 100% { opacity: 0; }
+  52% { opacity: 1; }
 }
-
-@keyframes frx-refill-success {
-  0%, 75.79%, 100% { opacity: 0; }
-  75.8%, 99.99% { opacity: 1; }
+@keyframes frx-refill-scrim {
+  0%, 52%, 85%, 100% { opacity: 0; }
+  17%, 67% { opacity: 1; }
 }
-
 @keyframes frx-refill-modal {
-  0%, 51.8% { opacity: 0; }
-  55.8%, 75.79% { opacity: 1; }
-  75.8%, 100% { opacity: 0; }
+  0%, 85%, 100% { opacity: 0; }
+  67% { opacity: 1; }
+}
+@keyframes frx-refill-initial {
+  0%, 100% { opacity: 1; }
+  52% { opacity: 0; }
 }
 
+.frx-refill-cursor {
+  transform: translate(-50%, -50%);
+  animation-name: frx-refill-cursor;
+  animation-timing-function: ease-in-out;
+}
 @keyframes frx-refill-cursor {
-  0%, 4% { left: 56%; top: 24%; opacity: 0; }
-  10%, 12% { left: 86.7%; top: 6.3%; opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  14%, 14.99% { left: 86.7%; top: 6.3%; opacity: 1; transform: translate(-50%, -50%) scale(0.68); }
-  /* The taller form puts the same button position at 3.91% of its height. */
-  15%, 17% {
-    left: 86.7%;
-    top: 3.91%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(0.68);
-  }
-  25%, 27% {
-    left: 20%;
-    top: 22.4%;
-    opacity: 1;
+  0%, 4% { left: 20%; top: 22%; opacity: 0; }
+  9% { left: 20%; top: 22%; opacity: 1; }
+  14%, 17% { left: 62%; top: 26%; }
+  28%, 39% { left: calc(50% + var(--address-width) * 0.38); top: calc(var(--dialog-top) + var(--address-width) * 0.396); }
+  47%, 52% { left: calc(50% + var(--address-width) * 0.42); top: calc(var(--dialog-top) + var(--address-width) * 0.491); }
+  57% { left: 63%; top: 26%; }
+  64%, 74% { left: 88.8%; top: 41.6%; }
+  82%, 85% { left: calc(50% - var(--expiration-width) * 0.004); top: calc(var(--dialog-top) + var(--expiration-width) * 0.4644); opacity: 1; }
+  85.1%, 100% { left: calc(50% - var(--expiration-width) * 0.004); top: calc(var(--dialog-top) + var(--expiration-width) * 0.4644); opacity: 0; }
+  0%, 14%, 18%, 34%, 37%, 50%, 53%, 65%, 68%, 83%, 86%, 100% {
     transform: translate(-50%, -50%) scale(1);
   }
-  29.4% {
-    left: 62%;
-    top: 27%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  39% {
-    left: 24%;
-    top: 35.5%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  48.6% {
-    left: 88.8%;
-    top: 41.6%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  50.2% {
-    left: 88.8%;
-    top: 41.6%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(0.68);
-  }
-  51.8%,
-  64.3% {
-    left: 88.8%;
-    top: 41.6%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  74.67%,
-  74.88% {
-    left: 49.5%;
-    top: 62.7%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  75.22% {
-    left: 49.5%;
-    top: 62.7%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(0.68);
-  }
-  75.65% {
-    left: 49.5%;
-    top: 62.7%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  75.8%,
-  100% {
-    left: 20%;
-    top: 22.4%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1);
-  }
+  17%, 36%, 52%, 67%, 85% { transform: translate(-50%, -50%) scale(0.68); }
 }

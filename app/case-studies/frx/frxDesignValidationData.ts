@@ -17,14 +17,11 @@ export const frxDesignSection = {
   lead:
     "The final workflow supports three connected tasks: identifying refill needs, checking prescription and fill history, and reviewing a request before submitting.",
   workflow: {
-    label: "Refill workflow",
-    title: "Review and submit with clear next steps",
-    evidence:
-      "Staff needed to verify refill details, recognize when a new prescription was required, and understand what would happen after submission.",
-    response:
-      "I brought prescription details, shipment tracking, and past copays into the medication record. Staff select Refill from that same view to open the request form. An acknowledgment modal flags expired prescriptions and explains the next steps. After submission, a confirmation shows the processing date, delivery address, and refill number, with an explanation of when the request will appear in fill history.",
+    title: "From medication review to refill tracking",
+    body:
+      "The patient tells the nurse they’re back home in Massachusetts after a vacation in Florida. The refill still lists the Florida address, so the nurse selects the patient’s home address and checks it on the request before submitting. When the expired-prescription warning appears, the nurse acknowledges it and receives the order confirmation.",
     caption:
-      "After acknowledgment, the confirmation gives the processing date, shipping address, and refill number. It tells staff to expect the entry in Medication Fills in about an hour.",
+      "The confirmation shows the processing date and refill number. The order appears in Medication Fills in about an hour.",
   },
 } as const;
 

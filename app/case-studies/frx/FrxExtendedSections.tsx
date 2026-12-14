@@ -288,41 +288,19 @@ export function FrxSectionsBeforeSolution() {
         aria-labelledby="frx-design-heading"
       >
         <p className={frxMetaEyebrowClass}>{frxDesignSection.eyebrow}</p>
-        <div className={`${frxSectionIntroStackClass} mt-6 max-w-3xl`}>
+        <div className={`${frxSectionIntroStackClass} mt-6 w-full`}>
           <h2 id="frx-design-heading" className={frxStrategyHeadlineClass}>
             {frxDesignSection.title}
           </h2>
           <p className={frxSectionBodyClass}>{frxDesignSection.lead}</p>
         </div>
 
-        <article className={`${frxSplitRowGridClass} mt-8 pb-10 md:mt-10 md:pb-12`}>
+        <article className="mt-8 flex w-full flex-col gap-6 pb-10 md:mt-10 md:pb-12">
           <div className={frxSectionIntroStackClass}>
-            <p className="font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-black/55">
-              {frxDesignSection.workflow.label}
-            </p>
             <h3 className={frxSectionTitleClass}>{frxDesignSection.workflow.title}</h3>
-            <div>
-              <p
-                className={`${frxSectionBodyClass} font-semibold text-black`}
-              >
-                Evidence
-              </p>
-              <p className={`${frxSectionBodyClass} mt-1`}>
-                {frxDesignSection.workflow.evidence}
-              </p>
-            </div>
-            <div>
-              <p
-                className={`${frxSectionBodyClass} font-semibold text-black`}
-              >
-                Design response
-              </p>
-              <p className={`${frxSectionBodyClass} mt-1`}>
-                {frxDesignSection.workflow.response}
-              </p>
-            </div>
+            <p className={frxSectionBodyClass}>{frxDesignSection.workflow.body}</p>
           </div>
-          <figure className={`${frxOutlineCardClass} min-w-0 w-full overflow-visible bg-white`}>
+          <figure className={`${frxOutlineCardClass} mx-auto min-w-0 w-full max-w-3xl overflow-visible bg-white`}>
             <FrxRefillSubmitSequence />
             <figcaption className="mt-3 font-sans text-[14px] leading-[1.45] text-black/65">
               {frxDesignSection.workflow.caption}
