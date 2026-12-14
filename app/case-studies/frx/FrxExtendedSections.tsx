@@ -329,12 +329,6 @@ export function FrxSectionsBeforeSolution() {
             </figcaption>
           </figure>
         </article>
-        <aside className="mt-10 max-w-3xl">
-          <h3 className={frxSectionTitleClass}>A dedicated view for past-due refills</h3>
-          <p className={`${frxSectionBodyClass} mt-3`}>
-            {frxValidationSection.pilot.future[0].finding} {frxValidationSection.pilot.future[0].response}
-          </p>
-        </aside>
       </section>
     </>
   );
