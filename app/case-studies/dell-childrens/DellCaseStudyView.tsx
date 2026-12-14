@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId } from "react";
+import { useId, useLayoutEffect } from "react";
 
 import CaseStudyMobileStickyChrome from "../../components/CaseStudyMobileStickyChrome";
 import CaseStudySidebarNext from "../../components/CaseStudySidebarNext";
@@ -51,6 +51,10 @@ function SidebarBackChevronIcon() {
 export default function DellCaseStudyView() {
   const titleId = useId();
 
+  useLayoutEffect(() => {
+    window.dispatchEvent(new Event("case-study-hero-ready"));
+  }, []);
+
   return (
     <main
       id="main-content"
@@ -66,7 +70,7 @@ export default function DellCaseStudyView() {
             {DELL_CASE_STUDY_MODAL_TITLE}
           </h1>
           <FloatingPlaybackProvider>
-            <div className="group/hero relative w-full overflow-hidden">
+            <div data-case-study-hero-surface="" className="group/hero relative w-full overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={DELL_HERO_BG}

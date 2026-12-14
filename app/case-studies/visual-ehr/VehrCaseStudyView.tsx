@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useId, useRef, useState } from "react";
 
 import CaseStudyHeroVideo from "../../components/CaseStudyHeroVideo";
 import CaseStudyMobileStickyChrome from "../../components/CaseStudyMobileStickyChrome";
@@ -83,6 +83,10 @@ export default function VehrCaseStudyView() {
     pauseWhenOffscreenRef: heroCaptionRef,
     autoplay: true,
   });
+
+  useLayoutEffect(() => {
+    window.dispatchEvent(new Event("case-study-hero-ready"));
+  }, []);
 
   /** While smooth-scrolling from a nav click, ignore spy updates so the highlight does not thrash. */
   const navScrollLockRef = useRef<VehrCaseStudyNavId | null>(null);
@@ -220,10 +224,11 @@ export default function VehrCaseStudyView() {
           </h1>
           <div
             className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-cover bg-center px-4 py-4 md:px-0"
+            data-case-study-hero-surface=""
             style={{ backgroundImage: `url(${VEHR_HERO_BG})` }}
           >
             <div className="relative flex w-full max-w-[1480px] items-center justify-center">
-              <div className="relative w-fit max-w-full overflow-hidden rounded-[12px] shadow-[0_24px_60px_-20px_rgba(15,40,80,0.35)]">
+              <div data-case-study-hero-chart="" className="vehr-hero-entry relative w-fit max-w-full overflow-hidden rounded-[12px] shadow-[0_24px_60px_-20px_rgba(15,40,80,0.35)]">
                 <CaseStudyHeroVideo
                   videoRef={videoRef}
                   src={VEHR_HERO_VIDEO_SRC}

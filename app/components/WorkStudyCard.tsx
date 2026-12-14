@@ -27,7 +27,7 @@ export function LinkedCaseStudyMedia({ bgSrc, shotSrc }: { bgSrc: string; shotSr
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={bgSrc} alt="" draggable={false} className={linkedHeroBgClass} />
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <div className={linkedHeroShotClass}>
+        <div data-case-study-shot="" className={linkedHeroShotClass}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={shotSrc}

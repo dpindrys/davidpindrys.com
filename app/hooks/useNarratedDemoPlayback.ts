@@ -508,7 +508,9 @@ export function useNarratedDemoPlayback({
       userPausedDuringFreezeRef.current = false;
       clearBreathTimer();
 
-      if (Math.abs(video.currentTime - holdAt) > 0.02) {
+      // A delayed timeupdate can arrive several frames past the boundary.
+      // Hold the displayed frame instead of replaying that camera movement.
+      if (video.currentTime < holdAt - 0.02) {
         programmaticSeekRef.current = true;
         video.currentTime = holdAt;
       }

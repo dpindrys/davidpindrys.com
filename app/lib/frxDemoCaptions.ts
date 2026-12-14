@@ -34,12 +34,12 @@ export const frxDemoCaptions: readonly DemoCaption[] = [
   },
   {
     start: 5,
-    end: 10,
+    end: 9.35,
     text: "Supporting information includes forms, insurance, allergies, contact details, and addresses.",
     audio: frxAudio(2),
   },
   {
-    start: 10,
+    start: 9.35,
     end: 14,
     text: "Staff select a medication to begin a refill request.",
     audio: frxAudio(3),

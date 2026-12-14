@@ -38,6 +38,9 @@ export default function DchpHeroMedia({
       <div className={shellClass}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
+          data-case-study-hero-chart=""
+          width={383}
+          height={834}
           src="/images/dellchildrens/home-mobile2.png"
           alt="Dell Children’s Health Plan member portal on a phone, showing the home screen quick links, alongside care team, provider results, claims, and ID card request screens."
           draggable={false}
@@ -95,6 +98,9 @@ export default function DchpHeroMedia({
         <div className="absolute right-[8%] top-1/2 z-10 h-[84%] -translate-y-1/2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
+            data-case-study-shot=""
+            width={383}
+            height={834}
             src="/images/dellchildrens/home-mobile2.png"
             alt="Dell Children’s Health Plan member home on the web, with the phone screen in front showing quick links and covered members."
             draggable={false}

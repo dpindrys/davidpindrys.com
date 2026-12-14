@@ -147,6 +147,30 @@ button[data-hover-video-play]:focus-visible {
   }
 }
 
+/* Capture the card and its chart separately so each grows to its hero bounds. */
+.case-study-transition [data-case-study-transition] > div,
+.case-study-transition [data-case-study-hero-surface] {
+  view-transition-name: case-study-surface;
+}
+.case-study-transition [data-case-study-transition] [data-case-study-shot],
+.case-study-transition [data-case-study-hero-chart] {
+  view-transition-name: case-study-chart;
+}
+.vehr-hero-entry video {
+  aspect-ratio: 1722 / 1286;
+}
+.frx-hero-entry video {
+  aspect-ratio: 2628 / 1734;
+}
+.case-study-transition::view-transition-group(case-study-surface),
+.case-study-transition::view-transition-group(case-study-chart) {
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.case-study-transition::view-transition-group(case-study-chart) {
+  z-index: 1;
+}
+
 /* All layers share one clock so each tap and screen change stays in sync. */
 .frx-refill-root {
   container-type: inline-size;
