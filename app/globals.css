@@ -232,7 +232,9 @@ button[data-hover-video-play]:focus-visible {
   64%, 74% { left: 88.8%; top: 41.6%; }
   82%, 85% { left: calc(50% - var(--expiration-width) * 0.004); top: calc(var(--dialog-top) + var(--expiration-width) * 0.4644); opacity: 1; }
   85.1%, 100% { left: calc(50% - var(--expiration-width) * 0.004); top: calc(var(--dialog-top) + var(--expiration-width) * 0.4644); opacity: 0; }
-  0%, 14%, 18%, 34%, 37%, 50%, 53%, 65%, 68%, 83%, 86%, 100% {
+  /* In the 26s loop, 0.25% gives each tap a 65ms press and release. */
+  0%, 16.75%, 17.25%, 35.75%, 36.25%, 51.75%, 52.25%,
+  66.75%, 67.25%, 84.75%, 85.25%, 100% {
     transform: translate(-50%, -50%) scale(1);
   }
   17%, 36%, 52%, 67%, 85% { transform: translate(-50%, -50%) scale(0.68); }

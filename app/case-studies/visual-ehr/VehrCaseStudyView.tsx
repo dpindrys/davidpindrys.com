@@ -68,9 +68,6 @@ export default function VehrCaseStudyView() {
     videoRef,
     captionsId,
     hasCaptions,
-    hasNarrationAudio,
-    narrationMuted,
-    toggleNarrationMute,
     captions,
     playing,
     togglePlayback,
@@ -249,9 +246,6 @@ export default function VehrCaseStudyView() {
               playing={playing}
               onTogglePlayback={togglePlayback}
               playbackClient={VEHR_PLAYBACK_CLIENT}
-              hasNarrationAudio={hasNarrationAudio}
-              narrationMuted={narrationMuted}
-              onToggleNarrationMute={toggleNarrationMute}
               showFromMd
               showNavArrows={false}
               flush

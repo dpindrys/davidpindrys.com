@@ -58,9 +58,6 @@ export default function VinylCaseStudyView() {
     videoRef,
     captionsId,
     hasCaptions,
-    hasNarrationAudio,
-    narrationMuted,
-    toggleNarrationMute,
     captions,
     playing,
     togglePlayback,
@@ -129,9 +126,6 @@ export default function VinylCaseStudyView() {
               playing={playing}
               onTogglePlayback={togglePlayback}
               playbackClient={VINYL_PLAYBACK_CLIENT}
-              hasNarrationAudio={hasNarrationAudio}
-              narrationMuted={narrationMuted}
-              onToggleNarrationMute={toggleNarrationMute}
               showFromMd
               showNavArrows={false}
               flush

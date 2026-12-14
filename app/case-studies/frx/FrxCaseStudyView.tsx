@@ -65,9 +65,6 @@ export default function FrxCaseStudyView() {
     videoRef,
     captionsId,
     hasCaptions,
-    hasNarrationAudio,
-    narrationMuted,
-    toggleNarrationMute,
     captions,
     playing,
     togglePlayback,
@@ -251,9 +248,6 @@ export default function FrxCaseStudyView() {
               playing={playing}
               onTogglePlayback={togglePlayback}
               playbackClient={FRX_PLAYBACK_CLIENT}
-              hasNarrationAudio={hasNarrationAudio}
-              narrationMuted={narrationMuted}
-              onToggleNarrationMute={toggleNarrationMute}
               showFromMd
               showNavArrows={false}
               flush
