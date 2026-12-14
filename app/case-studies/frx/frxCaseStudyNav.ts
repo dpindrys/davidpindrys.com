@@ -1,13 +1,13 @@
 /** Scroll targets in the Frx case study (sidebar nav + scrollspy). */
 export const frxCaseStudyNavSections = [
   { id: "frx-nav-overview", label: "Overview" },
+  { id: "frx-nav-outcomes", label: "Outcomes" },
   { id: "frx-nav-challenge", label: "Challenge" },
   { id: "frx-nav-research", label: "Research" },
   { id: "frx-nav-blueprint", label: "Blueprint" },
   { id: "frx-nav-information", label: "Architecture" },
   { id: "frx-nav-validation", label: "Validation" },
   { id: "frx-nav-design", label: "Final Design" },
-  { id: "frx-nav-outcomes", label: "Outcomes" },
 ] as const;
 
 /** Gap above section eyebrows; clears mobile sticky chrome, modest on desktop sidebar. */

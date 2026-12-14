@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Looped refill demo: the highlight scans the form, taps Submit, the expired
+ * Looped refill demo: the highlight taps Refill, scans the form, taps Submit, the expired
  * prescription dialog stays up, then the highlight taps Confirm and the panel
  * cuts to the scheduled refill. Playback starts when the figure scrolls into view.
  * Timing lives in globals.css (.frx-refill-*).
@@ -33,9 +33,17 @@ export default function FrxRefillSubmitSequence() {
       className="frx-refill-root relative w-full"
       data-playing="false"
       role="img"
-      aria-label="Refill request. A highlight moves across the form and taps Submit. An expired-prescription dialog stays open, then the highlight taps Confirm and the refill is scheduled."
+      aria-label="From prescription details, a highlight taps Refill in the top right, moves across the request form and taps Submit. An expired-prescription dialog stays open, then the highlight taps Confirm and the refill is scheduled."
     >
       <div className="frx-refill-stage relative w-full overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/frx/scriptdetails.png"
+          alt=""
+          width={578}
+          height={603}
+          className="pointer-events-none absolute inset-x-0 top-0 h-auto w-full"
+        />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/frx/refillpanel.png"

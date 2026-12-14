@@ -147,18 +147,15 @@ button[data-hover-video-play]:focus-visible {
   }
 }
 
-/* FRx final-design refill. 17s loop. The dialog is fully visible for 4s
-   (8.16s–12.16s). The circle stays on Submit, then moves to Confirm and taps
-   only as the dialog closes. Playback stays paused until
-   .frx-refill-root[data-playing="true"]. */
+/* The first three seconds show prescription details and the tap on Refill. */
 .frx-refill-stage {
-  aspect-ratio: 1156 / 1942;
-  animation: frx-refill-stage 17s linear infinite;
+  aspect-ratio: 578 / 603;
+  animation: frx-refill-stage 20s linear infinite;
 }
 
 .frx-refill-panel {
-  opacity: 1;
-  animation: frx-refill-panel 17s linear infinite;
+  opacity: 0;
+  animation: frx-refill-panel 20s linear infinite;
 }
 
 .frx-refill-success,
@@ -168,12 +165,12 @@ button[data-hover-video-play]:focus-visible {
 }
 
 .frx-refill-success {
-  animation: frx-refill-success 17s linear infinite;
+  animation: frx-refill-success 20s linear infinite;
 }
 
 .frx-refill-scrim,
 .frx-refill-modal {
-  animation: frx-refill-modal 17s linear infinite;
+  animation: frx-refill-modal 20s linear infinite;
 }
 
 .frx-refill-modal {
@@ -187,7 +184,7 @@ button[data-hover-video-play]:focus-visible {
   top: 22.4%;
   opacity: 0;
   transform: translate(-50%, -50%) scale(1);
-  animation: frx-refill-cursor 17s ease-in-out infinite;
+  animation: frx-refill-cursor 20s ease-in-out infinite;
 }
 
 .frx-refill-root .frx-refill-stage,
@@ -209,131 +206,96 @@ button[data-hover-video-play]:focus-visible {
 }
 
 @keyframes frx-refill-stage {
-  0%,
-  71.52% {
-    aspect-ratio: 1156 / 1942;
-  }
-  71.53%,
-  91.17% {
-    aspect-ratio: 1156 / 1536;
-  }
-  91.18%,
-  100% {
-    aspect-ratio: 1156 / 1942;
-  }
+  0%, 14.99%, 100% { aspect-ratio: 578 / 603; }
+  15%, 75.79% { aspect-ratio: 1156 / 1942; }
+  75.8%, 99.99% { aspect-ratio: 1156 / 1536; }
 }
 
 @keyframes frx-refill-panel {
-  0%,
-  71.52% {
-    opacity: 1;
-  }
-  71.53%,
-  91.17% {
-    opacity: 0;
-  }
-  91.18%,
-  100% {
-    opacity: 1;
-  }
+  0%, 14.99%, 75.8%, 100% { opacity: 0; }
+  15%, 75.79% { opacity: 1; }
 }
 
 @keyframes frx-refill-success {
-  0%,
-  71.52% {
-    opacity: 0;
-  }
-  71.53%,
-  91.17% {
-    opacity: 1;
-  }
-  91.18%,
-  100% {
-    opacity: 0;
-  }
+  0%, 75.79%, 100% { opacity: 0; }
+  75.8%, 99.99% { opacity: 1; }
 }
 
 @keyframes frx-refill-modal {
-  0%,
-  43.29% {
-    opacity: 0;
-  }
-  48%,
-  71.52% {
-    opacity: 1;
-  }
-  71.53%,
-  100% {
-    opacity: 0;
-  }
+  0%, 51.8% { opacity: 0; }
+  55.8%, 75.79% { opacity: 1; }
+  75.8%, 100% { opacity: 0; }
 }
 
 @keyframes frx-refill-cursor {
-  0% {
-    left: 20%;
-    top: 22.4%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1);
+  0%, 4% { left: 56%; top: 24%; opacity: 0; }
+  10%, 12% { left: 86.7%; top: 6.3%; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  14%, 14.99% { left: 86.7%; top: 6.3%; opacity: 1; transform: translate(-50%, -50%) scale(0.68); }
+  /* The taller form puts the same button position at 3.91% of its height. */
+  15%, 17% {
+    left: 86.7%;
+    top: 3.91%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.68);
   }
-  3.76%,
-  7.53% {
+  25%, 27% {
     left: 20%;
     top: 22.4%;
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
   }
-  16.94% {
+  29.4% {
     left: 62%;
     top: 27%;
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
   }
-  28.24% {
+  39% {
     left: 24%;
     top: 35.5%;
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
   }
-  39.53% {
+  48.6% {
     left: 88.8%;
     top: 41.6%;
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
   }
-  41.41% {
+  50.2% {
     left: 88.8%;
     top: 41.6%;
     opacity: 1;
     transform: translate(-50%, -50%) scale(0.68);
   }
-  43.29%,
-  58% {
+  51.8%,
+  64.3% {
     left: 88.8%;
     top: 41.6%;
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
-  70.2%,
-  70.45% {
+  74.67%,
+  74.88% {
     left: 49.5%;
     top: 62.7%;
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
   }
-  70.85% {
+  75.22% {
     left: 49.5%;
     top: 62.7%;
     opacity: 1;
     transform: translate(-50%, -50%) scale(0.68);
   }
-  71.35% {
+  75.65% {
     left: 49.5%;
     top: 62.7%;
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
   }
-  71.53%,
+  75.8%,
   100% {
     left: 20%;
     top: 22.4%;

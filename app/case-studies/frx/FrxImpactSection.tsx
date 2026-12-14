@@ -233,11 +233,11 @@ function FrxImpactScaleRow() {
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-4 border-black/10 sm:flex-row sm:items-start sm:gap-6 lg:border-l lg:pl-10">
+      <div className="flex min-w-0 flex-col items-start gap-2 border-black/10 lg:border-l lg:pl-10">
         <p className="shrink-0 font-sans text-[clamp(52px,10vw,80px)] font-medium leading-none tracking-[-0.03em] text-black">
           {frxImpactScale.stat}
         </p>
-        <p className={`${bodyClass} max-w-sm pt-1`}>{frxImpactScale.statDetail}</p>
+        <p className={`${bodyClass} max-w-sm`}>{frxImpactScale.statDetail}</p>
       </div>
     </article>
   );

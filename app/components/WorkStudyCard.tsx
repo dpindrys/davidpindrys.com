@@ -78,7 +78,7 @@ export const frxCaseStudy: WorkCard = {
   client: "Fresenius Medical Care",
   tagline: "In-clinic refill workflow",
   description:
-    "Designed a medication refill workflow within clinic staff’s Salesforce application, replacing paper, fax, and phone follow-ups and making refills 70% faster across 2,800+ dialysis clinics.",
+    "Designed an in-chart refill workflow for dialysis clinics. A program manager overseeing four clinics estimated that a large program saves 2–3 hours a week on refill work.",
   caseStudyHref: "/case-studies/frx",
   heroCaseStudyLink: true,
   media: <LinkedCaseStudyMedia bgSrc="/images/frx/bg.png" shotSrc="/images/frx/hero.png" />,

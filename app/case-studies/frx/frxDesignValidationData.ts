@@ -8,7 +8,7 @@ export const frxInformationSection = {
   eyebrow: "Information architecture",
   title: "Organizing the information staff needed",
   lead:
-    "Working with clinical staff, product, and engineering, I used Object-Oriented UX (OOUX) to model complex information relationships before translating them into a coherent clinical interface.",
+    "When a patient asked whether a medication had shipped, staff often had to call the pharmacy. I used Object-Oriented UX (OOUX) to connect each prescription with its fills. In the chart, staff could expand the prescription and check the shipped date and tracking link for a particular fill.",
 } as const;
 
 export const frxDesignSection = {
@@ -16,48 +16,16 @@ export const frxDesignSection = {
   title: "Turning research into interface decisions",
   lead:
     "The final workflow supports three connected tasks: identifying refill needs, checking prescription and fill history, and reviewing a request before submitting.",
-  decisions: [
-    {
-      id: "review",
-      label: "FRX medication list",
-      title: "See what needs attention",
-      evidence:
-        "Staff needed to identify which medications required attention without scanning every prescription detail.",
-      response:
-        "I prioritized refill timing, overdue and hold indicators, and the refill action in each row. Supporting details remain available on expansion.",
-      imageSrc: "/images/frx/1.png",
-      imageAlt:
-        "Refill list showing medication name, refill need timing, urgency states, and refill actions",
-      caption:
-        "Secondary details move into the expanded view, keeping refill timing and actions visible.",
-    },
-    {
-      id: "handoff",
-      label: "Prescription details",
-      title: "Check prescription and fill history",
-      evidence:
-        "Checking prescription details and previous shipments often required additional coordination with the pharmacy.",
-      response:
-        "I brought prescription details and fill history into the expanded medication view, including shipped dates, tracking links, and past copays.",
-      imageSrc: "/images/frx/scriptdetails.png",
-      imageAlt:
-        "Expanded medication view with prescription details and medication fills including shipped dates and tracking",
-    },
-    {
-      id: "follow-up",
-      label: "Refill workflow",
-      title: "Review and submit with clear next steps",
-      evidence:
-        "Staff needed to verify refill details, recognize when a new prescription was required, and understand what would happen after submission.",
-      response:
-        "I kept review and submission within the medication record. An acknowledgment modal flags expired prescriptions and explains the next steps. After submission, a confirmation shows the processing date, delivery address, and refill number, with an explanation of when the request will appear in fill history.",
-      imageSrc: "/images/frx/refillpanel.png",
-      imageAlt:
-        "Refill request form. A highlight taps Submit, acknowledges the expired-prescription dialog, and the refill is scheduled.",
-      caption:
-        "An explicit, prefilled order date replaces the earlier Today/Later interaction.",
-    },
-  ],
+  workflow: {
+    label: "Refill workflow",
+    title: "Review and submit with clear next steps",
+    evidence:
+      "Staff needed to verify refill details, recognize when a new prescription was required, and understand what would happen after submission.",
+    response:
+      "I brought prescription details, shipment tracking, and past copays into the medication record. Staff select Refill from that same view to open the request form. An acknowledgment modal flags expired prescriptions and explains the next steps. After submission, a confirmation shows the processing date, delivery address, and refill number, with an explanation of when the request will appear in fill history.",
+    caption:
+      "After acknowledgment, the confirmation gives the processing date, shipping address, and refill number. It tells staff to expect the entry in Medication Fills in about an hour.",
+  },
 } as const;
 
 export const frxValidationSection = {
@@ -74,11 +42,14 @@ export const frxValidationSection = {
       learned:
         "Clinic staff found the list overloaded. Timing and urgency competed with secondary details, so the next action was harder to find.",
       changed:
-        "I progressively disclosed the secondary information, prioritizing the refill need, urgency, and the primary action to take. The secondary details remained available upon expanding the accordion.",
+        "I kept refill timing, overdue and hold indicators, and the refill action visible in each medication row. Staff could see which medications needed attention, then expand a row for prescription and shipment details.",
       imageSrc: "/images/frx/test1.png",
       imageAlt:
         "Early annotated refill list with dense status, timing, and shipment details",
-      imageNote: "Early annotated prototype",
+      imageNote: "Early prototype. Timing, status, and shipment details compete for attention.",
+      finalImageSrc: "/images/frx/1.png",
+      finalImageAlt: "Final medication list showing refill timing, urgency indicators, and the refill action in each row.",
+      finalCaption: "Final design. Staff can scan refill timing and actions with the secondary details collapsed.",
     },
     {
       id: "timing",
@@ -93,6 +64,9 @@ export const frxValidationSection = {
       imageAlt:
         "Annotated refill details with Today/Later timing and expired prescription messaging",
       imageNote: "Annotated prototype feedback",
+      finalImageSrc: "/images/vehr/orderdate-final.png",
+      finalImageAlt: "Final refill request with a prefilled Refill Order Date and a five-to-seven-day shipping estimate underneath.",
+      finalCaption: "After testing, staff could review a specific order date before submitting the refill.",
     },
   ],
   pilot: {
@@ -116,9 +90,9 @@ export const frxValidationSection = {
     future: [
       {
         finding:
-          "Staff still needed a cross-patient view of upcoming refills.",
+          "Past-due refills already appeared on the main page alongside other refills.",
         response:
-          "Future opportunity: a cross-patient refill view beyond the individual chart.",
+          "Near the end of the project, I designed a dedicated view showing only past-due refills so staff could focus on follow-up. It never reached production.",
       },
       {
         finding:

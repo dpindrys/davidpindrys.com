@@ -218,6 +218,18 @@ export function FrxSectionsBeforeSolution() {
                   <figcaption className="mt-3 font-sans text-[14px] leading-[1.45] text-black/65">
                     {lesson.imageNote}
                   </figcaption>
+                  <div className="mt-5 border-t border-black/10 pt-5">
+                    <ZoomableProblemImage
+                      src={lesson.finalImageSrc}
+                      alt={lesson.finalImageAlt}
+                      shellClassName="w-full min-w-0"
+                      imgClassName="block h-auto w-full rounded-md"
+                      elevateOnHover={false}
+                    />
+                    <p className="mt-3 font-sans text-[14px] text-black/65">
+                      {lesson.finalCaption}
+                    </p>
+                  </div>
                 </figure>
               </article>
             ))}
@@ -249,7 +261,7 @@ export function FrxSectionsBeforeSolution() {
               </div>
               <div>
                 <p className="font-sans text-[12px] font-medium uppercase tracking-[0.12em] text-black/55">
-                  Future opportunities
+                  Beyond the pilot
                 </p>
                 <ul className="mt-3 flex list-disc flex-col gap-3 pl-5">
                   {frxValidationSection.pilot.future.map((item) => (
@@ -283,71 +295,46 @@ export function FrxSectionsBeforeSolution() {
           <p className={frxSectionBodyClass}>{frxDesignSection.lead}</p>
         </div>
 
-        <ZoomLightboxGroup id="frx-design">
-          <div className="mt-8 flex w-full flex-col md:mt-10">
-            {frxDesignSection.decisions.map((decision, index) => (
-              <article
-                key={decision.id}
-                className={`${frxSplitRowGridClass} ${
-                  index === 0
-                    ? "pt-0"
-                    : "border-t border-black/10 pt-10 md:pt-12"
-                } pb-10 md:pb-12`}
+        <article className={`${frxSplitRowGridClass} mt-8 pb-10 md:mt-10 md:pb-12`}>
+          <div className={frxSectionIntroStackClass}>
+            <p className="font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-black/55">
+              {frxDesignSection.workflow.label}
+            </p>
+            <h3 className={frxSectionTitleClass}>{frxDesignSection.workflow.title}</h3>
+            <div>
+              <p
+                className={`${frxSectionBodyClass} font-semibold text-black`}
               >
-                <div className={frxSectionIntroStackClass}>
-                  <p className="font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-black/55">
-                    {decision.label}
-                  </p>
-                  <h3 className={frxSectionTitleClass}>{decision.title}</h3>
-                  <div>
-                    <p
-                      className={`${frxSectionBodyClass} font-semibold text-black`}
-                    >
-                      Evidence
-                    </p>
-                    <p className={`${frxSectionBodyClass} mt-1`}>
-                      {decision.evidence}
-                    </p>
-                  </div>
-                  <div>
-                    <p
-                      className={`${frxSectionBodyClass} font-semibold text-black`}
-                    >
-                      Design response
-                    </p>
-                    <p className={`${frxSectionBodyClass} mt-1`}>
-                      {decision.response}
-                    </p>
-                  </div>
-                </div>
-                <figure
-                  className={`${
-                    decision.id === "follow-up"
-                      ? `${frxOutlineCardClass} overflow-visible bg-white`
-                      : mediaCardClass
-                  } min-w-0 w-full`}
-                >
-                  {decision.id === "follow-up" ? (
-                    <FrxRefillSubmitSequence />
-                  ) : (
-                    <ZoomableProblemImage
-                      src={decision.imageSrc}
-                      alt={decision.imageAlt}
-                      shellClassName="w-full min-w-0"
-                      imgClassName="block h-auto w-full rounded-md border-0"
-                      elevateOnHover={false}
-                    />
-                  )}
-                  {"caption" in decision && decision.caption ? (
-                    <figcaption className="mt-3 font-sans text-[14px] leading-[1.45] text-black/65">
-                      {decision.caption}
-                    </figcaption>
-                  ) : null}
-                </figure>
-              </article>
-            ))}
+                Evidence
+              </p>
+              <p className={`${frxSectionBodyClass} mt-1`}>
+                {frxDesignSection.workflow.evidence}
+              </p>
+            </div>
+            <div>
+              <p
+                className={`${frxSectionBodyClass} font-semibold text-black`}
+              >
+                Design response
+              </p>
+              <p className={`${frxSectionBodyClass} mt-1`}>
+                {frxDesignSection.workflow.response}
+              </p>
+            </div>
           </div>
-        </ZoomLightboxGroup>
+          <figure className={`${frxOutlineCardClass} min-w-0 w-full overflow-visible bg-white`}>
+            <FrxRefillSubmitSequence />
+            <figcaption className="mt-3 font-sans text-[14px] leading-[1.45] text-black/65">
+              {frxDesignSection.workflow.caption}
+            </figcaption>
+          </figure>
+        </article>
+        <aside className="mt-10 max-w-3xl">
+          <h3 className={frxSectionTitleClass}>A dedicated view for past-due refills</h3>
+          <p className={`${frxSectionBodyClass} mt-3`}>
+            {frxValidationSection.pilot.future[0].finding} {frxValidationSection.pilot.future[0].response}
+          </p>
+        </aside>
       </section>
     </>
   );

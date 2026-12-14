@@ -1,8 +1,8 @@
 export const frxImpactSectionIntro = {
   eyebrow: "Outcomes",
-  title: "What changed for staff and patients",
+  title: "What changed for clinic staff",
   body:
-    "After launch, clinic staff reported less time chasing refill status and faster answers for patients—while the workflow scaled across Fresenius clinics.",
+    "A program manager overseeing four clinics estimated that a large program saves 2–3 hours a week on refill work.",
 } as const;
 
 export type FrxImpactThemeKey = "green" | "blue" | "slate";
@@ -49,9 +49,9 @@ export const frxImpactScale = {
   headline: "Across 2,800+ clinics",
   description:
     "Deployed enterprise-wide and refined with real-world feedback from nurses, dietitians, and clinic staff.",
-  stat: "70%",
+  stat: "43,000+",
   statDetail:
-    "faster time-to-refill with more medication visibility across 2,800+ clinics and 43,000+ patients (reported by clinic staff).",
+    "patients served by those clinics.",
 } as const;
 
 export const frxOutcomeTestimonials = [
