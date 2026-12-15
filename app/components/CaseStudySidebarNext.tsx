@@ -35,6 +35,35 @@ const CASE_STUDY_ORDER = [
 
 export type CaseStudySidebarPath = (typeof CASE_STUDY_ORDER)[number]["href"];
 
+const sidebarLinkRowClass =
+  "flex w-full items-center gap-2 border-y border-black/10 px-3 py-2.5 font-sans text-[14px] font-medium leading-snug tracking-[-0.01em] text-black/70";
+
+function SidebarArrow({ direction }: { direction: "left" | "right" }) {
+  const pointsLeft = direction === "left";
+  return (
+    <svg
+      width="16"
+      height="12"
+      viewBox="0 0 16 12"
+      fill="none"
+      aria-hidden
+      className={`block shrink-0 motion-safe:transition-transform motion-safe:duration-150 ${
+        pointsLeft
+          ? "motion-safe:group-hover:-translate-x-0.5"
+          : "motion-safe:group-hover:translate-x-0.5"
+      }`}
+    >
+      <path
+        d={pointsLeft ? "M15 6H2.5M6.5 1.5 1.5 6l5 4.5" : "M1 6h12.5m-4-4.5 5 4.5-5 4.5"}
+        stroke="currentColor"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export default function CaseStudySidebarNext({
   currentPath,
 }: {
@@ -47,15 +76,18 @@ export default function CaseStudySidebarNext({
     <Link
       href={next.href}
       onClick={instantScrollToTop}
-      className="flex shrink-0 flex-col border-t border-black/10 bg-[#F4F2EE] px-3 py-4 outline-none transition-colors hover:bg-black/[0.04] focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-inset"
+      className="group flex w-full shrink-0 flex-col bg-[#F4F2EE] outline-none transition-colors hover:bg-black/[0.04] focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-inset"
     >
-      <p className="font-sans text-[13px] font-medium leading-none tracking-[-0.01em] text-black/50">
+      <span className={`${sidebarLinkRowClass} group-hover:text-black`}>
         Next up
-      </p>
-      <p className={`${companyNameClass} mt-2`}>{next.title}</p>
-      <p className="mt-1 font-sans text-[15px] leading-[1.4] text-black/70 md:text-[16px]">
-        {next.subtitle}
-      </p>
+        <SidebarArrow direction="right" />
+      </span>
+      <div className="px-3 py-3">
+        <p className={companyNameClass}>{next.title}</p>
+        <p className="mt-1 font-sans text-[15px] leading-[1.4] text-black/70 md:text-[16px]">
+          {next.subtitle}
+        </p>
+      </div>
     </Link>
   );
 }

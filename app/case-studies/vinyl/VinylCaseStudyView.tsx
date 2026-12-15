@@ -49,7 +49,7 @@ export default function VinylCaseStudyView() {
   return (
     <main
       id="main-content"
-      className="min-h-dvh bg-[#F4F2EE]"
+      className="min-h-dvh bg-[#F4F2EE] md:flex md:flex-col"
       aria-labelledby={titleId}
       aria-describedby={hasCaptions ? captionsId : undefined}
     >
@@ -98,7 +98,7 @@ export default function VinylCaseStudyView() {
         </header>
       </CaseStudyMobileStickyChrome>
 
-      <div className="mx-auto flex w-full min-w-0 max-w-[1480px]">
+      <div className="mx-auto flex w-full min-w-0 max-w-[1480px] md:flex-1">
         <div className="hidden w-[min(248px,28vw)] shrink-0 flex-col border-r border-black/10 md:flex">
         <div className="min-h-0 flex-1">
         <aside
