@@ -24,41 +24,41 @@ export const frxDemoCaptions: readonly DemoCaption[] = [
   {
     start: 0,
     end: 0,
-    text: "Jane Doe is prescribed 4 medications through FreseniusRX. One is on hold and one refill is 30 days past due.",
+    text: "Jane has four prescriptions. The nurse can see which refill is overdue and which medication is on hold.",
   },
   {
     start: 0,
     end: 5,
-    text: "The medication list flags overdue refills and prescriptions on hold.",
+    text: "Status labels show the nurse which refill is more than 30 days overdue.",
     audio: frxAudio(1),
   },
   {
     start: 5,
     end: 9.35,
-    text: "Supporting information includes forms, insurance, allergies, contact details, and addresses.",
+    text: "The nurse can check Jane’s address and coverage alongside her medications.",
     audio: frxAudio(2),
   },
   {
     start: 9.35,
     end: 14,
-    text: "Staff select a medication to begin a refill request.",
+    text: "Each medication has its own Refill button, so the request starts with the right prescription.",
     audio: frxAudio(3),
   },
   {
     start: 14,
     end: 19,
-    text: "The request opens within Jane’s record, keeping her information and care team visible.",
+    text: "The refill form opens in Jane’s chart, with her contact details still in view.",
     audio: frxAudio(4),
   },
   {
     start: 19,
     end: 23,
-    text: "Staff can review shipping details, remaining refills, days’ supply, and copay before submitting.",
+    text: "Before submitting, the nurse can confirm where the refill will ship and what Jane will pay.",
     audio: frxAudio(5),
   },
   {
     start: 23,
-    text: "Medication refills stay within the application clinic staff already use.",
+    text: "After submission, the nurse can check shipment status in the same chart when Jane calls.",
     audio: frxAudio(6),
   },
 ];
