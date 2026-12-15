@@ -1080,9 +1080,14 @@ export function useNarratedDemoPlayback({
     if (keyboardRequiresPlaybackStarted && !playbackStarted) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const hero = Boolean(pauseWhenOffscreenRef);
+      if (hero && document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]')) return;
+      const prevKey = hero ? "ArrowLeft" : "ArrowUp";
+      const nextKey = hero ? "ArrowRight" : "ArrowDown";
       const isSpace = event.key === " " || event.key === "Spacebar";
       const isArrow =
-        event.key === "ArrowUp" || event.key === "ArrowDown";
+        event.key === prevKey || event.key === nextKey;
       if (!isSpace && !isArrow) return;
       if (isArrow && !captions?.length) return;
 
@@ -1101,6 +1106,13 @@ export function useNarratedDemoPlayback({
         return;
       }
 
+      if (hero) {
+        const bounds = videoRef.current?.getBoundingClientRect();
+        if (!bounds || bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+        if (target instanceof Element && target.closest('[role="slider"], [role="tablist"]')) return;
+        if (isSpace && target instanceof Element && target.closest("button, a[href]")) return;
+      }
+
       event.preventDefault();
 
       if (isSpace) {
@@ -1108,7 +1120,7 @@ export function useNarratedDemoPlayback({
         return;
       }
 
-      if (event.key === "ArrowUp") {
+      if (event.key === prevKey) {
         seekToAdjacentCaption(-1);
       } else {
         seekToAdjacentCaption(1);
@@ -1122,6 +1134,7 @@ export function useNarratedDemoPlayback({
     hasCaptions,
     heroBlockIsPast,
     keyboardEnabled,
+    pauseWhenOffscreenRef,
     keyboardRequiresPlaybackStarted,
     playbackStarted,
     seekToAdjacentCaption,

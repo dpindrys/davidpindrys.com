@@ -43,7 +43,7 @@ export default function FrxChallengeCard() {
         data-frx-case-study-section=""
         className={frxNavScrollMtClass}
       >
-        <p className={frxMetaEyebrowClass}>Challenge</p>
+        <p className={frxMetaEyebrowClass}>The Problem</p>
 
         <div className="mt-6 grid w-full grid-cols-1 items-stretch gap-6 md:grid-cols-[minmax(0,1fr)_20rem] md:gap-8">
           <div className="flex min-w-0 flex-col gap-4 text-left">

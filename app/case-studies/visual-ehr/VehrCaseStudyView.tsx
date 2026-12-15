@@ -1,13 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useId, useRef, useState } from "react";
 
 import CaseStudyHeroVideo from "../../components/CaseStudyHeroVideo";
 import CaseStudyMobileStickyChrome from "../../components/CaseStudyMobileStickyChrome";
 import CaseStudySidebarNext from "../../components/CaseStudySidebarNext";
 import { buttonOutlineClass } from "../../components/buttonTokens";
-import { DemoWalkthroughMobileCaptions } from "../../components/DemoCaptionChrome";
 import { ZoomLightboxProvider } from "../../components/ZoomLightbox";
 import { useNarratedDemoPlayback } from "../../hooks/useNarratedDemoPlayback";
 import { vehrDemoCaptions } from "../../lib/vehrDemoCaptions";
@@ -22,37 +20,12 @@ import {
   type VehrCaseStudyNavId,
 } from "./vehrCaseStudyNav";
 
-const VEHR_HERO_VIDEO_SRC = "/videos/vehr-zoom-subtly.mp4";
+const VEHR_HERO_VIDEO_SRC = "/videos/vehr/prototype.mp4";
 const VEHR_HERO_POSTER = "/images/vehr/hero-poster.jpg";
 const VEHR_HERO_BG = "/images/vehr/bg.png";
-const VEHR_PLAYBACK_CLIENT = "VEHR Technologies";
-
-const sidebarBackLinkClass =
-  "flex w-full items-center gap-2 rounded-none border-y border-black/10 px-3 py-2.5 font-sans text-[14px] font-medium leading-snug tracking-[-0.01em] text-black/70 outline-none transition-colors hover:bg-black/[0.04] hover:text-black focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-inset";
 
 const navButtonClass =
   "w-full rounded-md px-3 py-2 text-left font-sans text-[14px] font-medium leading-snug tracking-[-0.01em] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F2EE]";
-
-function SidebarBackChevronIcon() {
-  return (
-    <svg
-      width="16"
-      height="12"
-      viewBox="0 0 16 12"
-      fill="none"
-      aria-hidden
-      className="block shrink-0"
-    >
-      <path
-        d="M15 6H2.5M6.5 1.5 1.5 6l5 4.5"
-        stroke="currentColor"
-        strokeWidth="1.15"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 /**
  * Full-viewport Visual EHR case study: sticky sidebar + scrollspy, hero video
@@ -72,7 +45,6 @@ export default function VehrCaseStudyView() {
     playing,
     togglePlayback,
     seekToAdjacentCaption,
-    seekToCaption,
     videoHandlers,
     activeCueIndex,
   } = useNarratedDemoPlayback({
@@ -236,53 +208,35 @@ export default function VehrCaseStudyView() {
                   label="VEHR clinical timeline prototype for Jordan Reyes"
                   playing={playing}
                   onTogglePlayback={togglePlayback}
+                  onSeek={seekToAdjacentCaption}
+                  canGoBack={activeCueIndex > 0}
+                  canGoForward={activeCueIndex < (captions?.length ?? 0) - 1}
                   videoHandlers={videoHandlers}
                 />
               </div>
             </div>
           </div>
 
-          {hasCaptions && captions ? (
-            <DemoWalkthroughMobileCaptions
-              captions={captions}
-              activeCueIndex={activeCueIndex}
-              onSeekToAdjacentCaption={seekToAdjacentCaption}
-              onSeekToCaption={seekToCaption}
-              playing={playing}
-              onTogglePlayback={togglePlayback}
-              playbackClient={VEHR_PLAYBACK_CLIENT}
-              showFromMd
-              showNavArrows={false}
-              flush
-              spanShell
-              primaryControl="mute"
-            />
-          ) : null}
+          {captions?.[activeCueIndex] && (
+            <p className="bg-[#F4F2EE] px-4 py-3 text-center text-base font-bold">{captions[activeCueIndex].text}</p>
+          )}
         </header>
       </CaseStudyMobileStickyChrome>
 
       <div className="mx-auto flex w-full min-w-0 max-w-[1480px]">
-        <div className="hidden w-[min(280px,30vw)] shrink-0 flex-col border-r border-black/10 md:flex">
+        <div className="hidden w-[min(248px,28vw)] shrink-0 flex-col border-r border-black/10 md:flex">
         <div className="min-h-0 flex-1">
         <aside
           className="sticky top-0 flex max-h-dvh flex-col overflow-y-auto bg-[#F4F2EE]"
           aria-label="Case study sections"
         >
           <div>
-            <div className="min-w-0 px-3 py-4">
+            <div className="min-w-0 border-b border-black/10 pr-3 pl-1 pt-3 pb-4">
               <p className={companyNameClass}>{VEHR_CASE_STUDY_MODAL_TITLE}</p>
               <p className="mt-1 font-sans text-[15px] leading-[1.4] text-black/70 md:text-[16px]">
                 {VEHR_CASE_STUDY_MODAL_SUBTITLE}
               </p>
             </div>
-            <Link
-              href="/#work"
-              aria-label="Selected work"
-              className={sidebarBackLinkClass}
-            >
-              <SidebarBackChevronIcon />
-              Selected work
-            </Link>
           </div>
           <nav className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2 py-3">
             <ul className="flex flex-col gap-0.5">
@@ -297,6 +251,7 @@ export default function VehrCaseStudyView() {
                           ? "bg-black/[0.08] font-semibold text-black"
                           : "text-black/65 hover:bg-black/[0.04] hover:text-black"
                       }`}
+                      data-section-shortcut=""
                       aria-current={active ? "location" : undefined}
                       onClick={() => scrollToSection(id)}
                     >
@@ -337,7 +292,7 @@ export default function VehrCaseStudyView() {
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="w-full px-4 pt-4 pb-6 md:pb-8">
+          <div className="w-full px-4 pt-4 pb-6 md:pb-8 [&_img]:shadow-sm">
             <VehrCaseStudyBody />
           </div>
         </div>

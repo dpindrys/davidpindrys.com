@@ -1,5 +1,5 @@
 export const vehrChallengeIntro = {
-  eyebrow: "The challenge",
+  eyebrow: "The Problem",
   title: "Patient information was available. The connections took work.",
   body: "Reviewing a patient’s history meant moving between notes, medication lists, lab results, and encounters. Clinicians had to reconstruct the relationships themselves: what changed, what happened around that change, and what might warrant closer investigation.\n\nDense tables made changes difficult to scan, while overlapping graphs placed measurements with different scales into the same visual space.\n\nThe design challenge was to make those relationships easier to investigate while keeping the underlying clinical detail accessible.",
 } as const;

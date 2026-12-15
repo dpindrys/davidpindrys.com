@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  useEffect,
-  useState,
-  type RefObject,
-  type VideoHTMLAttributes,
-} from "react";
-
-/** Treat near-zero as the poster / first frame (matches narrated playback reset). */
-const FIRST_FRAME_EPS = 0.05;
+import type { RefObject, VideoHTMLAttributes } from "react";
 
 type CaseStudyHeroVideoProps = {
   videoRef: RefObject<HTMLVideoElement | null>;
@@ -18,14 +10,14 @@ type CaseStudyHeroVideoProps = {
   label: string;
   playing: boolean;
   onTogglePlayback: () => void;
+  onSeek: (direction: -1 | 1) => void;
+  canGoBack: boolean;
+  canGoForward: boolean;
   videoHandlers: VideoHTMLAttributes<HTMLVideoElement>;
 };
 
-/**
- * Case study hero clip: full-surface click toggles narrated play/pause.
- * A large centered play mark appears only on hover (or keyboard focus) while
- * the video is still on the first frame — not when paused mid-timeline.
- */
+const controlClass = "pointer-events-auto grid size-14 cursor-pointer place-items-center rounded-full bg-black/75 text-white shadow-md hover:bg-black/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-default disabled:opacity-40 md:size-[72px]";
+
 export default function CaseStudyHeroVideo({
   videoRef,
   src,
@@ -33,35 +25,11 @@ export default function CaseStudyHeroVideo({
   label,
   playing,
   onTogglePlayback,
+  onSeek,
+  canGoBack,
+  canGoForward,
   videoHandlers,
 }: CaseStudyHeroVideoProps) {
-  const [atFirstFrame, setAtFirstFrame] = useState(true);
-  const [focusVisible, setFocusVisible] = useState(false);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const sync = () => {
-      setAtFirstFrame(video.currentTime <= FIRST_FRAME_EPS);
-    };
-
-    sync();
-    video.addEventListener("timeupdate", sync);
-    video.addEventListener("seeked", sync);
-    video.addEventListener("loadedmetadata", sync);
-    video.addEventListener("emptied", sync);
-    return () => {
-      video.removeEventListener("timeupdate", sync);
-      video.removeEventListener("seeked", sync);
-      video.removeEventListener("loadedmetadata", sync);
-      video.removeEventListener("emptied", sync);
-    };
-  }, [videoRef, src]);
-
-  // Invite start only while idle on frame 0; hide once playing or past the start.
-  const showPlayMark = atFirstFrame && !playing;
-
   return (
     <div className="group relative w-auto max-w-full">
       <video
@@ -74,40 +42,19 @@ export default function CaseStudyHeroVideo({
         preload="metadata"
         aria-label={label}
         {...videoHandlers}
+        onClick={onTogglePlayback}
       />
-      <button
-        type="button"
-        onClick={(event) => {
-          onTogglePlayback();
-          // Pointer activate: drop focus so a focus ring does not linger on the overlay.
-          event.currentTarget.blur();
-        }}
-        onFocus={(event) => {
-          setFocusVisible(event.currentTarget.matches(":focus-visible"));
-        }}
-        onBlur={() => setFocusVisible(false)}
-        aria-label={playing ? `Pause demo: ${label}` : `Play demo: ${label}`}
-        className="absolute inset-0 z-[1] flex cursor-pointer items-center justify-center outline-none !outline-none focus:outline-none focus-visible:outline-none focus-visible:!outline-none [-webkit-tap-highlight-color:transparent]"
-      >
-        <span
-          aria-hidden
-          className={`pointer-events-none flex h-20 w-20 items-center justify-center rounded-full bg-black/55 text-white transition-opacity duration-200 md:h-24 md:w-24 ${
-            showPlayMark
-              ? focusVisible
-                ? "opacity-100 ring-2 ring-white/40 ring-offset-2 ring-offset-transparent"
-                : "opacity-0 group-hover:opacity-100"
-              : "opacity-0"
-          }`}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            className="ml-1 h-9 w-9 md:h-11 md:w-11"
-          >
-            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
-          </svg>
-        </span>
-      </button>
+      <div role="group" aria-label="Video playback" className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100 motion-safe:transition-opacity">
+        <button type="button" aria-label="Previous segment" disabled={!canGoBack} className={controlClass} onClick={() => onSeek(-1)}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7 fill-current"><path d="M4 5h3v14H4zm15 0v14L8 12z" /></svg>
+        </button>
+        <button type="button" aria-label={playing ? "Pause video" : "Play video"} className={controlClass} onClick={onTogglePlayback}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-8 fill-current"><path d={playing ? "M5 4h5v16H5zm9 0h5v16h-5z" : "M6 3v18l15-9z"} /></svg>
+        </button>
+        <button type="button" aria-label="Next segment" disabled={!canGoForward} className={controlClass} onClick={() => onSeek(1)}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7 fill-current"><path d="M17 5h3v14h-3zM5 5l11 7-11 7z" /></svg>
+        </button>
+      </div>
     </div>
   );
 }

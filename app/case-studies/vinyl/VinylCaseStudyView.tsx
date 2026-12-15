@@ -1,12 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useId, useRef } from "react";
 
 import CaseStudyHeroVideo from "../../components/CaseStudyHeroVideo";
 import CaseStudyMobileStickyChrome from "../../components/CaseStudyMobileStickyChrome";
 import CaseStudySidebarNext from "../../components/CaseStudySidebarNext";
-import { DemoWalkthroughMobileCaptions } from "../../components/DemoCaptionChrome";
 import { useNarratedDemoPlayback } from "../../hooks/useNarratedDemoPlayback";
 import { vinylDemoCaptions } from "../../lib/prototypes";
 import { instantScrollToTop } from "../../lib/instantScrollToTop";
@@ -20,31 +18,6 @@ import {
 const VINYL_HERO_VIDEO_SRC = "/videos/vinyl.mp4";
 const VINYL_HERO_POSTER = "/images/vinyl/hero.png";
 const VINYL_HERO_BG = "/images/vinyl/bg.png";
-const VINYL_PLAYBACK_CLIENT = "Vinyl Health";
-
-const sidebarBackLinkClass =
-  "flex w-full items-center gap-2 rounded-none border-y border-black/10 px-3 py-2.5 font-sans text-[14px] font-medium leading-snug tracking-[-0.01em] text-black/70 outline-none transition-colors hover:bg-black/[0.04] hover:text-black focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-inset";
-
-function SidebarBackChevronIcon() {
-  return (
-    <svg
-      width="16"
-      height="12"
-      viewBox="0 0 16 12"
-      fill="none"
-      aria-hidden
-      className="block shrink-0"
-    >
-      <path
-        d="M15 6H2.5M6.5 1.5 1.5 6l5 4.5"
-        stroke="currentColor"
-        strokeWidth="1.15"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 /**
  * Full-viewport Vinyl case study: sticky sidebar + scrollspy, hero video with
@@ -62,7 +35,6 @@ export default function VinylCaseStudyView() {
     playing,
     togglePlayback,
     seekToAdjacentCaption,
-    seekToCaption,
     videoHandlers,
     activeCueIndex,
   } = useNarratedDemoPlayback({
@@ -111,53 +83,35 @@ export default function VinylCaseStudyView() {
                   label="Vinyl Health overview for Sarah Chen"
                   playing={playing}
                   onTogglePlayback={togglePlayback}
+                  onSeek={seekToAdjacentCaption}
+                  canGoBack={activeCueIndex > 0}
+                  canGoForward={activeCueIndex < (captions?.length ?? 0) - 1}
                   videoHandlers={videoHandlers}
                 />
               </div>
             </div>
           </div>
 
-          {hasCaptions && captions ? (
-            <DemoWalkthroughMobileCaptions
-              captions={captions}
-              activeCueIndex={activeCueIndex}
-              onSeekToAdjacentCaption={seekToAdjacentCaption}
-              onSeekToCaption={seekToCaption}
-              playing={playing}
-              onTogglePlayback={togglePlayback}
-              playbackClient={VINYL_PLAYBACK_CLIENT}
-              showFromMd
-              showNavArrows={false}
-              flush
-              spanShell
-              primaryControl="mute"
-            />
-          ) : null}
+          {captions?.[activeCueIndex] && (
+            <p className="bg-[#F4F2EE] px-4 py-3 text-center text-base font-bold">{captions[activeCueIndex].text}</p>
+          )}
         </header>
       </CaseStudyMobileStickyChrome>
 
       <div className="mx-auto flex w-full min-w-0 max-w-[1480px]">
-        <div className="hidden w-[min(280px,30vw)] shrink-0 flex-col border-r border-black/10 md:flex">
+        <div className="hidden w-[min(248px,28vw)] shrink-0 flex-col border-r border-black/10 md:flex">
         <div className="min-h-0 flex-1">
         <aside
           className="sticky top-0 flex max-h-dvh flex-col overflow-y-auto bg-[#F4F2EE]"
           aria-label="Case study sections"
         >
           <div>
-            <div className="min-w-0 px-3 py-4">
+            <div className="min-w-0 border-b border-black/10 pr-3 pl-1 pt-3 pb-4">
               <p className={companyNameClass}>{VINYL_CASE_STUDY_MODAL_TITLE}</p>
               <p className="mt-1 font-sans text-[15px] leading-[1.4] text-black/70 md:text-[16px]">
                 {VINYL_CASE_STUDY_MODAL_SUBTITLE}
               </p>
             </div>
-            <Link
-              href="/#work"
-              aria-label="Selected work"
-              className={sidebarBackLinkClass}
-            >
-              <SidebarBackChevronIcon />
-              Selected work
-            </Link>
           </div>
         </aside>
         </div>

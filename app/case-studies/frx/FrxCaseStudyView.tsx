@@ -1,12 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useId, useRef, useState } from "react";
 
 import CaseStudyHeroVideo from "../../components/CaseStudyHeroVideo";
 import CaseStudyMobileStickyChrome from "../../components/CaseStudyMobileStickyChrome";
 import CaseStudySidebarNext from "../../components/CaseStudySidebarNext";
-import { DemoWalkthroughMobileCaptions } from "../../components/DemoCaptionChrome";
 import { ZoomLightboxProvider } from "../../components/ZoomLightbox";
 import { useNarratedDemoPlayback } from "../../hooks/useNarratedDemoPlayback";
 import { frxDemoCaptions } from "../../lib/frxDemoCaptions";
@@ -20,37 +18,12 @@ import {
   type FrxCaseStudyNavId,
 } from "./frxCaseStudyNav";
 
-const FRX_HERO_VIDEO_SRC = "/videos/fresenius-guided-zoom-v1.mp4";
+const FRX_HERO_VIDEO_SRC = "/images/frx/fresenius.mp4";
 const FRX_HERO_POSTER = "/images/frx/hero-poster.jpg";
 const FRX_HERO_BG = "/images/frx/bg.png";
-const FRX_PLAYBACK_CLIENT = "Fresenius Medical Care";
-
-const sidebarBackLinkClass =
-  "flex w-full items-center gap-2 rounded-none border-y border-black/10 px-3 py-2.5 font-sans text-[14px] font-medium leading-snug tracking-[-0.01em] text-black/70 outline-none transition-colors hover:bg-black/[0.04] hover:text-black focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-inset";
 
 const navButtonClass =
   "w-full rounded-md px-3 py-2 text-left font-sans text-[14px] font-medium leading-snug tracking-[-0.01em] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F2EE]";
-
-function SidebarBackChevronIcon() {
-  return (
-    <svg
-      width="16"
-      height="12"
-      viewBox="0 0 16 12"
-      fill="none"
-      aria-hidden
-      className="block shrink-0"
-    >
-      <path
-        d="M15 6H2.5M6.5 1.5 1.5 6l5 4.5"
-        stroke="currentColor"
-        strokeWidth="1.15"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 /**
  * Full-viewport Frx case study: sticky sidebar + scrollspy, hero video with
@@ -69,7 +42,6 @@ export default function FrxCaseStudyView() {
     playing,
     togglePlayback,
     seekToAdjacentCaption,
-    seekToCaption,
     videoHandlers,
     activeCueIndex,
   } = useNarratedDemoPlayback({
@@ -238,53 +210,35 @@ export default function FrxCaseStudyView() {
                   label="In-clinic digital refill workflow in CareTeamHub"
                   playing={playing}
                   onTogglePlayback={togglePlayback}
+                  onSeek={seekToAdjacentCaption}
+                  canGoBack={activeCueIndex > 0}
+                  canGoForward={activeCueIndex < (captions?.length ?? 0) - 1}
                   videoHandlers={videoHandlers}
                 />
               </div>
             </div>
           </div>
 
-          {hasCaptions && captions ? (
-            <DemoWalkthroughMobileCaptions
-              captions={captions}
-              activeCueIndex={activeCueIndex}
-              onSeekToAdjacentCaption={seekToAdjacentCaption}
-              onSeekToCaption={seekToCaption}
-              playing={playing}
-              onTogglePlayback={togglePlayback}
-              playbackClient={FRX_PLAYBACK_CLIENT}
-              showFromMd
-              showNavArrows={false}
-              flush
-              spanShell
-              primaryControl="mute"
-            />
-          ) : null}
+          {captions?.[activeCueIndex] && (
+            <p className="bg-[#E8E5DE] px-4 py-3 text-center text-base font-bold">{captions[activeCueIndex].text}</p>
+          )}
         </header>
       </CaseStudyMobileStickyChrome>
 
       <div className="mx-auto flex w-full min-w-0 max-w-[1480px]">
-        <div className="hidden w-[min(280px,30vw)] shrink-0 flex-col border-r border-black/10 md:flex">
+        <div className="hidden w-[min(248px,28vw)] shrink-0 flex-col border-r border-black/10 md:flex">
         <div className="min-h-0 flex-1">
         <aside
           className="sticky top-0 flex max-h-dvh flex-col overflow-y-auto bg-[#F4F2EE]"
           aria-label="Case study sections"
         >
           <div>
-            <div className="min-w-0 px-3 py-4">
+            <div className="min-w-0 border-b border-black/10 pr-3 pl-1 pt-3 pb-4">
               <p className={companyNameClass}>{FRX_CASE_STUDY_MODAL_TITLE}</p>
               <p className="mt-1 font-sans text-[15px] leading-[1.4] text-black/70 md:text-[16px]">
                 {FRX_CASE_STUDY_MODAL_SUBTITLE}
               </p>
             </div>
-            <Link
-              href="/#work"
-              aria-label="Selected work"
-              className={sidebarBackLinkClass}
-            >
-              <SidebarBackChevronIcon />
-              Selected work
-            </Link>
           </div>
           <nav className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2 py-3">
             <ul className="flex flex-col gap-0.5">
@@ -299,6 +253,7 @@ export default function FrxCaseStudyView() {
                           ? "bg-black/[0.08] font-semibold text-black"
                           : "text-black/65 hover:bg-black/[0.04] hover:text-black"
                       }`}
+                      data-section-shortcut=""
                       aria-current={active ? "location" : undefined}
                       onClick={() => scrollToSection(id)}
                     >

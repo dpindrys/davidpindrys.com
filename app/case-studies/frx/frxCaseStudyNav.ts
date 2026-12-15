@@ -2,7 +2,7 @@
 export const frxCaseStudyNavSections = [
   { id: "frx-nav-overview", label: "Overview" },
   { id: "frx-nav-outcomes", label: "Outcomes" },
-  { id: "frx-nav-challenge", label: "Challenge" },
+  { id: "frx-nav-challenge", label: "The Problem" },
   { id: "frx-nav-research", label: "Research" },
   { id: "frx-nav-blueprint", label: "Blueprint" },
   { id: "frx-nav-information", label: "Architecture" },
