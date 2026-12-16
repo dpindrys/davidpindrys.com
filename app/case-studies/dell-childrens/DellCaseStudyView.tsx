@@ -40,7 +40,7 @@ export default function DellCaseStudyView() {
         title={DELL_CASE_STUDY_MODAL_TITLE}
         subtitle={DELL_CASE_STUDY_MODAL_SUBTITLE}
       >
-        <header className="relative border-b border-black/10">
+        <header data-scroll-section className="relative border-b border-black/10">
           <h1 id={titleId} className="sr-only">
             {DELL_CASE_STUDY_MODAL_TITLE}
           </h1>

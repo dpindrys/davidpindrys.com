@@ -4,7 +4,6 @@ import {
   frxFilledBandClass,
   frxMetaEyebrowClass,
   frxSectionBodyClass,
-  frxSectionGapClass,
   frxStrategyHeadlineClass,
 } from "./frxCaseStudyTypography";
 
@@ -35,12 +34,11 @@ function FrxQuoteMarkIcon() {
 export default function FrxChallengeCard() {
   return (
     <section
-      className={`${frxSectionGapClass} ${frxFilledBandClass}`}
+      className={frxFilledBandClass}
       aria-labelledby="frx-problem-heading"
     >
       <div
         id="frx-nav-challenge"
-        data-frx-case-study-section=""
         className={frxNavScrollMtClass}
       >
         <p className={frxMetaEyebrowClass}>The Problem</p>

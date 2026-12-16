@@ -133,7 +133,7 @@ function TriedLearnedChanged({
   );
 }
 
-/** Information → Validation → Final Design (after research/blueprint). */
+/** Information → Validation → Pilot & Rollout (after research/blueprint). */
 export function FrxSectionsBeforeSolution() {
   return (
     <>

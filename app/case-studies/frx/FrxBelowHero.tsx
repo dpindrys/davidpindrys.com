@@ -1,3 +1,4 @@
+import FrxChallengeCard from "./FrxChallengeCard";
 import {
   frxBelowHeroMeta,
   frxOverviewSection,
@@ -40,6 +41,7 @@ export default function FrxBelowHero() {
           </div>
         ))}
       </div>
+      <FrxChallengeCard />
     </section>
   );
 }

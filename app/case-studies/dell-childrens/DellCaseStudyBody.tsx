@@ -33,7 +33,7 @@ export default function DellCaseStudyBody() {
     <>
       <DellBelowHero />
       <DellPortalComparison />
-      <section aria-labelledby="dchp-checklist-title" className="mt-10 grid items-start gap-5 md:mt-14 md:grid-cols-2 md:gap-8">
+      <section data-scroll-section aria-labelledby="dchp-checklist-title" className="mt-10 grid items-start gap-5 md:mt-14 md:grid-cols-2 md:gap-8">
         <div>
           <h2 id="dchp-checklist-title" className={frxSectionTitleClass}>WCAG Accessibility Checklist</h2>
           <p className={`${frxSectionBodyClass} mt-3`}>
@@ -65,7 +65,7 @@ export default function DellCaseStudyBody() {
           </table>
         </figure>
       </section>
-      <section aria-labelledby="dchp-home-title" className="mt-8 grid items-start gap-5 md:grid-cols-2 md:gap-8">
+      <section data-scroll-section aria-labelledby="dchp-home-title" className="mt-8 grid items-start gap-5 md:grid-cols-2 md:gap-8">
         <h2 id="dchp-home-title" className={frxSectionTitleClass}>Home</h2>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -76,7 +76,7 @@ export default function DellCaseStudyBody() {
           className="block h-auto w-full"
         />
       </section>
-      <section aria-labelledby="dchp-change-provider-title" className="mt-8 grid items-start gap-5 md:grid-cols-2 md:gap-8">
+      <section data-scroll-section aria-labelledby="dchp-change-provider-title" className="mt-8 grid items-start gap-5 md:grid-cols-2 md:gap-8">
         <h2 id="dchp-change-provider-title" className={frxSectionTitleClass}>Change Provider</h2>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -87,7 +87,7 @@ export default function DellCaseStudyBody() {
           className="block h-auto w-full"
         />
       </section>
-      <section aria-labelledby="dchp-id-cards-title" className="mt-8 grid items-start gap-5 md:grid-cols-2 md:gap-8">
+      <section data-scroll-section aria-labelledby="dchp-id-cards-title" className="mt-8 grid items-start gap-5 md:grid-cols-2 md:gap-8">
         <h2 id="dchp-id-cards-title" className={frxSectionTitleClass}>ID cards</h2>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -98,7 +98,7 @@ export default function DellCaseStudyBody() {
           className="block h-auto w-full"
         />
       </section>
-      <section aria-labelledby="dchp-claims-title" className="mt-8 grid items-start gap-5 md:grid-cols-2 md:gap-8">
+      <section data-scroll-section aria-labelledby="dchp-claims-title" className="mt-8 grid items-start gap-5 md:grid-cols-2 md:gap-8">
         <h2 id="dchp-claims-title" className={frxSectionTitleClass}>Claims</h2>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

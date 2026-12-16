@@ -9,6 +9,35 @@ export default function Template({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
+    function navigateSections(event: KeyboardEvent) {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const focus = document.activeElement;
+      if (focus instanceof HTMLElement && (focus.isContentEditable ||
+        focus.closest('input, textarea, select, [role="slider"], [role="tablist"], [role="listbox"], video[controls]'))) return;
+      if (document.querySelector('dialog[open], [aria-modal="true"], #mobile-nav')) return;
+
+      const sections = Array.from(document.querySelectorAll<HTMLElement>(
+        "[data-scroll-section], [data-frx-case-study-section], [data-vehr-case-study-section]"
+      )).filter(section => section.getClientRects().length > 0);
+      if (!sections.length) return;
+      const distance = (section: HTMLElement) => Math.abs(section.getBoundingClientRect().top -
+        (parseFloat(getComputedStyle(section).scrollMarginTop) || 0));
+      const closest = sections.reduce((best, section) => distance(section) < distance(best) ? section : best);
+      const target = sections[sections.indexOf(closest) + (event.key === "ArrowDown" ? 1 : -1)];
+      if (!target) return;
+      event.preventDefault();
+      if (event.repeat) return;
+      target.scrollIntoView({
+        block: "start",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    }
+    window.addEventListener("keydown", navigateSections);
+    return () => window.removeEventListener("keydown", navigateSections);
+  }, []);
+
+  useEffect(() => {
     const previous = history.scrollRestoration;
     history.scrollRestoration = "manual";
     return () => {

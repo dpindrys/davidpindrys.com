@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useId, useRef, useState } from "react";
 
 import CaseStudyHeroVideo from "../../components/CaseStudyHeroVideo";
 import CaseStudyMobileStickyChrome from "../../components/CaseStudyMobileStickyChrome";
@@ -25,6 +25,7 @@ const VINYL_HERO_BG = "/images/vinyl/bg.png";
  */
 export default function VinylCaseStudyView() {
   const titleId = useId();
+  const [captionBar, setCaptionBar] = useState<HTMLDivElement | null>(null);
   const heroCaptionRef = useRef<HTMLElement>(null);
 
   const {
@@ -63,7 +64,7 @@ export default function VinylCaseStudyView() {
         title={VINYL_CASE_STUDY_MODAL_TITLE}
         subtitle={VINYL_CASE_STUDY_MODAL_SUBTITLE}
       >
-        <header
+        <header data-scroll-section
           ref={heroCaptionRef}
           className="flex min-h-0 flex-1 flex-col border-b border-black/10"
         >
@@ -77,6 +78,7 @@ export default function VinylCaseStudyView() {
             <div className="relative flex w-full max-w-[1480px] items-center justify-center">
               <div className="relative w-fit max-w-full overflow-hidden rounded-[12px] shadow-[0_24px_60px_-20px_rgba(15,40,80,0.35)]">
                 <CaseStudyHeroVideo
+                  captionBar={captionBar}
                   videoRef={videoRef}
                   src={VINYL_HERO_VIDEO_SRC}
                   poster={VINYL_HERO_POSTER}
@@ -93,7 +95,9 @@ export default function VinylCaseStudyView() {
           </div>
 
           {captions?.[activeCueIndex] && (
-            <p className="bg-[#F4F2EE] px-4 py-3 text-center text-base font-bold">{captions[activeCueIndex].text}</p>
+            <div ref={setCaptionBar} className="relative grid min-h-[68px] shrink-0 items-center bg-[#F4F2EE] px-4 py-3 md:px-40">
+              <p className="text-center text-base font-bold">{captions[activeCueIndex].text}</p>
+            </div>
           )}
         </header>
       </CaseStudyMobileStickyChrome>

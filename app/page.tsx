@@ -1,4 +1,6 @@
 import Image from "next/image";
+import ArrowKeycaps from "./components/ArrowKeycaps";
+import { buttonPrimaryClass } from "./components/buttonTokens";
 import ColleagueQuotes from "./components/ColleagueQuotes";
 import { TalkButton } from "./components/ContactModal";
 import LinkedInButton from "./components/LinkedInButton";
@@ -29,12 +31,12 @@ import {
 } from "./lib/pageStyles";
 
 const heroLogos = [
-  { name: "Optum", file: "logos/optum.png", width: 360, height: 105, size: "w-24" },
-  { name: "Fresenius Medical Care", file: "fresenius-logo.png", width: 466, height: 116, size: "w-36" },
   { name: "Ascension", file: "ascension-logo.png", width: 764, height: 201, size: "w-32" },
-  { name: "U.S. Department of Defense", file: "logos/united-states-department-of-defense-logo-png_seeklogo-509624.png", width: 320, height: 320, size: "w-18" },
-  { name: "Dell Children’s Health Plan", file: "logos/dell-childrens-health-plan-mark.png", width: 360, height: 194, size: "w-28" },
   { name: "Clinical Ink", file: "clinicalink-logo.png", width: 1565, height: 301, size: "w-36" },
+  { name: "Dell Children’s Health Plan", file: "logos/dell-childrens-health-plan-mark.png", width: 360, height: 194, size: "w-28" },
+  { name: "U.S. Department of Defense", file: "logos/united-states-department-of-defense-logo-png_seeklogo-509624.png", width: 320, height: 320, size: "w-18" },
+  { name: "Fresenius Medical Care", file: "fresenius-logo.png", width: 466, height: 116, size: "w-36" },
+  { name: "Optum", file: "logos/optum.png", width: 360, height: 105, size: "w-24" },
 ] as const;
 
 const offerings = [
@@ -99,15 +101,16 @@ const dellCaseStudy: WorkCard = {
   media: <DchpHeroMedia />,
 };
 
+
 export default function Home() {
   return (
     <>
       <main id="main-content" className="min-h-dvh bg-[#F4F2EE]">
-        <section
+        <section data-scroll-section
           aria-labelledby="hero-title"
-          className={`${heroBandClass} border-b border-black/10`}
+          className={`${heroBandClass} flex flex-col border-b border-black/10`}
         >
-          <div className="mx-auto flex w-full min-w-0 max-w-[1480px] flex-col items-center justify-center px-4 py-20 text-center md:py-28">
+          <div className="mx-auto flex w-full min-w-0 max-w-[1480px] flex-col items-center justify-center px-4 pt-20 text-center md:pt-28">
             <h1
               id="hero-title"
               className="max-w-[20em] font-sans text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.04em] text-black"
@@ -121,12 +124,19 @@ export default function Home() {
               experiences that simplify workflows, support clinical reasoning, and help healthcare
               professionals work more effectively.
             </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4">
-              <TalkButton variant="primary">Let’s connect</TalkButton>
+            <a href="#work" className={`${buttonPrimaryClass} mt-8 sm:mt-10`}>Selected work</a>
+            <div className="mt-5 flex items-center justify-center gap-6">
+              <TalkButton variant="text">Let’s connect</TalkButton>
               <LinkedInButton />
             </div>
           </div>
-          <div className="mx-auto w-full max-w-[1200px] px-4">
+          <div className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col px-4">
+            <div className="flex flex-1 items-end justify-center pt-6 pb-12 md:pb-16">
+              <p className="work-jump hidden items-center gap-2 text-black/70 md:flex [@media(pointer:coarse)]:hidden">
+                Scroll with <span className="sr-only">the up and down arrow keys</span>
+                <span aria-hidden="true" className="flex gap-1"><ArrowKeycaps /></span>
+              </p>
+            </div>
             <ul
               aria-label="Organizations"
               role="list"
@@ -149,12 +159,12 @@ export default function Home() {
 
         <HomeChrome>
         <div className="w-full max-w-[1200px] px-4 pt-4 pb-8 md:pb-10">
-        <section id="work" aria-labelledby="work-title" className="scroll-mt-28 md:scroll-mt-8">
+        <section data-scroll-section id="work" aria-labelledby="work-title" className="scroll-mt-28 md:scroll-mt-8">
           <div>
             <h2 id="work-title" className={`${eyebrowClass} mt-1`}>
               Selected work
             </h2>
-            <div className="mt-8 flex flex-col gap-14 md:mt-[70px] md:gap-16">
+            <div className="mt-8 flex flex-col gap-14 md:mt-[62px] md:gap-16">
               <WorkStudyRow project={frxCaseStudy} />
               <WorkStudyRow project={vehrCaseStudy} />
               <WorkStudyRow project={dellCaseStudy} />
@@ -163,7 +173,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section
+        <section data-scroll-section
           id="services"
           aria-labelledby="services-title"
           className={`scroll-mt-28 md:scroll-mt-8 ${sectionGapClass}`}
@@ -190,7 +200,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="quotes" aria-labelledby="quotes-title" className={`scroll-mt-28 md:scroll-mt-8 ${sectionGapClass}`}>
+        <section data-scroll-section id="quotes" aria-labelledby="quotes-title" className={`scroll-mt-28 md:scroll-mt-8 ${sectionGapClass}`}>
           <div>
             <h2 id="quotes-title" className={eyebrowClass}>
               Testimonials
@@ -202,7 +212,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section
+        <section data-scroll-section
           id="about"
           aria-labelledby="about-title"
           className={`scroll-mt-28 md:scroll-mt-8 ${sectionGapClass}`}
@@ -270,16 +280,15 @@ export default function Home() {
           </div>
         </section>
 
-        <section
+        <section data-scroll-section
           id="process"
           aria-labelledby="process-title"
           className={`scroll-mt-28 pb-20 md:scroll-mt-8 md:pb-28 ${sectionGapClass}`}
         >
           <div>
-            <h2 id="process-title" className={eyebrowClass}>
-              Process
+            <h2 id="process-title" className={sideLeadClass}>
+              My design process
             </h2>
-            <p className={`${sideLeadClass} mt-4 md:mt-5`}>My design process</p>
             <p className={`mt-4 md:mt-5 ${bodyClass}`}>
               I bring a human factors engineering perspective to healthcare design. I study how people understand
               information, make decisions, and complete tasks within the realities of care, then work with clinical

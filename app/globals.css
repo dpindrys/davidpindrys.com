@@ -263,3 +263,53 @@ button[data-hover-video-play]:focus-visible {
   }
   17%, 36%, 52%, 67%, 85% { transform: translate(-50%, -50%) scale(0.68); }
 }
+
+/* Long portfolio sections need room to scroll between snap points. */
+html:has(main [data-scroll-section]) {
+  scroll-snap-type: y proximity;
+}
+
+:is([data-scroll-section], [data-frx-case-study-section], [data-vehr-case-study-section]) {
+  min-height: 100vh;
+  min-height: 100svh;
+  scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(main [data-scroll-section]) {
+    scroll-snap-type: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-jump {
+    animation: work-jump-rise 1800ms ease-in-out both;
+  }
+
+  .work-jump kbd {
+    animation: work-key-pop 800ms ease-in-out 1800ms both;
+  }
+
+  @keyframes work-jump-rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes work-key-pop {
+    from { opacity: 0; transform: scale(.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+@media (hover: hover) {
+  .work-jump:hover kbd {
+    translate: 0 2px;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-jump kbd {
+    transition: translate 90ms ease-out, box-shadow 90ms ease-out;
+  }
+}

@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useId, useRef, useState } from "react";
+import { useLayoutEffect, useId, useRef, useState } from "react";
 
+import { useCaseStudySectionNav } from "../../hooks/useCaseStudySectionNav";
 import CaseStudyHeroVideo from "../../components/CaseStudyHeroVideo";
 import CaseStudyMobileStickyChrome from "../../components/CaseStudyMobileStickyChrome";
 import CaseStudySidebarNext from "../../components/CaseStudySidebarNext";
@@ -17,7 +18,6 @@ import {
   VEHR_CASE_STUDY_MODAL_SUBTITLE,
   VEHR_CASE_STUDY_MODAL_TITLE,
   vehrCaseStudyNavSections,
-  type VehrCaseStudyNavId,
 } from "./vehrCaseStudyNav";
 
 const VEHR_HERO_VIDEO_SRC = "/videos/vehr/prototype.mp4";
@@ -34,8 +34,9 @@ const navButtonClass =
  */
 export default function VehrCaseStudyView() {
   const titleId = useId();
+  const [captionBar, setCaptionBar] = useState<HTMLDivElement | null>(null);
   const heroCaptionRef = useRef<HTMLElement>(null);
-  const [activeNavId, setActiveNavId] = useState<VehrCaseStudyNavId | null>(null);
+  const { activeNavId, scrollToSection } = useCaseStudySectionNav(vehrCaseStudyNavSections);
 
   const {
     videoRef,
@@ -60,115 +61,6 @@ export default function VehrCaseStudyView() {
     window.dispatchEvent(new Event("case-study-hero-ready"));
   }, []);
 
-  /** While smooth-scrolling from a nav click, ignore spy updates so the highlight does not thrash. */
-  const navScrollLockRef = useRef<VehrCaseStudyNavId | null>(null);
-  const navScrollUnlockTimerRef = useRef<number | null>(null);
-
-  const scrollToSection = useCallback((sectionId: VehrCaseStudyNavId) => {
-    const target = document.getElementById(sectionId);
-    if (!target) return;
-
-    navScrollLockRef.current = sectionId;
-    setActiveNavId(sectionId);
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-
-    if (navScrollUnlockTimerRef.current != null) {
-      window.clearTimeout(navScrollUnlockTimerRef.current);
-    }
-
-    const unlock = () => {
-      navScrollLockRef.current = null;
-      navScrollUnlockTimerRef.current = null;
-    };
-
-    const onScrollEnd = () => {
-      window.removeEventListener("scrollend", onScrollEnd);
-      unlock();
-    };
-    window.addEventListener("scrollend", onScrollEnd, { once: true });
-    navScrollUnlockTimerRef.current = window.setTimeout(() => {
-      window.removeEventListener("scrollend", onScrollEnd);
-      unlock();
-    }, 900);
-  }, []);
-
-  useEffect(() => {
-    const sectionEls = vehrCaseStudyNavSections
-      .map(({ id }) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el != null);
-
-    if (sectionEls.length === 0) return;
-
-    const indexById = new Map(
-      sectionEls.map((el, index) => [el.id as VehrCaseStudyNavId, index]),
-    );
-
-    let frame = 0;
-    let desktop = window.matchMedia("(min-width: 768px)").matches;
-
-    const updateActive = () => {
-      frame = 0;
-      if (navScrollLockRef.current) return;
-
-      const forwardAnchor = desktop ? 48 : 120;
-      const backwardAnchor = desktop ? 120 : 180;
-
-      let candidate: VehrCaseStudyNavId | null = null;
-      for (const el of sectionEls) {
-        if (el.getBoundingClientRect().top <= forwardAnchor) {
-          candidate = el.id as VehrCaseStudyNavId;
-        } else {
-          break;
-        }
-      }
-
-      const doc = document.documentElement;
-      const atBottom =
-        window.scrollY + window.innerHeight >= doc.scrollHeight - 4;
-      if (atBottom) {
-        candidate = sectionEls[sectionEls.length - 1].id as VehrCaseStudyNavId;
-      }
-
-      setActiveNavId((prev) => {
-        if (candidate === prev) return prev;
-
-        const prevIndex = prev == null ? undefined : indexById.get(prev);
-        const nextIndex = candidate == null ? undefined : indexById.get(candidate);
-        if (prevIndex == null || nextIndex == null) return candidate;
-
-        if (nextIndex > prevIndex) return candidate;
-
-        const leaving = sectionEls[prevIndex];
-        if (leaving.getBoundingClientRect().top > backwardAnchor) {
-          return candidate;
-        }
-        return prev;
-      });
-    };
-
-    const onScrollOrResize = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(updateActive);
-    };
-
-    const onResize = () => {
-      desktop = window.matchMedia("(min-width: 768px)").matches;
-      onScrollOrResize();
-    };
-
-    updateActive();
-    window.addEventListener("scroll", onScrollOrResize, { passive: true });
-    window.addEventListener("resize", onResize);
-    return () => {
-      if (frame) window.cancelAnimationFrame(frame);
-      if (navScrollUnlockTimerRef.current != null) {
-        window.clearTimeout(navScrollUnlockTimerRef.current);
-      }
-      window.removeEventListener("scroll", onScrollOrResize);
-      window.removeEventListener("resize", onResize);
-    };
-  }, []);
-
   return (
     <ZoomLightboxProvider>
     <main
@@ -187,7 +79,7 @@ export default function VehrCaseStudyView() {
         title={VEHR_CASE_STUDY_MODAL_TITLE}
         subtitle={VEHR_CASE_STUDY_MODAL_SUBTITLE}
       >
-        <header
+        <header data-scroll-section
           ref={heroCaptionRef}
           className="flex min-h-0 flex-1 flex-col border-b border-black/10"
         >
@@ -202,6 +94,7 @@ export default function VehrCaseStudyView() {
             <div className="relative flex w-full max-w-[1480px] items-center justify-center">
               <div data-case-study-hero-chart="" className="vehr-hero-entry relative w-fit max-w-full overflow-hidden rounded-[12px] shadow-[0_24px_60px_-20px_rgba(15,40,80,0.35)]">
                 <CaseStudyHeroVideo
+                  captionBar={captionBar}
                   videoRef={videoRef}
                   src={VEHR_HERO_VIDEO_SRC}
                   poster={VEHR_HERO_POSTER}
@@ -218,7 +111,9 @@ export default function VehrCaseStudyView() {
           </div>
 
           {captions?.[activeCueIndex] && (
-            <p className="bg-[#F4F2EE] px-4 py-3 text-center text-base font-bold">{captions[activeCueIndex].text}</p>
+            <div ref={setCaptionBar} className="relative grid min-h-[68px] shrink-0 items-center bg-[#F4F2EE] px-4 py-3 md:px-40">
+              <p className="text-center text-base font-bold">{captions[activeCueIndex].text}</p>
+            </div>
           )}
         </header>
       </CaseStudyMobileStickyChrome>
@@ -238,7 +133,7 @@ export default function VehrCaseStudyView() {
               </p>
             </div>
           </div>
-          <nav className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2 py-3">
+          <nav className="relative flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2 py-3">
             <ul className="flex flex-col gap-0.5">
               {vehrCaseStudyNavSections.map(({ id, label }) => {
                 const active = activeNavId === id;

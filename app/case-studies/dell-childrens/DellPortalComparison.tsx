@@ -29,7 +29,7 @@ export default function DellPortalComparison() {
   }
 
   return (
-    <figure className="mt-10 md:mt-14">
+    <figure data-scroll-section className="mt-10 md:mt-14">
       <figcaption className="mb-3 flex justify-between text-sm font-medium">
         <span>Before</span><span>After</span>
       </figcaption>

@@ -12,7 +12,7 @@ export default function Footer() {
   const linkBase = usePathname() === "/" ? "" : "/";
 
   return (
-    <footer className={`w-full px-6 md:px-10 ${heroBandClass}`}>
+    <footer data-scroll-section className={`w-full px-6 md:px-10 ${heroBandClass}`}>
       <div className={`${columnClass} pt-10 md:pt-14`}>
         <section id="contact" aria-labelledby="contact-title" className="scroll-mt-8">
           <h2 id="contact-title" className={sideLeadClass}>

@@ -20,23 +20,13 @@ export default function CaseStudyMobileStickyChrome({
   const router = useRouter();
   useEffect(() => {
     function navigate(event: KeyboardEvent) {
-      if (event.key !== "Escape" && event.key !== "ArrowDown") return;
+      if (event.key !== "Escape") return;
       if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]')) return;
       if (event.target instanceof HTMLElement && (event.target.isContentEditable ||
         event.target.closest('input, textarea, select, [role="slider"], [role="tablist"]'))) return;
-      if (event.key === "Escape") {
-        event.preventDefault();
-        router.push("/#work");
-        return;
-      }
-      const sections = Array.from(document.querySelectorAll<HTMLButtonElement>("button[data-section-shortcut]"));
-      const current = sections.findIndex(button => button.getAttribute("aria-current") === "location");
-      const next = sections[current + 1];
-      if (next) {
-        event.preventDefault();
-        next.click();
-      }
+      event.preventDefault();
+      router.push("/#work");
     }
     window.addEventListener("keydown", navigate);
     return () => window.removeEventListener("keydown", navigate);
@@ -47,11 +37,13 @@ export default function CaseStudyMobileStickyChrome({
       <Link
         href="/#work"
         aria-label="Close case study and return to Selected work"
-        className="fixed top-3 right-3 z-40 grid size-8 place-items-center before:absolute before:-inset-1.5 rounded-full border border-black/15 bg-[#F4F2EE] text-black hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2"
+        aria-keyshortcuts="Escape"
+        className="fixed top-3 right-3 z-40 inline-flex min-h-8 items-center gap-2 rounded-lg bg-[#F4F2EE] px-2.5 py-1.5 font-sans text-sm font-semibold text-black before:absolute before:-inset-1.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2"
       >
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none">
-          <path d="m4 4 10 10M14 4 4 14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
+        Close
+        <kbd aria-hidden="true" className="hidden rounded-[6px] border border-current bg-[#F4F2EE] px-1.5 py-0.5 font-sans text-[11px] font-bold leading-4 text-black/75 shadow-[0_2px_0_currentColor] md:inline-block [@media(pointer:coarse)]:hidden">
+          Esc
+        </kbd>
       </Link>
       {children}
       <div className="sticky top-0 z-30 border-b border-black/10 bg-[#F4F2EE] pr-16 pl-1 py-3 md:hidden">

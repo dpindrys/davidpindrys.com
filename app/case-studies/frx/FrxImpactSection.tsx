@@ -188,16 +188,11 @@ function FrxImpactQuoteRow({
   description,
   quote,
   attribution,
-  isLast = false,
-}: FrxImpactEvidenceRow & { isLast?: boolean }) {
+}: FrxImpactEvidenceRow) {
   const { accent, muted } = frxImpactThemeColors[theme];
 
   return (
-    <article
-      className={`${frxImpactRowGridClass} px-5 py-6 md:px-6 md:py-8 ${
-        isLast ? "" : "border-b border-black/10"
-      }`}
-    >
+    <article className={frxImpactRowGridClass}>
       <div className="flex min-w-0 gap-5 md:gap-6 lg:pr-10">
         <FrxImpactThemeIcon theme={theme} accent={accent} muted={muted} />
         <div className="flex min-w-0 flex-col gap-2 pt-1">
@@ -219,9 +214,7 @@ function FrxImpactQuoteRow({
 
 function FrxImpactScaleRow() {
   return (
-    <article
-      className={`${frxImpactRowGridClass} rounded-[16px] border border-black/15 bg-[#F4F2EE] px-5 py-6 md:px-6 md:py-8`}
-    >
+    <article className={frxImpactRowGridClass}>
       <div className="flex min-w-0 gap-5 md:gap-6 lg:pr-10">
         <FrxImpactClinicsIcon
           accent={frxImpactPrimaryBlue}
@@ -246,7 +239,7 @@ function FrxImpactScaleRow() {
 export default function FrxImpactSection() {
   return (
     <section
-      className={`${frxSectionGapClass} ${frxFilledBandClass}`}
+      className={frxSectionGapClass}
       aria-labelledby="frx-impact-heading"
     >
       <div
@@ -266,17 +259,10 @@ export default function FrxImpactSection() {
           </div>
         </header>
 
-        <div className="mt-8 overflow-hidden rounded-[16px] border border-black/15 bg-[#F4F2EE] md:mt-10">
-          {frxImpactEvidenceRows.map((row, index) => (
-            <FrxImpactQuoteRow
-              key={row.headline}
-              {...row}
-              isLast={index === frxImpactEvidenceRows.length - 1}
-            />
+        <div className={`${frxFilledBandClass} mt-8 divide-y divide-black/10 md:mt-10 [&>article:not(:first-child)]:pt-6 [&>article:not(:last-child)]:pb-6 md:[&>article:not(:first-child)]:pt-8 md:[&>article:not(:last-child)]:pb-8`}>
+          {frxImpactEvidenceRows.map(row => (
+            <FrxImpactQuoteRow key={row.headline} {...row} />
           ))}
-        </div>
-
-        <div className="mt-6">
           <FrxImpactScaleRow />
         </div>
       </div>

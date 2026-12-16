@@ -12,14 +12,14 @@ export const frxInformationSection = {
 } as const;
 
 export const frxDesignSection = {
-  eyebrow: "Final Design",
-  title: "Turning research into interface decisions",
+  eyebrow: "Pilot & Rollout",
+  title: "What the pilot revealed about refill delivery",
   lead:
-    "The final workflow supports three connected tasks: identifying refill needs, checking prescription and fill history, and reviewing a request before submitting.",
+    "During the pilot, we learned that a patient could return home while their refill still listed a vacation address. Nurses needed to confirm where the next shipment should go and change the destination before submitting the request.",
   workflow: {
     title: "From medication review to refill tracking",
     body:
-      "The patient tells the nurse they’re back home in Massachusetts after a vacation in Florida. The refill still lists the Florida address, so the nurse selects the patient’s home address and checks it on the request before submitting. When the expired-prescription warning appears, the nurse acknowledges it and receives the order confirmation.",
+      "In the workflow rolled out across 2,800+ clinics, the nurse can change the shipping address during medication review. Here, the patient tells the nurse they are home in Massachusetts. The nurse switches delivery from Florida to the home address, reviews the request, and acknowledges the expired-prescription warning. The confirmation gives the nurse a refill number to track the order.",
     caption:
       "The confirmation shows the processing date and refill number. The order appears in Medication Fills in about an hour.",
   },

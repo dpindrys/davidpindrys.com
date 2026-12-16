@@ -14,6 +14,7 @@ import {
 import { createPortal } from "react-dom";
 
 import {
+  buttonTextClass,
   buttonNavClass,
   buttonOutlineClass,
   buttonPrimaryClass,
@@ -273,7 +274,7 @@ export function TalkButton({
 }: {
   children: ReactNode;
   /** `hero` is an alias of `primary` (same CTA system as homepage). */
-  variant?: "primary" | "nav" | "hero" | "outline";
+  variant?: "primary" | "nav" | "hero" | "outline" | "text";
   className?: string;
 }) {
   const openContact = useContext(ContactContext);
@@ -282,7 +283,7 @@ export function TalkButton({
       ? buttonNavClass
       : variant === "outline"
         ? buttonOutlineClass
-        : buttonPrimaryClass;
+        : variant === "text" ? buttonTextClass : buttonPrimaryClass;
   return (
     <button
       type="button"

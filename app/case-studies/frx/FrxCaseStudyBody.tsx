@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 
 import FrxBelowHero from "./FrxBelowHero";
-import FrxChallengeCard from "./FrxChallengeCard";
 import { FrxSectionsBeforeSolution } from "./FrxExtendedSections";
 import FrxImpactSection, { FrxOutcomeTestimonials } from "./FrxImpactSection";
 import FrxResearchSection from "./FrxResearchSection";
@@ -17,8 +16,8 @@ function NavAnchor({ id, children }: { id: string; children: ReactNode }) {
 }
 
 /**
- * Overview → Outcomes → Challenge → Research → Blueprint → Information → Validation →
- * Final Design → Testimonials (hero lives in FrxCaseStudyView).
+ * Overview (including the problem) → Outcomes → Research → Blueprint → Information → Validation →
+ * Pilot & Rollout → Testimonials (hero lives in FrxCaseStudyView).
  */
 export default function FrxCaseStudyBody() {
   return (
@@ -28,8 +27,6 @@ export default function FrxCaseStudyBody() {
       </NavAnchor>
 
       <FrxImpactSection />
-
-      <FrxChallengeCard />
 
       <FrxResearchSection />
 

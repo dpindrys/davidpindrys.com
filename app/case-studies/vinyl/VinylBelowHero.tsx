@@ -11,7 +11,7 @@ import {
 
 export default function VinylBelowHero() {
   return (
-    <section
+    <section data-scroll-section
       className="flex w-full flex-col gap-8 md:gap-10"
       aria-labelledby="vinyl-overview-heading"
     >
