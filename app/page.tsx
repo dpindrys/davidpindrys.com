@@ -131,11 +131,10 @@ export default function Home() {
             </div>
           </div>
           <div className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col px-4">
-            <div className="flex flex-1 items-end justify-center pt-6 pb-12 md:pb-16">
-              <p className="work-jump hidden items-center gap-2 text-black/70 md:flex [@media(pointer:coarse)]:hidden">
-                Scroll with <span className="sr-only">the up and down arrow keys</span>
-                <span aria-hidden="true" className="flex gap-1"><ArrowKeycaps /></span>
-              </p>
+            <div className="flex flex-1 items-center justify-center py-6">
+              <a href="#work" aria-label="Go to selected work" className="home-scroll-key hidden cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 text-black/70 md:block [@media(pointer:coarse)]:hidden">
+                <ArrowKeycaps directions={["down"]} />
+              </a>
             </div>
             <ul
               aria-label="Organizations"

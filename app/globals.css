@@ -282,34 +282,18 @@ html:has(main [data-scroll-section]) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .work-jump {
-    animation: work-jump-rise 1800ms ease-in-out both;
+  .home-scroll-key svg > g {
+    animation: home-key-press 1.8s ease-in-out 1.2s 2;
   }
 
-  .work-jump kbd {
-    animation: work-key-pop 800ms ease-in-out 1800ms both;
-  }
-
-  @keyframes work-jump-rise {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes work-key-pop {
-    from { opacity: 0; transform: scale(.92); }
-    to { opacity: 1; transform: scale(1); }
+  @keyframes home-key-press {
+    0%, 85%, 100% { transform: translateY(0); }
+    45%, 55% { transform: translateY(2px); }
   }
 }
 
 @media (hover: hover) {
-  .work-jump:hover kbd {
-    translate: 0 2px;
-    box-shadow: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .work-jump kbd {
-    transition: translate 90ms ease-out, box-shadow 90ms ease-out;
+  .home-scroll-key:hover svg > g {
+    transform: translateY(2px) !important;
   }
 }
