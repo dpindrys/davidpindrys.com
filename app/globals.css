@@ -280,3 +280,14 @@ html:has(main [data-scroll-section]) {
     scroll-snap-type: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter {
+    animation: hero-enter 280ms ease-out var(--enter-delay, 0ms) backwards;
+  }
+
+  @keyframes hero-enter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

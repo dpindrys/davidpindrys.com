@@ -112,19 +112,19 @@ export default function Home() {
           <div className="mx-auto flex w-full min-w-0 max-w-[1480px] flex-1 flex-col items-center justify-center px-4 py-12 text-center">
             <h1
               id="hero-title"
-              className="max-w-[20em] font-sans text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.04em] text-black"
+              className="hero-enter [--enter-delay:240ms] max-w-[20em] font-sans text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.04em] text-black"
             >
               I design intuitive experiences
               <br />
               for complex healthcare systems.
             </h1>
-            <p className={`mt-6 max-w-[68rem] text-balance md:mt-8 ${bodyClass}`}>
+            <p className={`hero-enter [--enter-delay:180ms] mt-6 max-w-[68rem] text-balance md:mt-8 ${bodyClass}`}>
               Through research, systems thinking, and human factors engineering, I design digital
               experiences that simplify workflows, support clinical reasoning, and help healthcare
               professionals work more effectively.
             </p>
-            <a href="#work" className={`${buttonPrimaryClass} mt-8`}>Selected work</a>
-            <div className="mt-5 flex items-center justify-center gap-6">
+            <a href="#work" className={`${buttonPrimaryClass} hero-enter [--enter-delay:120ms] mt-8`}>Selected work</a>
+            <div className="hero-enter [--enter-delay:60ms] mt-5 flex items-center justify-center gap-6">
               <TalkButton variant="text">Let’s connect</TalkButton>
               <LinkedInButton />
             </div>
@@ -133,7 +133,7 @@ export default function Home() {
             <ul
               aria-label="Organizations"
               role="list"
-              className="grid grid-cols-3 items-center gap-x-4 gap-y-3 border-t border-black/10 py-4 md:grid-cols-6"
+              className="hero-enter grid grid-cols-3 items-center gap-x-4 gap-y-3 border-t border-black/10 py-4 md:grid-cols-6"
             >
               {heroLogos.map(({ name, file, width, height, size }) => (
                 <li key={name} className="flex min-w-0 items-center justify-center">
