@@ -1,5 +1,4 @@
 import Image from "next/image";
-import ArrowKeycaps from "./components/ArrowKeycaps";
 import { buttonPrimaryClass } from "./components/buttonTokens";
 import ColleagueQuotes from "./components/ColleagueQuotes";
 import { TalkButton } from "./components/ContactModal";
@@ -110,7 +109,7 @@ export default function Home() {
           aria-labelledby="hero-title"
           className={`${heroBandClass} flex flex-col border-b border-black/10`}
         >
-          <div className="mx-auto flex w-full min-w-0 max-w-[1480px] flex-col items-center justify-center px-4 pt-20 text-center md:pt-28">
+          <div className="mx-auto flex w-full min-w-0 max-w-[1480px] flex-1 flex-col items-center justify-center px-4 py-12 text-center">
             <h1
               id="hero-title"
               className="max-w-[20em] font-sans text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.04em] text-black"
@@ -124,18 +123,13 @@ export default function Home() {
               experiences that simplify workflows, support clinical reasoning, and help healthcare
               professionals work more effectively.
             </p>
-            <a href="#work" className={`${buttonPrimaryClass} mt-8 sm:mt-10`}>Selected work</a>
+            <a href="#work" className={`${buttonPrimaryClass} mt-8`}>Selected work</a>
             <div className="mt-5 flex items-center justify-center gap-6">
               <TalkButton variant="text">Let’s connect</TalkButton>
               <LinkedInButton />
             </div>
           </div>
-          <div className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col px-4">
-            <div className="flex flex-1 items-center justify-center py-6">
-              <a href="#work" aria-label="Go to selected work" className="home-scroll-key hidden cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 text-black/70 md:block [@media(pointer:coarse)]:hidden">
-                <ArrowKeycaps directions={["down"]} />
-              </a>
-            </div>
+          <div className="mx-auto w-full max-w-[1200px] px-4">
             <ul
               aria-label="Organizations"
               role="list"

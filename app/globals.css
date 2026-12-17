@@ -280,20 +280,3 @@ html:has(main [data-scroll-section]) {
     scroll-snap-type: none;
   }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .home-scroll-key svg > g {
-    animation: home-key-press 1.8s ease-in-out 1.2s 2;
-  }
-
-  @keyframes home-key-press {
-    0%, 85%, 100% { transform: translateY(0); }
-    45%, 55% { transform: translateY(2px); }
-  }
-}
-
-@media (hover: hover) {
-  .home-scroll-key:hover svg > g {
-    transform: translateY(2px) !important;
-  }
-}
