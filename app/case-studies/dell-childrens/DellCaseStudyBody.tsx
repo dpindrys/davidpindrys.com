@@ -16,19 +16,29 @@ const stevenLongTestimonial = {
   avatarSrc: "/images/steven.png",
 } as const;
 
-// Representative entries from the project checklist, grouped by conformance level.
-const accessibilityChecks = [
-  { criterion: "1.1.1 Non-text Content", check: "Give informative images an equivalent text alternative. Mark decorative images with an empty alt attribute.", level: 0 },
-  { criterion: "2.1.1 Keyboard", check: "Complete provider selection using a keyboard alone, including opening a profile and activating the selection control.", level: 0 },
-  { criterion: "1.4.1 Use of Color", check: "Identify claim status with visible text so its meaning is available independently of color.", level: 0 },
-  { criterion: "1.2.4 Captions (Live)", check: "For live synchronized media, provide captions for the live audio.", level: 1 },
-  { criterion: "1.4.3 Contrast (Minimum)", check: "Check text against its background. Normal text requires at least 4.5:1 contrast and large text 3:1, subject to the criterion’s exceptions.", level: 1 },
-  { criterion: "1.4.4 Resize Text", check: "Resize text to 200% and verify that member names, form labels, and actions remain available without loss of content or functionality.", level: 1 },
-  { criterion: "1.2.6 Sign Language (Prerecorded)", check: "For prerecorded synchronized media, provide sign language interpretation for the audio.", level: 2 },
-  { criterion: "1.4.6 Contrast (Enhanced)", check: "For enhanced contrast, check normal text at 7:1 and large text at 4.5:1, subject to the criterion’s exceptions.", level: 2 },
+const accessibilityTopics = [
+  {
+    topic: "Text and contrast",
+    requirements: [
+      { criterion: "1.4.3 Contrast (Minimum)", check: "Normal text has a contrast ratio of at least 4.5:1 against its background. Large text has at least 3:1.", level: "AA" },
+      { criterion: "1.4.6 Contrast (Enhanced)", check: "Normal text has a contrast ratio of at least 7:1 against its background. Large text has at least 4.5:1.", level: "AAA" },
+      { criterion: "1.4.4 Resize Text", check: "At 200% text size, member names and form labels remain readable and all actions remain available.", level: "AA" },
+    ],
+  },
+  {
+    topic: "Images and status labels",
+    requirements: [
+      { criterion: "1.1.1 Non-text Content", check: "Informative images have equivalent text alternatives. Decorative images have an empty alt attribute.", level: "A" },
+      { criterion: "1.4.1 Use of Color", check: "Each claim has a visible text label for its status.", level: "A" },
+    ],
+  },
+  {
+    topic: "Keyboard interaction",
+    requirements: [
+      { criterion: "2.1.1 Keyboard", check: "Members can open a provider profile and select a provider using only a keyboard.", level: "A" },
+    ],
+  },
 ];
-
-const levelColors = ["bg-[#f4dcdc]", "bg-[#fff1cd]", "bg-[#deecd9]"];
 
 export default function DellCaseStudyBody() {
   return (
@@ -47,31 +57,28 @@ export default function DellCaseStudyBody() {
         <div>
           <h2 id="dchp-checklist-title" className={frxSectionTitleClass}>WCAG Accessibility Checklist</h2>
           <p className={`${frxSectionBodyClass} mt-3`}>
-            I maintained an accessibility checklist during design and implementation. These example checks pair WCAG success criteria with testable behaviors. A checkmark indicates that the criterion is required at that conformance level.
+            I maintained an accessibility checklist during design and implementation. The examples below describe requirements for the member portal. Each level includes the requirements below it: AA includes A, and AAA includes both A and AA.
           </p>
         </div>
         <figure className="min-w-0 rounded-xl border border-black/15 bg-white p-4 md:p-6">
-          <table aria-label="Selected accessibility checks by WCAG conformance level" className="w-full border-collapse text-left text-sm leading-snug">
+          <table aria-label="Selected accessibility requirements by topic" className="w-full border-collapse text-left text-sm leading-snug">
             <thead className="bg-stone-100">
               <tr>
-                <th scope="col" className="border border-black/15 p-2">Criterion and example check</th>
-                {["A", "AA", "AAA"].map(level => (
-                  <th key={level} scope="col" className="border border-black/15 px-2 py-2 text-center">{level}</th>
-                ))}
+                <th scope="col" className="border border-black/15 p-2">Criterion and requirement</th>
+                <th scope="col" className="border border-black/15 p-2">Criterion level</th>
               </tr>
             </thead>
-            <tbody>
-              {accessibilityChecks.map(({ criterion, check, level }) => (
-                <tr key={criterion}>
-                  <th scope="row" className="border border-black/15 p-2 font-normal"><strong className="block">{criterion}</strong>{check}</th>
-                  {[0, 1, 2].map(column => (
-                    <td key={column} className={`border border-black/15 text-center ${column >= level ? levelColors[level] : ""}`}>
-                      {column >= level && <><span aria-hidden="true">✓</span><span className="sr-only">Applies</span></>}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
+            {accessibilityTopics.map(({ topic, requirements }) => (
+              <tbody key={topic}>
+                <tr><th scope="rowgroup" colSpan={2} className="border border-black/15 bg-stone-50 p-2">{topic}</th></tr>
+                {requirements.map(({ criterion, check, level }) => (
+                  <tr key={criterion}>
+                    <th scope="row" className="border border-black/15 p-2 font-normal"><strong className="block">{criterion}</strong>{check}</th>
+                    <td className="border border-black/15 p-2 text-center">{level}</td>
+                  </tr>
+                ))}
+              </tbody>
+            ))}
           </table>
         </figure>
       </section>
