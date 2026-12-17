@@ -2,6 +2,7 @@
 
 import { useId, useLayoutEffect } from "react";
 
+import { useCaseStudySectionNav } from "../../hooks/useCaseStudySectionNav";
 import CaseStudyMobileStickyChrome from "../../components/CaseStudyMobileStickyChrome";
 import CaseStudySidebarNext from "../../components/CaseStudySidebarNext";
 import DchpHeroMedia from "../../components/DchpHeroMedia";
@@ -14,7 +15,11 @@ import DellCaseStudyBody from "./DellCaseStudyBody";
 import {
   DELL_CASE_STUDY_MODAL_SUBTITLE,
   DELL_CASE_STUDY_MODAL_TITLE,
+  dellCaseStudyNavSections,
 } from "./dellCaseStudyNav";
+
+const navButtonClass =
+  "w-full rounded-md px-3 py-2 text-left font-sans text-[14px] font-medium leading-snug tracking-[-0.01em] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F2EE]";
 
 const DELL_HERO_BG = "/images/dellchildrens/hero-bg.png";
 
@@ -25,6 +30,7 @@ const DELL_HERO_BG = "/images/dellchildrens/hero-bg.png";
  */
 export default function DellCaseStudyView() {
   const titleId = useId();
+  const { activeNavId, scrollToSection } = useCaseStudySectionNav(dellCaseStudyNavSections);
 
   useLayoutEffect(() => {
     window.dispatchEvent(new Event("case-study-hero-ready"));
@@ -64,22 +70,46 @@ export default function DellCaseStudyView() {
 
       <div className="mx-auto flex w-full min-w-0 max-w-[1480px]">
         <div className="hidden w-[min(248px,28vw)] shrink-0 flex-col border-r border-black/10 md:flex">
-        <div className="min-h-0 flex-1">
-        <aside
-          className="sticky top-0 flex max-h-dvh flex-col overflow-y-auto bg-[#F4F2EE]"
-          aria-label="Case study sections"
-        >
-          <div>
-            <div className="min-w-0 border-b border-black/10 pr-3 pl-1 pt-3 pb-4">
-              <p className={companyNameClass}>{DELL_CASE_STUDY_MODAL_TITLE}</p>
-              <p className="mt-1 font-sans text-[15px] leading-[1.4] text-black/70 md:text-[16px]">
-                {DELL_CASE_STUDY_MODAL_SUBTITLE}
-              </p>
+          <aside
+            className="sticky top-0 z-10 flex max-h-dvh shrink-0 flex-col overflow-y-auto bg-[#F4F2EE]"
+            aria-label="Case study sections"
+          >
+            <div>
+              <div className="min-w-0 border-b border-black/10 pr-3 pl-1 pt-3 pb-4">
+                <p className={companyNameClass}>{DELL_CASE_STUDY_MODAL_TITLE}</p>
+                <p className="mt-1 font-sans text-[15px] leading-[1.4] text-black/70 md:text-[16px]">
+                  {DELL_CASE_STUDY_MODAL_SUBTITLE}
+                </p>
+              </div>
             </div>
+            <nav className="relative flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2 py-3">
+              <ul className="flex flex-col gap-0.5">
+                {dellCaseStudyNavSections.map(({ id, label }) => {
+                  const active = activeNavId === id;
+                  return (
+                    <li key={id}>
+                      <button
+                        type="button"
+                        className={`${navButtonClass} ${
+                          active
+                            ? "bg-black/[0.08] font-semibold text-black"
+                            : "text-black/65 hover:bg-black/[0.04] hover:text-black"
+                        }`}
+                        data-section-shortcut=""
+                        aria-current={active ? "location" : undefined}
+                        onClick={() => scrollToSection(id)}
+                      >
+                        {label}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          </aside>
+          <div className="flex flex-1 flex-col justify-end">
+            <CaseStudySidebarNext currentPath="/case-studies/dell-childrens" />
           </div>
-        </aside>
-        </div>
-          <CaseStudySidebarNext currentPath="/case-studies/dell-childrens" />
         </div>
 
         <div className="min-w-0 flex-1">

@@ -11,8 +11,8 @@ import {
 
 export default function DellBelowHero() {
   return (
-    <section data-scroll-section
-      className="flex w-full flex-col gap-8 md:gap-10"
+    <section id="dell-nav-overview" data-scroll-section
+      className="scroll-mt-8 flex w-full flex-col gap-8 md:gap-10"
       aria-labelledby="dell-overview-heading"
     >
       <div className="flex min-w-0 flex-col">

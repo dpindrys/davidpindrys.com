@@ -7,7 +7,7 @@ export const vinylBelowHeroMeta = [
 
 export const vinylOverviewSection = {
   eyebrow: "Overview",
-  body: "An AI-assisted overview that helps clinicians review changes in a patient’s condition and trace generated summaries back to the underlying clinical records.",
+  body: "I designed an AI-assisted patient overview for clinicians preparing for a visit. It brings recent changes in symptoms, labs, and medications into one view, with links back to the records behind each summary.",
 } as const;
 
 export const vinylPatientStory = {

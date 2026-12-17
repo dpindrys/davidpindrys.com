@@ -44,7 +44,7 @@ export default function DchpHeroMedia({
           src="/images/dellchildrens/home-mobile2.png"
           alt="Dell Children’s Health Plan member portal on a phone, showing the home screen quick links, alongside care team, provider results, claims, and ID card request screens."
           draggable={false}
-          className="absolute left-[10%] top-1/2 h-[90%] w-auto -translate-y-1/2"
+          className="absolute left-[10%] top-[5%] h-[90%] w-auto"
         />
         <FloatingColumns
           className="absolute inset-y-0 left-[55%] right-[5%] grid grid-cols-2 gap-[5%]"

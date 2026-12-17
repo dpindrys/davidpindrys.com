@@ -814,12 +814,12 @@ export default function OouxExploreCard({
     <>
       <button
         type="button"
-        className="grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-stretch gap-4 rounded-[12px] border border-black/15 bg-white p-4 text-left transition-colors hover:border-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/25 md:p-5"
+        className="grid w-full cursor-pointer grid-cols-[clamp(3rem,18%,6rem)_minmax(0,1fr)] items-center gap-4 rounded-[12px] border border-black/15 bg-white p-4 text-left transition-colors hover:border-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/25 md:p-5"
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}
       >
-        <span className="relative block h-full min-h-0 overflow-hidden rounded-[10px]" style={{ aspectRatio: "700 / 1070" }}>
+        <span className="relative block w-full overflow-hidden rounded-[10px]" style={{ aspectRatio: "700 / 1070" }}>
           <img
             src="/images/frx/ooux-tiles.png?v=2"
             alt=""

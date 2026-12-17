@@ -1,9 +1,12 @@
 /** Scroll targets in the Dell Children's case study (sidebar nav + scrollspy). */
 export const dellCaseStudyNavSections = [
   { id: "dell-nav-overview", label: "Overview" },
+  { id: "dell-nav-redesign", label: "Portal redesign" },
+  { id: "dell-nav-checklist", label: "Accessibility" },
   { id: "dell-nav-home", label: "Home" },
-  { id: "dell-nav-care-team", label: "Care team" },
+  { id: "dell-nav-care-team", label: "Change Provider" },
   { id: "dell-nav-id-cards", label: "ID cards" },
+  { id: "dell-nav-claims", label: "Claims" },
 ] as const;
 
 /** Gap above section targets; clears mobile sticky chrome, modest on desktop sidebar. */

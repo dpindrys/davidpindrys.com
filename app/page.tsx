@@ -107,7 +107,7 @@ export default function Home() {
       <main id="main-content" className="min-h-dvh bg-[#F4F2EE]">
         <section data-scroll-section
           aria-labelledby="hero-title"
-          className={`${heroBandClass} flex flex-col border-b border-black/10`}
+          className={`${heroBandClass} flex min-h-svh flex-col border-b border-black/10`}
         >
           <div className="mx-auto flex w-full min-w-0 max-w-[1480px] flex-1 flex-col items-center justify-center px-4 py-12 text-center">
             <h1

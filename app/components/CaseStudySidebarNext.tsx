@@ -76,7 +76,7 @@ export default function CaseStudySidebarNext({
     <Link
       href={next.href}
       onClick={instantScrollToTop}
-      className="group flex w-full shrink-0 flex-col bg-[#F4F2EE] outline-none transition-colors hover:bg-black/[0.04] focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-inset"
+      className="group sticky bottom-0 z-10 flex w-full shrink-0 flex-col bg-[#F4F2EE] outline-none transition-colors hover:bg-[#EAE8E4] focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-inset"
     >
       <span className={`${sidebarLinkRowClass} group-hover:text-black`}>
         Next up
