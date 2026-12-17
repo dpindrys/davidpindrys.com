@@ -48,7 +48,7 @@ export default function DellCaseStudyBody() {
         <h2 id="dchp-redesign-title" className={frxStrategyHeadlineClass}>Helping families find their next step</h2>
         <p className={`${frxSectionBodyClass} mt-3 max-w-3xl`}>
           The original home welcomed families to the plan, but offered little guidance about where to start.
-          I brought common tasks into Quick Links and grouped each member’s ID card, handbook, and care team
+          I brought common tasks into Quick Links and grouped access to each member’s ID card, handbook, and care team
           under their name. A parent looking for a child’s card can start with the child they need it for.
         </p>
         <DellPortalComparison />

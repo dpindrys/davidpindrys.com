@@ -28,7 +28,7 @@ export const dellCareTeamSection = {
 
 export const dellIdCardsSection = {
   title: "ID cards for the whole family",
-  body: "A request can include each covered member, sent to the address on file or a new shipping address.",
+  body: "Families can request ID cards for all covered members in one request. They can use the address on file or enter a new shipping address without calling Ascension.",
   imageSrc: "/images/dellchildrens/request-cards.png",
   imageAlt:
     "Request ID cards form with four covered members selected and a choice between the default address and a new shipping address.",
