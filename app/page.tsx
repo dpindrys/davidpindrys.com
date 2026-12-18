@@ -245,10 +245,10 @@ export default function Home() {
                   <p>
                     I hold a master&apos;s in Human Factors Engineering from Tufts
                     University and a certificate in Human Factors in Medical
-                    Devices and Systems. My background in architecture also
-                    shapes how I approach design: understanding how people,
-                    systems, and their environments interact before designing a
-                    solution.
+                    Devices and Systems. My approach to design is grounded in
+                    systems thinking, understanding how people, technology, and
+                    their environments interact to create intuitive, effective
+                    solutions.
                   </p>
                   <p>
                     I believe design is what makes complex technology useful to
@@ -260,11 +260,7 @@ export default function Home() {
                   <p>
                     I work with startups and enterprise organizations,
                     collaborating with clinicians, engineers, and product teams
-                    to turn complex challenges into intuitive experiences. My
-                    work goes beyond aesthetics. It&apos;s about understanding how
-                    people think, make decisions, and interact with
-                    technology—and designing products that help them do those
-                    things better.
+                    to turn complex challenges into intuitive experiences.
                   </p>
                 </div>
               </div>
